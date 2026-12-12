@@ -191,7 +191,7 @@ function OperatorPhoneInput() {
 
 export function operatorMessage(r: Automate): string {
   const kt = keyTasks([...r.actions, ...r.advice].sort((a, b) => a.slot - b.slot));
-  return [`PeakShift · ${r.site.name} · tasks for tomorrow (${r.date})`,
+  return [`Peakwise · ${r.site.name} · tasks for tomorrow (${r.date})`,
     `Peak ${Math.round(r.summary.routine_peak_kw)} → ${Math.round(r.summary.plan_peak_kw)} kW`, '',
     ...kt.map(t => `${t.schedule ? 'Once' : t.time}  ${t.text}`), '',
     'Reply DONE when finished, or SKIP + task to skip one. Nothing is switched remotely.'].join('\n');
@@ -346,7 +346,7 @@ export default function AutomatePanel() {
                 <p className="text-sm font-medium">Tomorrow's key tasks <span className="font-normal text-muted-foreground">· {nOps} task{nOps === 1 ? '' : 's'} for the operator · {nSch} schedule{nSch === 1 ? '' : 's'} set once</span></p>
                 {(() => {
                   const peakTxt = `Peak ${Math.round(result.summary.routine_peak_kw)} → ${Math.round(result.summary.plan_peak_kw)} kW`;
-                  const msg = [`PeakShift · ${result.site.name} · tasks for tomorrow (${result.date})`, peakTxt, '',
+                  const msg = [`Peakwise · ${result.site.name} · tasks for tomorrow (${result.date})`, peakTxt, '',
                     ...kt.map(t => `${t.schedule ? 'Once' : t.time}  ${t.text}`), '',
                     'Reply DONE when finished, or SKIP + task to skip one. Nothing is switched remotely.'].join('\n');
                   return (

@@ -23,7 +23,7 @@ export default function TopBar({ tab }: { tab: string }) {
   return (
     <header className="sticky top-0 z-40 border-b border-border/70 bg-background/75 backdrop-blur-xl backdrop-saturate-150">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-2 sm:px-8 md:grid md:h-16 md:grid-cols-[1fr_auto_1fr]">
-        <span className="py-1 text-lg font-semibold tracking-tight">PeakShift</span>
+        <span className="py-1 text-lg font-semibold tracking-tight">Peakwise</span>
         <nav aria-label="Workspace views" className="order-last w-full md:order-none md:w-auto">
           <TabsList ref={list} className="relative w-full group-data-[orientation=horizontal]/tabs:h-11 md:w-auto">
             <span aria-hidden className="absolute inset-y-1 rounded-md bg-card shadow-sm transition-[left,width] duration-300 ease-out dark:bg-accent" style={pill} />
