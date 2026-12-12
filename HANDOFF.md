@@ -11,7 +11,7 @@ Repo: https://github.com/choibean/fixathon-skane-2026 (private). Rule: always co
 - **Customers don't know their power contract** → contract finder (invoice photo + address → grid co., tariff, subscribed kW; else infer from meter, flagged "estimated").
 - **Hook:** "We'd have caught X of your 12 monthly peaks, which cost Y kr" (backtest with only evening-before data; missed peaks shown).
 - **Demo data:** 3 FAKE customers (plastics/bakery/cold storage) + 8-week pilot Jan–Feb 2026 (plan section 9b, Phase 4b).
-- **Numbers to use:** Skåne **20–50 MW** (≈800 firms × 24–66 kW). **Never use 12–36 MW.** Sweden ≈5,700 SMEs (SCB), ≈230–410 MSEK/yr avoidable peak fees. Price ≈20–25k kr/yr or 30% of savings (NOT 45k). Korean UCI steel plant: not in pitch (Korea).
+- **Numbers to use:** Skåne **20–50 MW** (≈800 firms × 24–66 kW). **Never use 12–36 MW.** Sweden ≈5,700 SMEs (SCB), ≈230–410 MSEK/yr avoidable peak fees. Price ≈20–25k kr/yr or 30% of savings (NOT 45k).
 - Video: not now.
 
 ## Where things are
@@ -35,7 +35,6 @@ Repo: https://github.com/choibean/fixathon-skane-2026 (private). Rule: always co
 2. Peak fees are 22–24% of the bill at Kraftringen / Öresundskraft / E.ON, only 4–7% at Växjö → sell in the first three first.
 3. Contract type matters: fixed/monthly energy contracts gain only from peaks + standby.
 4. SE4 grid peaks also 06–09: "when you start up, so does Skåne".
-5. Real steel plant data: peaks also after the lunch restart.
-6. Open conflicts: flex revenue (~290 SEK/kW/yr) < peak savings (~400); factory size 20–60 kW (twins) vs 100–800 kW (pitch sizing). Resolve before slides.
-7. Never say "power tariffs mandatory from 2027" or "Skåne has no capacity".
+5. Open conflicts: flex revenue (~290 SEK/kW/yr) < peak savings (~400); factory size 20–60 kW (twins) vs 100–800 kW (pitch sizing). Resolve before slides.
+6. Never say "power tariffs mandatory from 2027" or "Skåne has no capacity".
 Full deep dive: `notes/problem_deepdive.md`, `notes/research/`.

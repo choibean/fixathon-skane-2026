@@ -106,7 +106,6 @@ Software-only peak-management engine for every high-energy asset in a small or m
 - "Power tariffs become mandatory in 2027" (requirement dropped, govt decision 12/13 Mar 2026; tariffs now optional, most DSOs still charge them; industrial capacity contracts have 2026 prices).
 - "Skåne has no grid capacity" / name a company refused a connection (none found).
 - "12–36 MW". "43 real machines". "Eneryield is our partner". "ABB partner".
-- Korean steel plant as a Swedish customer (UCI dataset is Gwangyang, South Korea; at most internal method test).
 - Unverified: "ABB 2026 survey says execution / 31% fear downtime", "~800 companies must map energy use from April 2027", "national data hub cancelled 2025". Verify or drop.
 
 ---

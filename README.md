@@ -23,7 +23,7 @@ Load shifting for small and medium manufacturers: read a factory's power use, pr
 
 ## Status / next steps
 - Simulation uses Kraftringen's real 2026 tariff; scheduling is a simple stagger. Next: a real optimizer (minimize billing peak under asset constraints) and asset flexibility classes (shiftable / storable / interruptible / fixed).
-- Forecast model not built yet (idea: train on the UCI steel plant 15-min data, `data/fetch_raw.py` downloads it).
+- Forecast model not built yet.
 - Biggest data gap: one real customer's meter export (anonymized, with permission).
 
 ## Run
