@@ -7,3 +7,4 @@ __pycache__/
 
 # GoldenSpike export: private product data, not shared unless Johannes decides
 data/goldenspike/
+!data/raw/grid_stress/
