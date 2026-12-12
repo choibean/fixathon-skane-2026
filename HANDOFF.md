@@ -120,3 +120,14 @@ Replaces "automate the whole site" and "approval fully automatic" as the product
 - Data: real meter curves from comparable factories anywhere in Europe (now SINTEF/CINELDI, Norway, CC BY 4.0), with our modelled machines placed inside the real day. **Swedish rules are always applied:** Kraftringen/Öresundskraft tariffs, SE4 prices and Swedish weather (SMHI).
 - On stage say "a real meter curve from a comparable factory". Never say "a Swedish moulder's data".
 - Plastics, bakery and cold storage stay in the code only as extras. They are not niches.
+
+## Added ~16:00: two specs that are now part of the product
+- `notes/inputs_important.md`: how the data gets in. Power of attorney → meter data from the grid company, forwarded invoices, a one-page machine list, an optional production number each evening, and "Will do / Not possible" buttons in the message. Also the three-level compressed-air method, including the Sunday leak test.
+- `notes/more_functions.md`: "Beyond the peak". Five layers on top of peak and timing (closed-hours waste REAL; compressed air, retrofits and the energy-mapping law MODEL), the overlap rule, EBIT uplift, the message playbook per niche, and positioning.
+- **Conflicts with our decisions (ours win unless Johannes says otherwise):**
+  - Fee: their 45k SEK/yr flat vs our **30% of measured savings**.
+  - Tariff: their Skånska Energi 116 kr/kW/month vs our Kraftringen/Öresundskraft.
+  - Data: their KIT + Energy-Charts 2025 vs our SINTEF + ENTSO-E SE4 2026.
+  - Niches: they add metal job shops. We keep three.
+  - The energy-mapping law is a proposal, from 1 April 2027 at the earliest. Never "must".
+- Keep the REAL / MODEL / ILLUSTRATIVE labels visible wherever these figures appear.
