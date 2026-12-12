@@ -1,0 +1,29 @@
+{
+  "id": "plastics_factory",
+  "name": "Plastics factory (demo site, synthetic)",
+  "template_id": "plastics_factory",
+  "tariff_id": "kraftringen",
+  "loads": {
+    "imm1": {"control": "timer", "group": "process", "note": "Barrel heat-up start on timer"},
+    "imm2": {"control": "timer", "group": "process"},
+    "imm3": {"control": "timer", "group": "process"},
+    "imm4": {"control": "timer", "group": "process"},
+    "imm5": {"control": "timer", "group": "process"},
+    "imm6": {"control": "timer", "group": "process"},
+    "comp1": {"control": "abb_drive", "group": "compressed_air", "note": "Fill the air receiver early"},
+    "comp2": {"control": "abb_drive", "group": "compressed_air"},
+    "dryer": {"control": "timer", "group": "process"},
+    "hotw": {"control": "bms", "group": "heating", "note": "Pre-heat before the shift"},
+    "grind": {"control": "manual", "group": "process", "note": "No connectable control: advice to the operator"},
+    "chill": {"control": "abb_drive", "group": "cooling"},
+    "vent": {"control": "bms", "group": "ventilation"},
+    "light": {"critical": true, "control": "manual", "group": "lighting", "note": "Offices, IT and safety lighting"}
+  },
+  "rules": [
+    {"kind": "never_touch", "asset_id": "imm3", "text": "Never touch line 3 (Injection Moulder 3)"},
+    {"kind": "ready_by", "asset_id": "hotw", "time": "06:00", "min_state": 60, "text": "Building and hot water warm by 06:00 (at least 60 °C)"},
+    {"kind": "max_pause_minutes", "asset_id": "vent", "minutes": 30, "text": "Ventilation pauses at most 30 min"},
+    {"kind": "max_pause_minutes", "asset_id": "chill", "minutes": 30, "text": "Process chiller eases off at most 30 min"}
+  ],
+  "approval": {"max_shift_minutes": 90, "contact": "Site owner (SMS)"}
+}

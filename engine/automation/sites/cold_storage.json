@@ -1,0 +1,23 @@
+{
+  "id": "cold_storage",
+  "name": "Cold storage warehouse (demo site, synthetic)",
+  "template_id": "cold_storage",
+  "tariff_id": "kraftringen",
+  "loads": {
+    "freezer": {"control": "cold_store_controller", "group": "cooling", "note": "Pre-cool, then coast through the peak"},
+    "chilled": {"control": "cold_store_controller", "group": "cooling"},
+    "forklift": {"control": "timer", "group": "charging"},
+    "vans": {"control": "timer", "group": "charging"},
+    "defrost_a": {"control": "cold_store_controller", "group": "cooling"},
+    "defrost_b": {"control": "cold_store_controller", "group": "cooling"},
+    "dock": {"control": "bms", "group": "ventilation"},
+    "controls": {"critical": true, "control": "manual", "group": "lighting", "note": "Controls, IT and lighting"}
+  },
+  "rules": [
+    {"kind": "state_band", "asset_id": "freezer", "min": -22, "max": -18, "unit": "°C", "text": "Freezer hall stays −22 to −18 °C"},
+    {"kind": "state_band", "asset_id": "chilled", "min": 2, "max": 4, "unit": "°C", "text": "Chilled hall stays 2–4 °C"},
+    {"kind": "ready_by", "asset_id": "forklift", "time": "06:00", "min_state": 100, "text": "Forklifts at least 100 kWh charged by 06:00"},
+    {"kind": "max_pause_minutes", "asset_id": "dock", "minutes": 30, "text": "Dock air curtains pause at most 30 min"}
+  ],
+  "approval": {"max_shift_minutes": 120, "contact": "Warehouse manager (SMS)"}
+}

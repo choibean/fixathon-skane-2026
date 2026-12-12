@@ -1,0 +1,22 @@
+{
+  "id": "commercial_bakery",
+  "name": "Commercial bakery (demo site, synthetic)",
+  "template_id": "commercial_bakery",
+  "tariff_id": "kraftringen",
+  "loads": {
+    "oven1": {"control": "timer", "group": "process"},
+    "oven2": {"control": "timer", "group": "process"},
+    "oven3": {"control": "timer", "group": "process"},
+    "mixer1": {"control": "manual", "group": "process", "note": "Started by the baker"},
+    "proofer": {"control": "timer", "group": "process"},
+    "cold": {"control": "cold_store_controller", "group": "cooling"},
+    "water": {"control": "timer", "group": "heating"},
+    "hvac": {"control": "bms", "group": "ventilation"},
+    "lights": {"critical": true, "control": "manual", "group": "lighting", "note": "Shop and packaging lighting"}
+  },
+  "rules": [
+    {"kind": "state_band", "asset_id": "cold", "min": 2, "max": 4, "unit": "°C", "text": "Cold room stays 2–4 °C"},
+    {"kind": "max_pause_minutes", "asset_id": "hvac", "minutes": 30, "text": "Exhaust/HVAC pauses at most 30 min"}
+  ],
+  "approval": {"max_shift_minutes": 60, "contact": "Bakery owner (SMS)"}
+}
