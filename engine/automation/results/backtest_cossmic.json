@@ -1,0 +1,2266 @@
+{
+ "source": "cossmic",
+ "country": "DE",
+ "sites": {
+  "industrial1": {
+   "naive": {
+    "months": 12,
+    "caught": 1,
+    "caught_day": 4,
+    "alarm_days_per_month": 7.25,
+    "false_alarms_per_month": 6.583333333333333,
+    "threshold": 0.1,
+    "sweep": {
+     "0.05": {
+      "caught": 6,
+      "caught_day": 8,
+      "alarm_days_per_month": 12.166666666666666,
+      "false_alarms_per_month": 11.25
+     },
+     "0.1": {
+      "caught": 1,
+      "caught_day": 4,
+      "alarm_days_per_month": 7.25,
+      "false_alarms_per_month": 6.583333333333333
+     },
+     "0.2": {
+      "caught": 0,
+      "caught_day": 1,
+      "alarm_days_per_month": 1.5833333333333333,
+      "false_alarms_per_month": 1.5
+     },
+     "0.3": {
+      "caught": 0,
+      "caught_day": 0,
+      "alarm_days_per_month": 0.08333333333333333,
+      "false_alarms_per_month": 0.08333333333333333
+     },
+     "0.5": {
+      "caught": 0,
+      "caught_day": 0,
+      "alarm_days_per_month": 0.0,
+      "false_alarms_per_month": 0.0
+     }
+    },
+    "daily_peak_mae_kw": 6.678021232876488,
+    "daily_peak_mape_pct": 13.295267443152545,
+    "detail": [
+     {
+      "month": "2016-10",
+      "peak_day": "2016-10-07",
+      "peak_hour": 18,
+      "peak_kw": 58.1,
+      "p_on_peak_day": 0.156,
+      "by_threshold": {
+       "0.05": {
+        "caught": true,
+        "caught_day": true,
+        "alarm_days": 20,
+        "false_alarms": 20
+       },
+       "0.1": {
+        "caught": true,
+        "caught_day": true,
+        "alarm_days": 13,
+        "false_alarms": 13
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 2,
+        "false_alarms": 2
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     },
+     {
+      "month": "2016-11",
+      "peak_day": "2016-11-16",
+      "peak_hour": 12,
+      "peak_kw": 56.6,
+      "p_on_peak_day": 0.098,
+      "by_threshold": {
+       "0.05": {
+        "caught": false,
+        "caught_day": true,
+        "alarm_days": 20,
+        "false_alarms": 19
+       },
+       "0.1": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 8,
+        "false_alarms": 8
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 1,
+        "false_alarms": 1
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     },
+     {
+      "month": "2016-12",
+      "peak_day": "2016-12-14",
+      "peak_hour": 17,
+      "peak_kw": 50.0,
+      "p_on_peak_day": 0.244,
+      "by_threshold": {
+       "0.05": {
+        "caught": true,
+        "caught_day": true,
+        "alarm_days": 13,
+        "false_alarms": 13
+       },
+       "0.1": {
+        "caught": false,
+        "caught_day": true,
+        "alarm_days": 6,
+        "false_alarms": 6
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": true,
+        "alarm_days": 3,
+        "false_alarms": 3
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     },
+     {
+      "month": "2017-01",
+      "peak_day": "2017-01-23",
+      "peak_hour": 15,
+      "peak_kw": 43.1,
+      "p_on_peak_day": 0.078,
+      "by_threshold": {
+       "0.05": {
+        "caught": true,
+        "caught_day": true,
+        "alarm_days": 22,
+        "false_alarms": 20
+       },
+       "0.1": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 17,
+        "false_alarms": 16
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 5,
+        "false_alarms": 5
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     },
+     {
+      "month": "2017-02",
+      "peak_day": "2017-02-22",
+      "peak_hour": 11,
+      "peak_kw": 47.4,
+      "p_on_peak_day": 0.007,
+      "by_threshold": {
+       "0.05": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 9,
+        "false_alarms": 7
+       },
+       "0.1": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 6,
+        "false_alarms": 4
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 1,
+        "false_alarms": 0
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     },
+     {
+      "month": "2017-03",
+      "peak_day": "2017-03-30",
+      "peak_hour": 14,
+      "peak_kw": 57.5,
+      "p_on_peak_day": 0.047,
+      "by_threshold": {
+       "0.05": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 8,
+        "false_alarms": 6
+       },
+       "0.1": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 4,
+        "false_alarms": 2
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 1,
+        "false_alarms": 1
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     },
+     {
+      "month": "2017-04",
+      "peak_day": "2017-04-12",
+      "peak_hour": 14,
+      "peak_kw": 62.7,
+      "p_on_peak_day": 0.067,
+      "by_threshold": {
+       "0.05": {
+        "caught": true,
+        "caught_day": true,
+        "alarm_days": 9,
+        "false_alarms": 7
+       },
+       "0.1": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 5,
+        "false_alarms": 4
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     },
+     {
+      "month": "2017-05",
+      "peak_day": "2017-05-28",
+      "peak_hour": 16,
+      "peak_kw": 80.8,
+      "p_on_peak_day": 0.024,
+      "by_threshold": {
+       "0.05": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 8,
+        "false_alarms": 8
+       },
+       "0.1": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 3,
+        "false_alarms": 3
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 1,
+        "false_alarms": 1
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     },
+     {
+      "month": "2017-06",
+      "peak_day": "2017-06-22",
+      "peak_hour": 14,
+      "peak_kw": 103.3,
+      "p_on_peak_day": 0.037,
+      "by_threshold": {
+       "0.05": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 4,
+        "false_alarms": 4
+       },
+       "0.1": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 1,
+        "false_alarms": 1
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     },
+     {
+      "month": "2017-07",
+      "peak_day": "2017-07-07",
+      "peak_hour": 14,
+      "peak_kw": 86.4,
+      "p_on_peak_day": 0.074,
+      "by_threshold": {
+       "0.05": {
+        "caught": false,
+        "caught_day": true,
+        "alarm_days": 13,
+        "false_alarms": 13
+       },
+       "0.1": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 9,
+        "false_alarms": 9
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 4,
+        "false_alarms": 4
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 1,
+        "false_alarms": 1
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     },
+     {
+      "month": "2017-08",
+      "peak_day": "2017-08-03",
+      "peak_hour": 14,
+      "peak_kw": 97.6,
+      "p_on_peak_day": 0.132,
+      "by_threshold": {
+       "0.05": {
+        "caught": true,
+        "caught_day": true,
+        "alarm_days": 4,
+        "false_alarms": 2
+       },
+       "0.1": {
+        "caught": false,
+        "caught_day": true,
+        "alarm_days": 2,
+        "false_alarms": 0
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     },
+     {
+      "month": "2017-09",
+      "peak_day": "2017-09-28",
+      "peak_hour": 16,
+      "peak_kw": 66.2,
+      "p_on_peak_day": 0.11,
+      "by_threshold": {
+       "0.05": {
+        "caught": true,
+        "caught_day": true,
+        "alarm_days": 16,
+        "false_alarms": 16
+       },
+       "0.1": {
+        "caught": false,
+        "caught_day": true,
+        "alarm_days": 13,
+        "false_alarms": 13
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 1,
+        "false_alarms": 1
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     }
+    ]
+   },
+   "gbm": {
+    "months": 12,
+    "caught": 5,
+    "caught_day": 5,
+    "alarm_days_per_month": 7.25,
+    "false_alarms_per_month": 5.666666666666667,
+    "threshold": 0.1,
+    "sweep": {
+     "0.05": {
+      "caught": 5,
+      "caught_day": 5,
+      "alarm_days_per_month": 10.083333333333334,
+      "false_alarms_per_month": 8.333333333333334
+     },
+     "0.1": {
+      "caught": 5,
+      "caught_day": 5,
+      "alarm_days_per_month": 7.25,
+      "false_alarms_per_month": 5.666666666666667
+     },
+     "0.2": {
+      "caught": 3,
+      "caught_day": 3,
+      "alarm_days_per_month": 3.0,
+      "false_alarms_per_month": 2.0
+     },
+     "0.3": {
+      "caught": 0,
+      "caught_day": 0,
+      "alarm_days_per_month": 0.5,
+      "false_alarms_per_month": 0.4166666666666667
+     },
+     "0.5": {
+      "caught": 0,
+      "caught_day": 0,
+      "alarm_days_per_month": 0.0,
+      "false_alarms_per_month": 0.0
+     }
+    },
+    "daily_peak_mae_kw": 6.4214950092125545,
+    "daily_peak_mape_pct": 12.84452186661476,
+    "detail": [
+     {
+      "month": "2016-10",
+      "peak_day": "2016-10-07",
+      "peak_hour": 18,
+      "peak_kw": 58.1,
+      "p_on_peak_day": 0.0,
+      "by_threshold": {
+       "0.05": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 1,
+        "false_alarms": 1
+       },
+       "0.1": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     },
+     {
+      "month": "2016-11",
+      "peak_day": "2016-11-16",
+      "peak_hour": 12,
+      "peak_kw": 56.6,
+      "p_on_peak_day": 0.02,
+      "by_threshold": {
+       "0.05": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 4,
+        "false_alarms": 4
+       },
+       "0.1": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 2,
+        "false_alarms": 2
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 1,
+        "false_alarms": 1
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     },
+     {
+      "month": "2016-12",
+      "peak_day": "2016-12-14",
+      "peak_hour": 17,
+      "peak_kw": 50.0,
+      "p_on_peak_day": 0.015,
+      "by_threshold": {
+       "0.05": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 6,
+        "false_alarms": 6
+       },
+       "0.1": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     },
+     {
+      "month": "2017-01",
+      "peak_day": "2017-01-23",
+      "peak_hour": 15,
+      "peak_kw": 43.1,
+      "p_on_peak_day": 0.228,
+      "by_threshold": {
+       "0.05": {
+        "caught": true,
+        "caught_day": true,
+        "alarm_days": 24,
+        "false_alarms": 22
+       },
+       "0.1": {
+        "caught": true,
+        "caught_day": true,
+        "alarm_days": 22,
+        "false_alarms": 20
+       },
+       "0.2": {
+        "caught": true,
+        "caught_day": true,
+        "alarm_days": 12,
+        "false_alarms": 10
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 3,
+        "false_alarms": 3
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     },
+     {
+      "month": "2017-02",
+      "peak_day": "2017-02-22",
+      "peak_hour": 11,
+      "peak_kw": 47.4,
+      "p_on_peak_day": 0.006,
+      "by_threshold": {
+       "0.05": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 17,
+        "false_alarms": 12
+       },
+       "0.1": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 14,
+        "false_alarms": 9
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 7,
+        "false_alarms": 3
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     },
+     {
+      "month": "2017-03",
+      "peak_day": "2017-03-30",
+      "peak_hour": 14,
+      "peak_kw": 57.5,
+      "p_on_peak_day": 0.031,
+      "by_threshold": {
+       "0.05": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 17,
+        "false_alarms": 12
+       },
+       "0.1": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 12,
+        "false_alarms": 8
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 2,
+        "false_alarms": 1
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     },
+     {
+      "month": "2017-04",
+      "peak_day": "2017-04-12",
+      "peak_hour": 14,
+      "peak_kw": 62.7,
+      "p_on_peak_day": 0.185,
+      "by_threshold": {
+       "0.05": {
+        "caught": true,
+        "caught_day": true,
+        "alarm_days": 12,
+        "false_alarms": 9
+       },
+       "0.1": {
+        "caught": true,
+        "caught_day": true,
+        "alarm_days": 10,
+        "false_alarms": 7
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 3,
+        "false_alarms": 2
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     },
+     {
+      "month": "2017-05",
+      "peak_day": "2017-05-28",
+      "peak_hour": 16,
+      "peak_kw": 80.8,
+      "p_on_peak_day": 0.027,
+      "by_threshold": {
+       "0.05": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 9,
+        "false_alarms": 8
+       },
+       "0.1": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 7,
+        "false_alarms": 6
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 3,
+        "false_alarms": 2
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 2,
+        "false_alarms": 1
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     },
+     {
+      "month": "2017-06",
+      "peak_day": "2017-06-22",
+      "peak_hour": 14,
+      "peak_kw": 103.3,
+      "p_on_peak_day": 0.253,
+      "by_threshold": {
+       "0.05": {
+        "caught": true,
+        "caught_day": true,
+        "alarm_days": 13,
+        "false_alarms": 10
+       },
+       "0.1": {
+        "caught": true,
+        "caught_day": true,
+        "alarm_days": 10,
+        "false_alarms": 8
+       },
+       "0.2": {
+        "caught": true,
+        "caught_day": true,
+        "alarm_days": 7,
+        "false_alarms": 5
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 1,
+        "false_alarms": 1
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     },
+     {
+      "month": "2017-07",
+      "peak_day": "2017-07-07",
+      "peak_hour": 14,
+      "peak_kw": 86.4,
+      "p_on_peak_day": 0.111,
+      "by_threshold": {
+       "0.05": {
+        "caught": true,
+        "caught_day": true,
+        "alarm_days": 10,
+        "false_alarms": 10
+       },
+       "0.1": {
+        "caught": true,
+        "caught_day": true,
+        "alarm_days": 4,
+        "false_alarms": 4
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     },
+     {
+      "month": "2017-08",
+      "peak_day": "2017-08-03",
+      "peak_hour": 14,
+      "peak_kw": 97.6,
+      "p_on_peak_day": 0.204,
+      "by_threshold": {
+       "0.05": {
+        "caught": true,
+        "caught_day": true,
+        "alarm_days": 4,
+        "false_alarms": 2
+       },
+       "0.1": {
+        "caught": true,
+        "caught_day": true,
+        "alarm_days": 4,
+        "false_alarms": 2
+       },
+       "0.2": {
+        "caught": true,
+        "caught_day": true,
+        "alarm_days": 1,
+        "false_alarms": 0
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     },
+     {
+      "month": "2017-09",
+      "peak_day": "2017-09-28",
+      "peak_hour": 16,
+      "peak_kw": 66.2,
+      "p_on_peak_day": 0.018,
+      "by_threshold": {
+       "0.05": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 4,
+        "false_alarms": 4
+       },
+       "0.1": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 2,
+        "false_alarms": 2
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     }
+    ]
+   },
+   "peak_kw": 138.36699999999837,
+   "day_night_ratio": 1.4349810051075853
+  },
+  "industrial3": {
+   "naive": {
+    "months": 12,
+    "caught": 5,
+    "caught_day": 8,
+    "alarm_days_per_month": 6.833333333333333,
+    "false_alarms_per_month": 5.666666666666667,
+    "threshold": 0.1,
+    "sweep": {
+     "0.05": {
+      "caught": 8,
+      "caught_day": 8,
+      "alarm_days_per_month": 11.166666666666666,
+      "false_alarms_per_month": 9.583333333333334
+     },
+     "0.1": {
+      "caught": 5,
+      "caught_day": 8,
+      "alarm_days_per_month": 6.833333333333333,
+      "false_alarms_per_month": 5.666666666666667
+     },
+     "0.2": {
+      "caught": 1,
+      "caught_day": 1,
+      "alarm_days_per_month": 1.4166666666666667,
+      "false_alarms_per_month": 1.1666666666666667
+     },
+     "0.3": {
+      "caught": 0,
+      "caught_day": 1,
+      "alarm_days_per_month": 0.3333333333333333,
+      "false_alarms_per_month": 0.16666666666666666
+     },
+     "0.5": {
+      "caught": 0,
+      "caught_day": 0,
+      "alarm_days_per_month": 0.0,
+      "false_alarms_per_month": 0.0
+     }
+    },
+    "daily_peak_mae_kw": 26.846373515981877,
+    "daily_peak_mape_pct": 26.065551392493763,
+    "detail": [
+     {
+      "month": "2016-06",
+      "peak_day": "2016-06-13",
+      "peak_hour": 14,
+      "peak_kw": 193.2,
+      "p_on_peak_day": 0.019,
+      "by_threshold": {
+       "0.05": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 11,
+        "false_alarms": 9
+       },
+       "0.1": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 7,
+        "false_alarms": 6
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 1,
+        "false_alarms": 1
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     },
+     {
+      "month": "2016-07",
+      "peak_day": "2016-07-27",
+      "peak_hour": 10,
+      "peak_kw": 210.2,
+      "p_on_peak_day": 0.142,
+      "by_threshold": {
+       "0.05": {
+        "caught": true,
+        "caught_day": true,
+        "alarm_days": 11,
+        "false_alarms": 9
+       },
+       "0.1": {
+        "caught": true,
+        "caught_day": true,
+        "alarm_days": 6,
+        "false_alarms": 4
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 2,
+        "false_alarms": 2
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     },
+     {
+      "month": "2016-08",
+      "peak_day": "2016-08-24",
+      "peak_hour": 12,
+      "peak_kw": 183.5,
+      "p_on_peak_day": 0.312,
+      "by_threshold": {
+       "0.05": {
+        "caught": true,
+        "caught_day": true,
+        "alarm_days": 16,
+        "false_alarms": 12
+       },
+       "0.1": {
+        "caught": true,
+        "caught_day": true,
+        "alarm_days": 11,
+        "false_alarms": 8
+       },
+       "0.2": {
+        "caught": true,
+        "caught_day": true,
+        "alarm_days": 4,
+        "false_alarms": 2
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": true,
+        "alarm_days": 4,
+        "false_alarms": 2
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     },
+     {
+      "month": "2016-09",
+      "peak_day": "2016-09-12",
+      "peak_hour": 10,
+      "peak_kw": 202.0,
+      "p_on_peak_day": 0.047,
+      "by_threshold": {
+       "0.05": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 5,
+        "false_alarms": 5
+       },
+       "0.1": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 1,
+        "false_alarms": 1
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     },
+     {
+      "month": "2016-10",
+      "peak_day": "2016-10-12",
+      "peak_hour": 14,
+      "peak_kw": 164.2,
+      "p_on_peak_day": 0.151,
+      "by_threshold": {
+       "0.05": {
+        "caught": true,
+        "caught_day": true,
+        "alarm_days": 14,
+        "false_alarms": 14
+       },
+       "0.1": {
+        "caught": false,
+        "caught_day": true,
+        "alarm_days": 8,
+        "false_alarms": 8
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 4,
+        "false_alarms": 4
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     },
+     {
+      "month": "2016-11",
+      "peak_day": "2016-11-29",
+      "peak_hour": 15,
+      "peak_kw": 194.5,
+      "p_on_peak_day": 0.018,
+      "by_threshold": {
+       "0.05": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 9,
+        "false_alarms": 8
+       },
+       "0.1": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 5,
+        "false_alarms": 5
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 1,
+        "false_alarms": 1
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     },
+     {
+      "month": "2016-12",
+      "peak_day": "2016-12-01",
+      "peak_hour": 13,
+      "peak_kw": 184.8,
+      "p_on_peak_day": 0.108,
+      "by_threshold": {
+       "0.05": {
+        "caught": true,
+        "caught_day": true,
+        "alarm_days": 14,
+        "false_alarms": 13
+       },
+       "0.1": {
+        "caught": false,
+        "caught_day": true,
+        "alarm_days": 9,
+        "false_alarms": 8
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 1,
+        "false_alarms": 1
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     },
+     {
+      "month": "2017-01",
+      "peak_day": "2017-01-16",
+      "peak_hour": 10,
+      "peak_kw": 200.8,
+      "p_on_peak_day": 0.115,
+      "by_threshold": {
+       "0.05": {
+        "caught": true,
+        "caught_day": true,
+        "alarm_days": 11,
+        "false_alarms": 10
+       },
+       "0.1": {
+        "caught": true,
+        "caught_day": true,
+        "alarm_days": 8,
+        "false_alarms": 7
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 1,
+        "false_alarms": 1
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     },
+     {
+      "month": "2017-02",
+      "peak_day": "2017-02-07",
+      "peak_hour": 16,
+      "peak_kw": 187.2,
+      "p_on_peak_day": 0.134,
+      "by_threshold": {
+       "0.05": {
+        "caught": true,
+        "caught_day": true,
+        "alarm_days": 12,
+        "false_alarms": 10
+       },
+       "0.1": {
+        "caught": true,
+        "caught_day": true,
+        "alarm_days": 11,
+        "false_alarms": 9
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 1,
+        "false_alarms": 1
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     },
+     {
+      "month": "2017-03",
+      "peak_day": "2017-03-02",
+      "peak_hour": 15,
+      "peak_kw": 188.0,
+      "p_on_peak_day": 0.172,
+      "by_threshold": {
+       "0.05": {
+        "caught": true,
+        "caught_day": true,
+        "alarm_days": 6,
+        "false_alarms": 5
+       },
+       "0.1": {
+        "caught": true,
+        "caught_day": true,
+        "alarm_days": 4,
+        "false_alarms": 3
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     },
+     {
+      "month": "2017-04",
+      "peak_day": "2017-04-18",
+      "peak_hour": 11,
+      "peak_kw": 187.8,
+      "p_on_peak_day": 0.002,
+      "by_threshold": {
+       "0.05": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 10,
+        "false_alarms": 8
+       },
+       "0.1": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 3,
+        "false_alarms": 2
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 2,
+        "false_alarms": 1
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     },
+     {
+      "month": "2017-05",
+      "peak_day": "2017-05-31",
+      "peak_hour": 11,
+      "peak_kw": 192.2,
+      "p_on_peak_day": 0.139,
+      "by_threshold": {
+       "0.05": {
+        "caught": true,
+        "caught_day": true,
+        "alarm_days": 15,
+        "false_alarms": 12
+       },
+       "0.1": {
+        "caught": false,
+        "caught_day": true,
+        "alarm_days": 9,
+        "false_alarms": 7
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     }
+    ]
+   },
+   "gbm": {
+    "months": 12,
+    "caught": 2,
+    "caught_day": 2,
+    "alarm_days_per_month": 1.5,
+    "false_alarms_per_month": 1.1666666666666667,
+    "threshold": 0.1,
+    "sweep": {
+     "0.05": {
+      "caught": 2,
+      "caught_day": 5,
+      "alarm_days_per_month": 3.5833333333333335,
+      "false_alarms_per_month": 2.6666666666666665
+     },
+     "0.1": {
+      "caught": 2,
+      "caught_day": 2,
+      "alarm_days_per_month": 1.5,
+      "false_alarms_per_month": 1.1666666666666667
+     },
+     "0.2": {
+      "caught": 0,
+      "caught_day": 1,
+      "alarm_days_per_month": 0.8333333333333334,
+      "false_alarms_per_month": 0.5833333333333334
+     },
+     "0.3": {
+      "caught": 0,
+      "caught_day": 0,
+      "alarm_days_per_month": 0.08333333333333333,
+      "false_alarms_per_month": 0.08333333333333333
+     },
+     "0.5": {
+      "caught": 0,
+      "caught_day": 0,
+      "alarm_days_per_month": 0.0,
+      "false_alarms_per_month": 0.0
+     }
+    },
+    "daily_peak_mae_kw": 27.047439466022183,
+    "daily_peak_mape_pct": 22.811640966332046,
+    "detail": [
+     {
+      "month": "2016-06",
+      "peak_day": "2016-06-13",
+      "peak_hour": 14,
+      "peak_kw": 193.2,
+      "p_on_peak_day": 0.0,
+      "by_threshold": {
+       "0.05": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 1,
+        "false_alarms": 1
+       },
+       "0.1": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     },
+     {
+      "month": "2016-07",
+      "peak_day": "2016-07-27",
+      "peak_hour": 10,
+      "peak_kw": 210.2,
+      "p_on_peak_day": 0.004,
+      "by_threshold": {
+       "0.05": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.1": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     },
+     {
+      "month": "2016-08",
+      "peak_day": "2016-08-24",
+      "peak_hour": 12,
+      "peak_kw": 183.5,
+      "p_on_peak_day": 0.014,
+      "by_threshold": {
+       "0.05": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 5,
+        "false_alarms": 3
+       },
+       "0.1": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 3,
+        "false_alarms": 2
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 1,
+        "false_alarms": 0
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     },
+     {
+      "month": "2016-09",
+      "peak_day": "2016-09-12",
+      "peak_hour": 10,
+      "peak_kw": 202.0,
+      "p_on_peak_day": 0.0,
+      "by_threshold": {
+       "0.05": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 1,
+        "false_alarms": 1
+       },
+       "0.1": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     },
+     {
+      "month": "2016-10",
+      "peak_day": "2016-10-12",
+      "peak_hour": 14,
+      "peak_kw": 164.2,
+      "p_on_peak_day": 0.008,
+      "by_threshold": {
+       "0.05": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 8,
+        "false_alarms": 8
+       },
+       "0.1": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 3,
+        "false_alarms": 3
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 2,
+        "false_alarms": 2
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 1,
+        "false_alarms": 1
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     },
+     {
+      "month": "2016-11",
+      "peak_day": "2016-11-29",
+      "peak_hour": 15,
+      "peak_kw": 194.5,
+      "p_on_peak_day": 0.069,
+      "by_threshold": {
+       "0.05": {
+        "caught": false,
+        "caught_day": true,
+        "alarm_days": 5,
+        "false_alarms": 4
+       },
+       "0.1": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 2,
+        "false_alarms": 2
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 1,
+        "false_alarms": 1
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     },
+     {
+      "month": "2016-12",
+      "peak_day": "2016-12-01",
+      "peak_hour": 13,
+      "peak_kw": 184.8,
+      "p_on_peak_day": 0.227,
+      "by_threshold": {
+       "0.05": {
+        "caught": true,
+        "caught_day": true,
+        "alarm_days": 5,
+        "false_alarms": 4
+       },
+       "0.1": {
+        "caught": true,
+        "caught_day": true,
+        "alarm_days": 2,
+        "false_alarms": 1
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": true,
+        "alarm_days": 2,
+        "false_alarms": 1
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     },
+     {
+      "month": "2017-01",
+      "peak_day": "2017-01-16",
+      "peak_hour": 10,
+      "peak_kw": 200.8,
+      "p_on_peak_day": 0.0,
+      "by_threshold": {
+       "0.05": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.1": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     },
+     {
+      "month": "2017-02",
+      "peak_day": "2017-02-07",
+      "peak_hour": 16,
+      "peak_kw": 187.2,
+      "p_on_peak_day": 0.07,
+      "by_threshold": {
+       "0.05": {
+        "caught": false,
+        "caught_day": true,
+        "alarm_days": 1,
+        "false_alarms": 0
+       },
+       "0.1": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     },
+     {
+      "month": "2017-03",
+      "peak_day": "2017-03-02",
+      "peak_hour": 15,
+      "peak_kw": 188.0,
+      "p_on_peak_day": 0.119,
+      "by_threshold": {
+       "0.05": {
+        "caught": true,
+        "caught_day": true,
+        "alarm_days": 2,
+        "false_alarms": 1
+       },
+       "0.1": {
+        "caught": true,
+        "caught_day": true,
+        "alarm_days": 1,
+        "false_alarms": 0
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     },
+     {
+      "month": "2017-04",
+      "peak_day": "2017-04-18",
+      "peak_hour": 11,
+      "peak_kw": 187.8,
+      "p_on_peak_day": 0.002,
+      "by_threshold": {
+       "0.05": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 9,
+        "false_alarms": 7
+       },
+       "0.1": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 7,
+        "false_alarms": 6
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 4,
+        "false_alarms": 3
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     },
+     {
+      "month": "2017-05",
+      "peak_day": "2017-05-31",
+      "peak_hour": 11,
+      "peak_kw": 192.2,
+      "p_on_peak_day": 0.06,
+      "by_threshold": {
+       "0.05": {
+        "caught": false,
+        "caught_day": true,
+        "alarm_days": 6,
+        "false_alarms": 3
+       },
+       "0.1": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     }
+    ]
+   },
+   "peak_kw": 222.5,
+   "day_night_ratio": 1.9517544730907899
+  }
+ },
+ "summary": {
+  "threshold": 0.1,
+  "all": {
+   "naive": {
+    "n_sites": 2,
+    "median_daily_peak_mape_pct": 19.680409417823153,
+    "median_daily_peak_mae_kw": 16.76219737442918,
+    "sweep": {
+     "0.05": {
+      "caught_share": 0.5833333333333334,
+      "caught_per_12": 7.0,
+      "caught_day_per_12": 8.0,
+      "median_alarm_days_per_month": 11.666666666666666,
+      "median_false_alarms_per_month": 10.416666666666668
+     },
+     "0.1": {
+      "caught_share": 0.25,
+      "caught_per_12": 3.0,
+      "caught_day_per_12": 6.0,
+      "median_alarm_days_per_month": 7.041666666666666,
+      "median_false_alarms_per_month": 6.125
+     },
+     "0.2": {
+      "caught_share": 0.041666666666666664,
+      "caught_per_12": 0.5,
+      "caught_day_per_12": 1.0,
+      "median_alarm_days_per_month": 1.5,
+      "median_false_alarms_per_month": 1.3333333333333335
+     },
+     "0.3": {
+      "caught_share": 0.0,
+      "caught_per_12": 0.0,
+      "caught_day_per_12": 0.5,
+      "median_alarm_days_per_month": 0.20833333333333331,
+      "median_false_alarms_per_month": 0.125
+     },
+     "0.5": {
+      "caught_share": 0.0,
+      "caught_per_12": 0.0,
+      "caught_day_per_12": 0.0,
+      "median_alarm_days_per_month": 0.0,
+      "median_false_alarms_per_month": 0.0
+     }
+    },
+    "headline": {
+     "caught_share": 0.25,
+     "caught_per_12": 3.0,
+     "caught_day_per_12": 6.0,
+     "median_alarm_days_per_month": 7.041666666666666,
+     "median_false_alarms_per_month": 6.125
+    }
+   },
+   "gbm": {
+    "n_sites": 2,
+    "median_daily_peak_mape_pct": 17.828081416473402,
+    "median_daily_peak_mae_kw": 16.73446723761737,
+    "sweep": {
+     "0.05": {
+      "caught_share": 0.2916666666666667,
+      "caught_per_12": 3.5,
+      "caught_day_per_12": 5.0,
+      "median_alarm_days_per_month": 6.833333333333334,
+      "median_false_alarms_per_month": 5.5
+     },
+     "0.1": {
+      "caught_share": 0.2916666666666667,
+      "caught_per_12": 3.5,
+      "caught_day_per_12": 3.5,
+      "median_alarm_days_per_month": 4.375,
+      "median_false_alarms_per_month": 3.416666666666667
+     },
+     "0.2": {
+      "caught_share": 0.125,
+      "caught_per_12": 1.5,
+      "caught_day_per_12": 2.0,
+      "median_alarm_days_per_month": 1.9166666666666667,
+      "median_false_alarms_per_month": 1.2916666666666667
+     },
+     "0.3": {
+      "caught_share": 0.0,
+      "caught_per_12": 0.0,
+      "caught_day_per_12": 0.0,
+      "median_alarm_days_per_month": 0.2916666666666667,
+      "median_false_alarms_per_month": 0.25
+     },
+     "0.5": {
+      "caught_share": 0.0,
+      "caught_per_12": 0.0,
+      "caught_day_per_12": 0.0,
+      "median_alarm_days_per_month": 0.0,
+      "median_false_alarms_per_month": 0.0
+     }
+    },
+    "headline": {
+     "caught_share": 0.2916666666666667,
+     "caught_per_12": 3.5,
+     "caught_day_per_12": 3.5,
+     "median_alarm_days_per_month": 4.375,
+     "median_false_alarms_per_month": 3.416666666666667
+    }
+   }
+  },
+  "day_shift": {
+   "naive": {
+    "n_sites": 1,
+    "median_daily_peak_mape_pct": 26.065551392493763,
+    "median_daily_peak_mae_kw": 26.846373515981877,
+    "sweep": {
+     "0.05": {
+      "caught_share": 0.6666666666666666,
+      "caught_per_12": 8.0,
+      "caught_day_per_12": 8.0,
+      "median_alarm_days_per_month": 11.166666666666666,
+      "median_false_alarms_per_month": 9.583333333333334
+     },
+     "0.1": {
+      "caught_share": 0.4166666666666667,
+      "caught_per_12": 5.0,
+      "caught_day_per_12": 8.0,
+      "median_alarm_days_per_month": 6.833333333333333,
+      "median_false_alarms_per_month": 5.666666666666667
+     },
+     "0.2": {
+      "caught_share": 0.08333333333333333,
+      "caught_per_12": 1.0,
+      "caught_day_per_12": 1.0,
+      "median_alarm_days_per_month": 1.4166666666666667,
+      "median_false_alarms_per_month": 1.1666666666666667
+     },
+     "0.3": {
+      "caught_share": 0.0,
+      "caught_per_12": 0.0,
+      "caught_day_per_12": 1.0,
+      "median_alarm_days_per_month": 0.3333333333333333,
+      "median_false_alarms_per_month": 0.16666666666666666
+     },
+     "0.5": {
+      "caught_share": 0.0,
+      "caught_per_12": 0.0,
+      "caught_day_per_12": 0.0,
+      "median_alarm_days_per_month": 0.0,
+      "median_false_alarms_per_month": 0.0
+     }
+    },
+    "headline": {
+     "caught_share": 0.4166666666666667,
+     "caught_per_12": 5.0,
+     "caught_day_per_12": 8.0,
+     "median_alarm_days_per_month": 6.833333333333333,
+     "median_false_alarms_per_month": 5.666666666666667
+    }
+   },
+   "gbm": {
+    "n_sites": 1,
+    "median_daily_peak_mape_pct": 22.811640966332046,
+    "median_daily_peak_mae_kw": 27.047439466022183,
+    "sweep": {
+     "0.05": {
+      "caught_share": 0.16666666666666666,
+      "caught_per_12": 2.0,
+      "caught_day_per_12": 5.0,
+      "median_alarm_days_per_month": 3.5833333333333335,
+      "median_false_alarms_per_month": 2.6666666666666665
+     },
+     "0.1": {
+      "caught_share": 0.16666666666666666,
+      "caught_per_12": 2.0,
+      "caught_day_per_12": 2.0,
+      "median_alarm_days_per_month": 1.5,
+      "median_false_alarms_per_month": 1.1666666666666667
+     },
+     "0.2": {
+      "caught_share": 0.0,
+      "caught_per_12": 0.0,
+      "caught_day_per_12": 1.0,
+      "median_alarm_days_per_month": 0.8333333333333334,
+      "median_false_alarms_per_month": 0.5833333333333334
+     },
+     "0.3": {
+      "caught_share": 0.0,
+      "caught_per_12": 0.0,
+      "caught_day_per_12": 0.0,
+      "median_alarm_days_per_month": 0.08333333333333333,
+      "median_false_alarms_per_month": 0.08333333333333333
+     },
+     "0.5": {
+      "caught_share": 0.0,
+      "caught_per_12": 0.0,
+      "caught_day_per_12": 0.0,
+      "median_alarm_days_per_month": 0.0,
+      "median_false_alarms_per_month": 0.0
+     }
+    },
+    "headline": {
+     "caught_share": 0.16666666666666666,
+     "caught_per_12": 2.0,
+     "caught_day_per_12": 2.0,
+     "median_alarm_days_per_month": 1.5,
+     "median_false_alarms_per_month": 1.1666666666666667
+    }
+   }
+  },
+  "note": "caught_per_12 = billing-peak hours flagged (\u00b11 h) the evening before, scaled to 12 months; day_shift = sites whose weekday 09\u201315 load is >1.5\u00d7 their night load (factory-like)."
+ }
+}

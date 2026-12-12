@@ -1,0 +1,596 @@
+{
+ "source": "mtu",
+ "country": "IE",
+ "sites": {
+  "mi_a": {
+   "naive": {
+    "months": 5,
+    "caught": 0,
+    "caught_day": 0,
+    "alarm_days_per_month": 5.2,
+    "false_alarms_per_month": 4.6,
+    "threshold": 0.1,
+    "sweep": {
+     "0.05": {
+      "caught": 1,
+      "caught_day": 1,
+      "alarm_days_per_month": 12.8,
+      "false_alarms_per_month": 11.0
+     },
+     "0.1": {
+      "caught": 0,
+      "caught_day": 0,
+      "alarm_days_per_month": 5.2,
+      "false_alarms_per_month": 4.6
+     },
+     "0.2": {
+      "caught": 0,
+      "caught_day": 0,
+      "alarm_days_per_month": 0.8,
+      "false_alarms_per_month": 0.8
+     },
+     "0.3": {
+      "caught": 0,
+      "caught_day": 0,
+      "alarm_days_per_month": 0.2,
+      "false_alarms_per_month": 0.2
+     },
+     "0.5": {
+      "caught": 0,
+      "caught_day": 0,
+      "alarm_days_per_month": 0.0,
+      "false_alarms_per_month": 0.0
+     }
+    },
+    "daily_peak_mae_kw": 62.43608278292214,
+    "daily_peak_mape_pct": 38.709180169865355,
+    "detail": [
+     {
+      "month": "2025-08",
+      "peak_day": "2025-08-28",
+      "peak_hour": 8,
+      "peak_kw": 398.5,
+      "p_on_peak_day": 0.017,
+      "by_threshold": {
+       "0.05": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 14,
+        "false_alarms": 13
+       },
+       "0.1": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 7,
+        "false_alarms": 6
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 2,
+        "false_alarms": 2
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     },
+     {
+      "month": "2025-09",
+      "peak_day": "2025-09-29",
+      "peak_hour": 10,
+      "peak_kw": 463.7,
+      "p_on_peak_day": 0.032,
+      "by_threshold": {
+       "0.05": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 9,
+        "false_alarms": 6
+       },
+       "0.1": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 1,
+        "false_alarms": 1
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     },
+     {
+      "month": "2025-10",
+      "peak_day": "2025-10-30",
+      "peak_hour": 10,
+      "peak_kw": 501.5,
+      "p_on_peak_day": 0.046,
+      "by_threshold": {
+       "0.05": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 16,
+        "false_alarms": 15
+       },
+       "0.1": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 10,
+        "false_alarms": 10
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 2,
+        "false_alarms": 2
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 1,
+        "false_alarms": 1
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     },
+     {
+      "month": "2025-11",
+      "peak_day": "2025-11-21",
+      "peak_hour": 8,
+      "peak_kw": 543.9,
+      "p_on_peak_day": 0.0,
+      "by_threshold": {
+       "0.05": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 7,
+        "false_alarms": 5
+       },
+       "0.1": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 3,
+        "false_alarms": 2
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     },
+     {
+      "month": "2025-12",
+      "peak_day": "2025-12-11",
+      "peak_hour": 11,
+      "peak_kw": 539.4,
+      "p_on_peak_day": 0.055,
+      "by_threshold": {
+       "0.05": {
+        "caught": true,
+        "caught_day": true,
+        "alarm_days": 18,
+        "false_alarms": 16
+       },
+       "0.1": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 5,
+        "false_alarms": 4
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     }
+    ]
+   },
+   "gbm": {
+    "months": 5,
+    "caught": 0,
+    "caught_day": 0,
+    "alarm_days_per_month": 1.8,
+    "false_alarms_per_month": 1.6,
+    "threshold": 0.1,
+    "sweep": {
+     "0.05": {
+      "caught": 0,
+      "caught_day": 0,
+      "alarm_days_per_month": 5.4,
+      "false_alarms_per_month": 4.6
+     },
+     "0.1": {
+      "caught": 0,
+      "caught_day": 0,
+      "alarm_days_per_month": 1.8,
+      "false_alarms_per_month": 1.6
+     },
+     "0.2": {
+      "caught": 0,
+      "caught_day": 0,
+      "alarm_days_per_month": 0.8,
+      "false_alarms_per_month": 0.8
+     },
+     "0.3": {
+      "caught": 0,
+      "caught_day": 0,
+      "alarm_days_per_month": 0.0,
+      "false_alarms_per_month": 0.0
+     },
+     "0.5": {
+      "caught": 0,
+      "caught_day": 0,
+      "alarm_days_per_month": 0.0,
+      "false_alarms_per_month": 0.0
+     }
+    },
+    "daily_peak_mae_kw": 64.74187889506196,
+    "daily_peak_mape_pct": 32.72741836759566,
+    "detail": [
+     {
+      "month": "2025-08",
+      "peak_day": "2025-08-28",
+      "peak_hour": 8,
+      "peak_kw": 398.5,
+      "p_on_peak_day": 0.022,
+      "by_threshold": {
+       "0.05": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 5,
+        "false_alarms": 4
+       },
+       "0.1": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 1,
+        "false_alarms": 1
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     },
+     {
+      "month": "2025-09",
+      "peak_day": "2025-09-29",
+      "peak_hour": 10,
+      "peak_kw": 463.7,
+      "p_on_peak_day": 0.009,
+      "by_threshold": {
+       "0.05": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 2,
+        "false_alarms": 0
+       },
+       "0.1": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 1,
+        "false_alarms": 0
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     },
+     {
+      "month": "2025-10",
+      "peak_day": "2025-10-30",
+      "peak_hour": 10,
+      "peak_kw": 501.5,
+      "p_on_peak_day": 0.001,
+      "by_threshold": {
+       "0.05": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 7,
+        "false_alarms": 7
+       },
+       "0.1": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 2,
+        "false_alarms": 2
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 1,
+        "false_alarms": 1
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     },
+     {
+      "month": "2025-11",
+      "peak_day": "2025-11-21",
+      "peak_hour": 8,
+      "peak_kw": 543.9,
+      "p_on_peak_day": 0.008,
+      "by_threshold": {
+       "0.05": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 12,
+        "false_alarms": 11
+       },
+       "0.1": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 5,
+        "false_alarms": 5
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 3,
+        "false_alarms": 3
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     },
+     {
+      "month": "2025-12",
+      "peak_day": "2025-12-11",
+      "peak_hour": 11,
+      "peak_kw": 539.4,
+      "p_on_peak_day": 0.01,
+      "by_threshold": {
+       "0.05": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 1,
+        "false_alarms": 1
+       },
+       "0.1": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.2": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.3": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       },
+       "0.5": {
+        "caught": false,
+        "caught_day": false,
+        "alarm_days": 0,
+        "false_alarms": 0
+       }
+      }
+     }
+    ]
+   },
+   "peak_kw": 543.9017258083331,
+   "day_night_ratio": 1.1087977185569926
+  }
+ },
+ "summary": {
+  "threshold": 0.1,
+  "all": {
+   "naive": {
+    "n_sites": 1,
+    "median_daily_peak_mape_pct": 38.709180169865355,
+    "median_daily_peak_mae_kw": 62.43608278292214,
+    "sweep": {
+     "0.05": {
+      "caught_share": 0.2,
+      "caught_per_12": 2.4,
+      "caught_day_per_12": 2.4,
+      "median_alarm_days_per_month": 12.8,
+      "median_false_alarms_per_month": 11.0
+     },
+     "0.1": {
+      "caught_share": 0.0,
+      "caught_per_12": 0.0,
+      "caught_day_per_12": 0.0,
+      "median_alarm_days_per_month": 5.2,
+      "median_false_alarms_per_month": 4.6
+     },
+     "0.2": {
+      "caught_share": 0.0,
+      "caught_per_12": 0.0,
+      "caught_day_per_12": 0.0,
+      "median_alarm_days_per_month": 0.8,
+      "median_false_alarms_per_month": 0.8
+     },
+     "0.3": {
+      "caught_share": 0.0,
+      "caught_per_12": 0.0,
+      "caught_day_per_12": 0.0,
+      "median_alarm_days_per_month": 0.2,
+      "median_false_alarms_per_month": 0.2
+     },
+     "0.5": {
+      "caught_share": 0.0,
+      "caught_per_12": 0.0,
+      "caught_day_per_12": 0.0,
+      "median_alarm_days_per_month": 0.0,
+      "median_false_alarms_per_month": 0.0
+     }
+    },
+    "headline": {
+     "caught_share": 0.0,
+     "caught_per_12": 0.0,
+     "caught_day_per_12": 0.0,
+     "median_alarm_days_per_month": 5.2,
+     "median_false_alarms_per_month": 4.6
+    }
+   },
+   "gbm": {
+    "n_sites": 1,
+    "median_daily_peak_mape_pct": 32.72741836759566,
+    "median_daily_peak_mae_kw": 64.74187889506196,
+    "sweep": {
+     "0.05": {
+      "caught_share": 0.0,
+      "caught_per_12": 0.0,
+      "caught_day_per_12": 0.0,
+      "median_alarm_days_per_month": 5.4,
+      "median_false_alarms_per_month": 4.6
+     },
+     "0.1": {
+      "caught_share": 0.0,
+      "caught_per_12": 0.0,
+      "caught_day_per_12": 0.0,
+      "median_alarm_days_per_month": 1.8,
+      "median_false_alarms_per_month": 1.6
+     },
+     "0.2": {
+      "caught_share": 0.0,
+      "caught_per_12": 0.0,
+      "caught_day_per_12": 0.0,
+      "median_alarm_days_per_month": 0.8,
+      "median_false_alarms_per_month": 0.8
+     },
+     "0.3": {
+      "caught_share": 0.0,
+      "caught_per_12": 0.0,
+      "caught_day_per_12": 0.0,
+      "median_alarm_days_per_month": 0.0,
+      "median_false_alarms_per_month": 0.0
+     },
+     "0.5": {
+      "caught_share": 0.0,
+      "caught_per_12": 0.0,
+      "caught_day_per_12": 0.0,
+      "median_alarm_days_per_month": 0.0,
+      "median_false_alarms_per_month": 0.0
+     }
+    },
+    "headline": {
+     "caught_share": 0.0,
+     "caught_per_12": 0.0,
+     "caught_day_per_12": 0.0,
+     "median_alarm_days_per_month": 1.8,
+     "median_false_alarms_per_month": 1.6
+    }
+   }
+  },
+  "day_shift": {
+   "naive": {},
+   "gbm": {}
+  },
+  "note": "caught_per_12 = billing-peak hours flagged (\u00b11 h) the evening before, scaled to 12 months; day_shift = sites whose weekday 09\u201315 load is >1.5\u00d7 their night load (factory-like)."
+ }
+}
