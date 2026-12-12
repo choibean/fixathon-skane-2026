@@ -54,3 +54,10 @@ Script: `analysis/bill.py`, results per company: `analysis/real_companies_kraftr
   - **X = 20%: median saved ≈36k kr/yr (p25 21k, p75 98k), ≈23 kW = 19% of peak.**
   - Savings scale almost 1:1 with X, so X must come from real machine data (William's customer, Irish per-machine factory).
 - Scaled (our estimate): Skåne 800 firms × 11–23 kW ≈ **9–18 MW**; Sweden 5,700 × 18–36k kr ≈ **100–210 MSEK/yr** (before any "addressable" cut). Lower than the earlier 230–410 MSEK / 20–50 MW from simulations.
+
+## Findings, Irish manufacturing plant with 43 sub-meters (MTU, Zenodo 19180972, CC BY 4.0)
+Presses, mixers, compressors, HVAC; 15-min, 2025. Site grid import metered from 22 May 2025 → analysed Jun–Dec 2025. Script `analysis/mtu.py`.
+- Site: average 234 kW, highest hour 544 kW. Weekday ramp 06→08h: 244 → 304 → 321 → 327 kW.
+- **Monthly peaks Jun–Dec: all 08:00–11:00 on weekdays** (start-of-production ramp, then overlap).
+- What runs at the peak hour (share of site load, metered part = 70%): presses 39% (main + drives + cell), **compressed air 9%, air extraction 9%, utilities 5%, AHU 2%, press heating 1%**, mixing 3%.
+- Movable-type loads (compressed air with tank, extraction/AHU short pause, utilities, press pre-heat) ≈ 20–27% of peak-hour load. If about half of that can move in a given hour → **≈10–13% movable**. So the 10% case in the billing model is realistic; 20% is an upper case.
