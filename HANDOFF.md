@@ -19,6 +19,11 @@ Repo: https://github.com/choibean/fixathon-skane-2026 (private). Rule: always co
 - **Data:** Johan Källstrand.
 - **Implementation plan (`IMPLEMENTATION_PLAN.md`) and its build:** Rasmus Alpsten.
 
+## Real customer data (coming)
+- William Kalläne is getting **real data from one of his customers, anonymized**. It replaces the simulated per-factory cut (today 24–66 kW / 41–103 kW / 103 kW across our sims) as the base for BOTH headlines (money and MW).
+- Store in `data/customer/` (gitignored, local only). Never show the name or raw data; only derived, anonymized numbers in slides.
+- Ask for: 15-min or hourly meter export for 12 months (Mina sidor CSV), the grid company + tariff (or an invoice), subscribed kW, shift times, the main machines (type, kW, start time), and written OK to use anonymized numbers in the pitch.
+
 ## Where things are
 - `IMPLEMENTATION_PLAN.md` – the build plan (engine/ api/ web/, MILP, forecaster, NILM, savings, operator plan, FastAPI, React) + positioning + 9b demo/pilot/contract finder/backtest. Nobody has started engine/ code yet (only `engine/config/templates/plastics_factory.json`, `engine/TWIN.md`). Team tracks proposed: 1 engine, 2 intelligence, 3 API+web, 4 story+visuals. Open: chiller precedence rule infeasible (see template `_open_questions`).
 - `showcase/` – presentation site: `index.html` (scrollytelling v1, 11 steps, lens switch customer/behind/value), `engine.js` (in-browser model: baseline 285 kW → optimized 182 kW, ~13.5k kr/month, solves in ~3 ms, EN/SV rule parser), `data.js` from `build_data.py` (template + real SE4 9 Dec 2026 prices, eSett up-reg 1,960 €/MWh at 08:00, SE4 load).

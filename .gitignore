@@ -7,5 +7,8 @@ __pycache__/
 
 # GoldenSpike export: private product data, not shared unless Johannes decides
 data/goldenspike/
+
+# Real customer data (William's customer, anonymized): local only, never in git
+data/customer/
 !data/raw/grid_stress/
 !data/raw/rebase/

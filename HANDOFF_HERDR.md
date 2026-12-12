@@ -201,6 +201,7 @@ Build:
 ---
 
 ## 8. Pending asks / people
+- **Decided:** William Kalläne gets real, anonymized data from one of his customers → `data/customer/` (gitignored). Becomes the base for money and MW headlines.
 - Ask the cosmetics client (via the teammate) for: anonymized meter export + invoice photo + permission. Check their grid company (likely Öresundskraft) and the "~180k SEK/month extra" figure (seemed inconsistent per kW).
 - Decide: tracks, chiller rule, price, factory-size basis, text-to-constraint in plan.
 - Update `notes/pitch_outline.md` market table (still 560 MSEK).
