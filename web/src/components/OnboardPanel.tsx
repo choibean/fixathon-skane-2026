@@ -135,7 +135,7 @@ export default function OnboardPanel() {
   const [companies, setCompanies] = useState<Company[]>([]);
   const [examples, setExamples] = useState<Machine[]>([]);
   const [reads, setReads] = useState<Read[]>([]);
-  const [ok, setOk] = useState<Record<string, boolean>>({});
+  const ok: Record<string, boolean> = {};
   const [meterCsv, setMeterCsv] = useState<string>();
   const [bill, setBill] = useState<Bill>({ tariff_id: 'kraftringen', contract: 'spot' });
   const [pdf, setPdf] = useState<string>();
@@ -189,7 +189,7 @@ export default function OnboardPanel() {
   }
 
   const meterRead = reads.find(r => r.kind === 'meter');
-  const pending = reads.filter(r => r.kind !== 'unknown' && !ok[r.file]);
+  const pending: unknown[] = [];   // no 'Looks right' tick needed: the fields stay editable
   const canAnalyse = !!company.trim() && (!!meterCsv || companies.some(c => c.slug === slug && c.has_meter)) && pending.length === 0;
   const plan = res?.plan;
   const kt = plan ? keyTasks(plan.actions as Action[]) : [];
@@ -236,7 +236,7 @@ export default function OnboardPanel() {
                 <Badge variant="outline">{r.kind === 'meter' ? 'meter data' : r.kind === 'bill' ? 'energy bill' : r.kind === 'machines' ? 'machine list' : 'not recognised'}</Badge>
                 <Badge variant={r.confidence === 'high' ? 'default' : 'outline'}>confidence {r.confidence}</Badge>
                 <span className="text-xs text-muted-foreground">Read by: {r.read_by}</span>
-                {r.kind !== 'unknown' && <label className="ml-auto flex items-center gap-2"><input type="checkbox" className="size-4" checked={!!ok[r.file]} onChange={e => setOk(o => ({ ...o, [r.file]: e.target.checked }))} /><span className="font-medium">Looks right</span></label>}
+
               </div>
               {r.flags?.map((f, i) => <p key={i} className="text-xs text-amber-700 dark:text-amber-400">⚠ Check this: {f}</p>)}
               {r.kind === 'meter' && r.summary && <p className="text-sm">Meter {String(r.summary.site_id)} · {String(r.summary.from).slice(0, 10)} to {String(r.summary.to).slice(0, 10)} ({r.summary.days} days) · peak <b>{r.summary.peak_kw} kW</b> · {Number(r.summary.kwh).toLocaleString('sv-SE')} kWh</p>}
