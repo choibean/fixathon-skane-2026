@@ -1,0 +1,540 @@
+{
+  "assumptions": {
+    "eur_sek": 11.0,
+    "energy_tax_sek_kwh": 0.006,
+    "supplier_margin_sek_kwh": 0.04,
+    "base_load_share": 0.08,
+    "load_shape": "sim/out/timeseries.csv 2026-12-02, weekdays only, no seasonality",
+    "year": [
+      "2025-12-01",
+      "2026-11-30"
+    ],
+    "excludes": "VAT, reactive power, overuse penalties"
+  },
+  "price_stats_sek_kwh": {
+    "se4_mean_sek_kwh": 1.125,
+    "se4_winter_mean": 1.289,
+    "se4_summer_mean": 1.009,
+    "se4_minus_se3_mean": 0.278,
+    "share_quarters_se4_gt_se3": 0.769,
+    "daily_spread_median": 1.47,
+    "daily_spread_p90": 2.394,
+    "weekday_06_09_mean": 1.517,
+    "night_00_05_mean": 0.946,
+    "share_quarters_above_2_sek": 0.124,
+    "max": 8.77,
+    "min": -0.17
+  },
+  "by_size": {
+    "100": {
+      "Kraftringen": {
+        "baseline": {
+          "spot_and_supply": 386742.0,
+          "grid_fixed": 3840.0,
+          "grid_peak": 133457.0,
+          "grid_energy": 39031.0,
+          "total": 563070.0,
+          "peak_share": 0.237,
+          "kwh": 290902.0
+        },
+        "smart": {
+          "spot_and_supply": 367032.0,
+          "grid_fixed": 3840.0,
+          "grid_peak": 100440.0,
+          "grid_energy": 37112.0,
+          "total": 508424.0,
+          "peak_share": 0.198,
+          "kwh": 277107.0
+        },
+        "saved_sek_year": 54647,
+        "saved_peak_fees_sek_year": 33018,
+        "december_baseline": {
+          "spot_and_supply": 21534,
+          "grid_fixed": 320,
+          "grid_peak": 13498,
+          "grid_energy": 2797
+        }
+      },
+      "Kalmar Energi": {
+        "baseline": {
+          "spot_and_supply": 386742.0,
+          "grid_fixed": 16361.0,
+          "grid_peak": 78649.0,
+          "grid_energy": 36006.0,
+          "total": 517758.0,
+          "peak_share": 0.152,
+          "kwh": 290902.0
+        },
+        "smart": {
+          "spot_and_supply": 367032.0,
+          "grid_fixed": 16361.0,
+          "grid_peak": 57711.0,
+          "grid_energy": 34196.0,
+          "total": 475301.0,
+          "peak_share": 0.121,
+          "kwh": 277107.0
+        },
+        "saved_sek_year": 42457,
+        "saved_peak_fees_sek_year": 20937,
+        "december_baseline": {
+          "spot_and_supply": 21534,
+          "grid_fixed": 1363,
+          "grid_peak": 6554,
+          "grid_energy": 2230
+        }
+      },
+      "Oresundskraft": {
+        "baseline": {
+          "spot_and_supply": 386742.0,
+          "grid_fixed": 7600.0,
+          "grid_peak": 122942.0,
+          "grid_energy": 30886.0,
+          "total": 548170.0,
+          "peak_share": 0.224,
+          "kwh": 290902.0
+        },
+        "smart": {
+          "spot_and_supply": 367032.0,
+          "grid_fixed": 7600.0,
+          "grid_peak": 90213.0,
+          "grid_energy": 29353.0,
+          "total": 494198.0,
+          "peak_share": 0.183,
+          "kwh": 277107.0
+        },
+        "saved_sek_year": 53972,
+        "saved_peak_fees_sek_year": 32729,
+        "december_baseline": {
+          "spot_and_supply": 21534,
+          "grid_fixed": 633,
+          "grid_peak": 12264,
+          "grid_energy": 2085
+        }
+      },
+      "Karlshamn Energi": {
+        "baseline": {
+          "spot_and_supply": 386742.0,
+          "grid_fixed": 14800.0,
+          "grid_peak": 67168.0,
+          "grid_energy": 56104.0,
+          "total": 524815.0,
+          "peak_share": 0.128,
+          "kwh": 290902.0
+        },
+        "smart": {
+          "spot_and_supply": 367032.0,
+          "grid_fixed": 14800.0,
+          "grid_peak": 49287.0,
+          "grid_energy": 53024.0,
+          "total": 484143.0,
+          "peak_share": 0.102,
+          "kwh": 277107.0
+        },
+        "saved_sek_year": 40671,
+        "saved_peak_fees_sek_year": 17881,
+        "december_baseline": {
+          "spot_and_supply": 21534,
+          "grid_fixed": 1233,
+          "grid_peak": 5597,
+          "grid_energy": 4418
+        }
+      },
+      "Vaxjo Energi": {
+        "baseline": {
+          "spot_and_supply": 386742.0,
+          "grid_fixed": 55200.0,
+          "grid_peak": 33947.0,
+          "grid_energy": 53759.0,
+          "total": 529647.0,
+          "peak_share": 0.064,
+          "kwh": 290902.0
+        },
+        "smart": {
+          "spot_and_supply": 367032.0,
+          "grid_fixed": 55200.0,
+          "grid_peak": 29094.0,
+          "grid_energy": 51209.0,
+          "total": 502535.0,
+          "peak_share": 0.058,
+          "kwh": 277107.0
+        },
+        "saved_sek_year": 27112,
+        "saved_peak_fees_sek_year": 4853,
+        "december_baseline": {
+          "spot_and_supply": 21534,
+          "grid_fixed": 4600,
+          "grid_peak": 6789,
+          "grid_energy": 4695
+        }
+      },
+      "E.ON (UNCONFIRMED)": {
+        "baseline": {
+          "spot_and_supply": 386742.0,
+          "grid_fixed": 8652.0,
+          "grid_peak": 124193.0,
+          "grid_energy": 58255.0,
+          "total": 577842.0,
+          "peak_share": 0.215,
+          "kwh": 290902.0
+        },
+        "smart": {
+          "spot_and_supply": 367032.0,
+          "grid_fixed": 8652.0,
+          "grid_peak": 91131.0,
+          "grid_energy": 55423.0,
+          "total": 522238.0,
+          "peak_share": 0.175,
+          "kwh": 277107.0
+        },
+        "saved_sek_year": 55604,
+        "saved_peak_fees_sek_year": 33062,
+        "december_baseline": {
+          "spot_and_supply": 21534,
+          "grid_fixed": 721,
+          "grid_peak": 10349,
+          "grid_energy": 4463
+        }
+      }
+    },
+    "250": {
+      "Kraftringen": {
+        "baseline": {
+          "spot_and_supply": 966855.0,
+          "grid_fixed": 3840.0,
+          "grid_peak": 333643.0,
+          "grid_energy": 97578.0,
+          "total": 1401916.0,
+          "peak_share": 0.238,
+          "kwh": 727255.0
+        },
+        "smart": {
+          "spot_and_supply": 917581.0,
+          "grid_fixed": 3840.0,
+          "grid_peak": 251099.0,
+          "grid_energy": 92779.0,
+          "total": 1265299.0,
+          "peak_share": 0.198,
+          "kwh": 692768.0
+        },
+        "saved_sek_year": 136617,
+        "saved_peak_fees_sek_year": 82544,
+        "december_baseline": {
+          "spot_and_supply": 53835,
+          "grid_fixed": 320,
+          "grid_peak": 33744,
+          "grid_energy": 6992
+        }
+      },
+      "Kalmar Energi": {
+        "baseline": {
+          "spot_and_supply": 966855.0,
+          "grid_fixed": 16361.0,
+          "grid_peak": 196621.0,
+          "grid_energy": 90015.0,
+          "total": 1269853.0,
+          "peak_share": 0.155,
+          "kwh": 727255.0
+        },
+        "smart": {
+          "spot_and_supply": 917581.0,
+          "grid_fixed": 16361.0,
+          "grid_peak": 144278.0,
+          "grid_energy": 85491.0,
+          "total": 1163711.0,
+          "peak_share": 0.124,
+          "kwh": 692768.0
+        },
+        "saved_sek_year": 106142,
+        "saved_peak_fees_sek_year": 52343,
+        "december_baseline": {
+          "spot_and_supply": 53835,
+          "grid_fixed": 1363,
+          "grid_peak": 16385,
+          "grid_energy": 5575
+        }
+      },
+      "Oresundskraft": {
+        "baseline": {
+          "spot_and_supply": 966855.0,
+          "grid_fixed": 7600.0,
+          "grid_peak": 307355.0,
+          "grid_energy": 77215.0,
+          "total": 1359024.0,
+          "peak_share": 0.226,
+          "kwh": 727255.0
+        },
+        "smart": {
+          "spot_and_supply": 917581.0,
+          "grid_fixed": 7600.0,
+          "grid_peak": 225533.0,
+          "grid_energy": 73382.0,
+          "total": 1224096.0,
+          "peak_share": 0.184,
+          "kwh": 692768.0
+        },
+        "saved_sek_year": 134929,
+        "saved_peak_fees_sek_year": 81822,
+        "december_baseline": {
+          "spot_and_supply": 53835,
+          "grid_fixed": 633,
+          "grid_peak": 30661,
+          "grid_energy": 5213
+        }
+      },
+      "Karlshamn Energi": {
+        "baseline": {
+          "spot_and_supply": 966855.0,
+          "grid_fixed": 14800.0,
+          "grid_peak": 167921.0,
+          "grid_energy": 140261.0,
+          "total": 1289837.0,
+          "peak_share": 0.13,
+          "kwh": 727255.0
+        },
+        "smart": {
+          "spot_and_supply": 917581.0,
+          "grid_fixed": 14800.0,
+          "grid_peak": 123218.0,
+          "grid_energy": 132559.0,
+          "total": 1188158.0,
+          "peak_share": 0.104,
+          "kwh": 692768.0
+        },
+        "saved_sek_year": 101679,
+        "saved_peak_fees_sek_year": 44703,
+        "december_baseline": {
+          "spot_and_supply": 53835,
+          "grid_fixed": 1233,
+          "grid_peak": 13993,
+          "grid_energy": 11046
+        }
+      },
+      "Vaxjo Energi": {
+        "baseline": {
+          "spot_and_supply": 966855.0,
+          "grid_fixed": 125544.0,
+          "grid_peak": 84866.0,
+          "grid_energy": 134397.0,
+          "total": 1311662.0,
+          "peak_share": 0.065,
+          "kwh": 727255.0
+        },
+        "smart": {
+          "spot_and_supply": 917581.0,
+          "grid_fixed": 125544.0,
+          "grid_peak": 72734.0,
+          "grid_energy": 128024.0,
+          "total": 1243882.0,
+          "peak_share": 0.058,
+          "kwh": 692768.0
+        },
+        "saved_sek_year": 67780,
+        "saved_peak_fees_sek_year": 12132,
+        "december_baseline": {
+          "spot_and_supply": 53835,
+          "grid_fixed": 10462,
+          "grid_peak": 16973,
+          "grid_energy": 11737
+        }
+      },
+      "E.ON (UNCONFIRMED)": {
+        "baseline": {
+          "spot_and_supply": 966855.0,
+          "grid_fixed": 8652.0,
+          "grid_peak": 310482.0,
+          "grid_energy": 145637.0,
+          "total": 1431626.0,
+          "peak_share": 0.217,
+          "kwh": 727255.0
+        },
+        "smart": {
+          "spot_and_supply": 917581.0,
+          "grid_fixed": 8652.0,
+          "grid_peak": 227828.0,
+          "grid_energy": 138557.0,
+          "total": 1292617.0,
+          "peak_share": 0.176,
+          "kwh": 692768.0
+        },
+        "saved_sek_year": 139009,
+        "saved_peak_fees_sek_year": 82654,
+        "december_baseline": {
+          "spot_and_supply": 53835,
+          "grid_fixed": 721,
+          "grid_peak": 25873,
+          "grid_energy": 11158
+        }
+      }
+    },
+    "800": {
+      "Kraftringen": {
+        "baseline": {
+          "spot_and_supply": 3093935.0,
+          "grid_fixed": 3840.0,
+          "grid_peak": 1067659.0,
+          "grid_energy": 312249.0,
+          "total": 4477683.0,
+          "peak_share": 0.238,
+          "kwh": 2327217.0
+        },
+        "smart": {
+          "spot_and_supply": 2936258.0,
+          "grid_fixed": 3840.0,
+          "grid_peak": 803517.0,
+          "grid_energy": 296894.0,
+          "total": 4040510.0,
+          "peak_share": 0.199,
+          "kwh": 2216858.0
+        },
+        "saved_sek_year": 437173,
+        "saved_peak_fees_sek_year": 264141,
+        "december_baseline": {
+          "spot_and_supply": 172273,
+          "grid_fixed": 320,
+          "grid_peak": 107982,
+          "grid_energy": 22373
+        }
+      },
+      "Kalmar Energi": {
+        "baseline": {
+          "spot_and_supply": 3093935.0,
+          "grid_fixed": 16361.0,
+          "grid_peak": 629188.0,
+          "grid_energy": 288050.0,
+          "total": 4027534.0,
+          "peak_share": 0.156,
+          "kwh": 2327217.0
+        },
+        "smart": {
+          "spot_and_supply": 2936258.0,
+          "grid_fixed": 16361.0,
+          "grid_peak": 461690.0,
+          "grid_energy": 273571.0,
+          "total": 3687881.0,
+          "peak_share": 0.125,
+          "kwh": 2216858.0
+        },
+        "saved_sek_year": 339654,
+        "saved_peak_fees_sek_year": 167498,
+        "december_baseline": {
+          "spot_and_supply": 172273,
+          "grid_fixed": 1363,
+          "grid_peak": 52432,
+          "grid_energy": 17841
+        }
+      },
+      "Oresundskraft": {
+        "baseline": {
+          "spot_and_supply": 3093935.0,
+          "grid_fixed": 7600.0,
+          "grid_peak": 983535.0,
+          "grid_energy": 247087.0,
+          "total": 4332158.0,
+          "peak_share": 0.227,
+          "kwh": 2327217.0
+        },
+        "smart": {
+          "spot_and_supply": 2936258.0,
+          "grid_fixed": 7600.0,
+          "grid_peak": 721705.0,
+          "grid_energy": 234822.0,
+          "total": 3900386.0,
+          "peak_share": 0.185,
+          "kwh": 2216858.0
+        },
+        "saved_sek_year": 431772,
+        "saved_peak_fees_sek_year": 261830,
+        "december_baseline": {
+          "spot_and_supply": 172273,
+          "grid_fixed": 633,
+          "grid_peak": 98114,
+          "grid_energy": 16682
+        }
+      },
+      "Karlshamn Energi": {
+        "baseline": {
+          "spot_and_supply": 3093935.0,
+          "grid_fixed": 14800.0,
+          "grid_peak": 537346.0,
+          "grid_energy": 448836.0,
+          "total": 4094917.0,
+          "peak_share": 0.131,
+          "kwh": 2327217.0
+        },
+        "smart": {
+          "spot_and_supply": 2936258.0,
+          "grid_fixed": 14800.0,
+          "grid_peak": 394297.0,
+          "grid_energy": 424190.0,
+          "total": 3769546.0,
+          "peak_share": 0.105,
+          "kwh": 2216858.0
+        },
+        "saved_sek_year": 325371,
+        "saved_peak_fees_sek_year": 143049,
+        "december_baseline": {
+          "spot_and_supply": 172273,
+          "grid_fixed": 1233,
+          "grid_peak": 44779,
+          "grid_energy": 35346
+        }
+      },
+      "Vaxjo Energi": {
+        "baseline": {
+          "spot_and_supply": 3093935.0,
+          "grid_fixed": 348132.0,
+          "grid_peak": 165659.0,
+          "grid_energy": 318829.0,
+          "total": 3926555.0,
+          "peak_share": 0.042,
+          "kwh": 2327217.0
+        },
+        "smart": {
+          "spot_and_supply": 2936258.0,
+          "grid_fixed": 348132.0,
+          "grid_peak": 141977.0,
+          "grid_energy": 303710.0,
+          "total": 3730076.0,
+          "peak_share": 0.038,
+          "kwh": 2216858.0
+        },
+        "saved_sek_year": 196479,
+        "saved_peak_fees_sek_year": 23682,
+        "december_baseline": {
+          "spot_and_supply": 172273,
+          "grid_fixed": 29011,
+          "grid_peak": 33132,
+          "grid_energy": 27844
+        }
+      },
+      "E.ON (UNCONFIRMED)": {
+        "baseline": {
+          "spot_and_supply": 3093935.0,
+          "grid_fixed": 8652.0,
+          "grid_peak": 993542.0,
+          "grid_energy": 466040.0,
+          "total": 4562169.0,
+          "peak_share": 0.218,
+          "kwh": 2327217.0
+        },
+        "smart": {
+          "spot_and_supply": 2936258.0,
+          "grid_fixed": 8652.0,
+          "grid_peak": 729048.0,
+          "grid_energy": 443381.0,
+          "total": 4117339.0,
+          "peak_share": 0.177,
+          "kwh": 2216858.0
+        },
+        "saved_sek_year": 444830,
+        "saved_peak_fees_sek_year": 264494,
+        "december_baseline": {
+          "spot_and_supply": 172273,
+          "grid_fixed": 721,
+          "grid_peak": 82795,
+          "grid_energy": 35706
+        }
+      }
+    }
+  }
+}
