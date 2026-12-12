@@ -1,0 +1,218 @@
+{
+ "injection_moulding": {
+  "dk36": "CG",
+  "industry": "Plast-, glas- og betonindustri (plastics, glass, concrete)",
+  "basis": "reference",
+  "sector_we_ratio": NaN,
+  "size_band_kw": [
+   80,
+   600
+  ],
+  "n_candidates": 7,
+  "best": {
+   "source": "kit",
+   "site": "2016_LG14",
+   "peak_kw": 346.0,
+   "typical_kw": 289.5,
+   "we_ratio": 0.5,
+   "r": 0.948
+  },
+  "top3": [
+   {
+    "source": "kit",
+    "site": "2016_LG14",
+    "peak_kw": 346.0,
+    "typical_kw": 289.5,
+    "we_ratio": 0.5,
+    "r": 0.948
+   },
+   {
+    "source": "kit",
+    "site": "2016_LG10",
+    "peak_kw": 123.9,
+    "typical_kw": 107.0,
+    "we_ratio": 1.03,
+    "r": 0.848
+   },
+   {
+    "source": "kit",
+    "site": "2016_LG18",
+    "peak_kw": 496.0,
+    "typical_kw": 404.0,
+    "we_ratio": 0.19,
+    "r": 0.826
+   }
+  ],
+  "sector_profile": [
+   0.551,
+   0.551,
+   0.551,
+   0.551,
+   0.551,
+   0.551,
+   1.224,
+   1.224,
+   1.224,
+   1.224,
+   1.224,
+   1.224,
+   1.224,
+   1.224,
+   1.224,
+   1.224,
+   1.224,
+   1.224,
+   1.224,
+   1.224,
+   1.224,
+   1.224,
+   0.551,
+   0.551
+  ],
+  "assigned": true
+ },
+ "heat_treatment": {
+  "dk36": "CH",
+  "industry": "Metalindustri (metal industry)",
+  "basis": "reference",
+  "sector_we_ratio": NaN,
+  "size_band_kw": [
+   300,
+   1500
+  ],
+  "n_candidates": 6,
+  "best": {
+   "source": "kit",
+   "site": "2016_LG18",
+   "peak_kw": 496.0,
+   "typical_kw": 404.0,
+   "we_ratio": 0.19,
+   "r": 0.826
+  },
+  "top3": [
+   {
+    "source": "kit",
+    "site": "2016_LG18",
+    "peak_kw": 496.0,
+    "typical_kw": 404.0,
+    "we_ratio": 0.19,
+    "r": 0.826
+   },
+   {
+    "source": "kit",
+    "site": "2016_LG2",
+    "peak_kw": 1731.8,
+    "typical_kw": 1437.3,
+    "we_ratio": 0.48,
+    "r": 0.754
+   },
+   {
+    "source": "kit",
+    "site": "2016_LG9",
+    "peak_kw": 1106.5,
+    "typical_kw": 932.5,
+    "we_ratio": 0.2,
+    "r": 0.733
+   }
+  ],
+  "sector_profile": [
+   0.778,
+   0.778,
+   0.778,
+   0.778,
+   0.778,
+   0.778,
+   1.111,
+   1.111,
+   1.111,
+   1.111,
+   1.111,
+   1.111,
+   1.111,
+   1.111,
+   1.111,
+   1.111,
+   1.111,
+   1.111,
+   1.111,
+   1.111,
+   1.111,
+   1.111,
+   0.778,
+   0.778
+  ],
+  "assigned": true
+ },
+ "industrial_laundry": {
+  "dk36": "S",
+  "industry": "Andre serviceydelser (other services, incl. laundries)",
+  "basis": "reference",
+  "sector_we_ratio": NaN,
+  "size_band_kw": [
+   80,
+   600
+  ],
+  "n_candidates": 7,
+  "best": {
+   "source": "kit",
+   "site": "2017_LG29",
+   "peak_kw": 111.4,
+   "typical_kw": 104.7,
+   "we_ratio": 0.76,
+   "r": 0.925
+  },
+  "top3": [
+   {
+    "source": "kit",
+    "site": "2017_LG29",
+    "peak_kw": 111.4,
+    "typical_kw": 104.7,
+    "we_ratio": 0.76,
+    "r": 0.925
+   },
+   {
+    "source": "kit",
+    "site": "2016_LG5",
+    "peak_kw": 110.1,
+    "typical_kw": 100.0,
+    "we_ratio": 0.36,
+    "r": 0.838
+   },
+   {
+    "source": "kit",
+    "site": "2016_LG18",
+    "peak_kw": 496.0,
+    "typical_kw": 404.0,
+    "we_ratio": 0.19,
+    "r": 0.817
+   }
+  ],
+  "sector_profile": [
+   0.298,
+   0.298,
+   0.298,
+   0.298,
+   0.298,
+   0.298,
+   0.298,
+   1.983,
+   1.983,
+   1.983,
+   1.983,
+   1.983,
+   1.983,
+   1.983,
+   1.983,
+   1.983,
+   1.983,
+   0.298,
+   0.298,
+   0.298,
+   0.298,
+   0.298,
+   0.298,
+   0.298
+  ],
+  "assigned": true
+ }
+}

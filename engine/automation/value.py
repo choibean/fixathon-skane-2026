@@ -104,8 +104,17 @@ def _template_source(site_ref: str) -> str:
     except Exception:
         meter = None
     if meter:
-        return f"real meter day (SINTEF, {meter['day']}) + modelled machines: {days}"
+        return (f"{meter.get('label') or 'real meter of a comparable factory'}. The year is that meter's last 12 full "
+                f"months; 'after' cuts each day's peak by the share the plan cut on {TEMPLATE_DATE}")
     return f"template (synthetic): {days}"
+
+
+def _site_meter(site_ref: str) -> dict | None:
+    try:
+        from .site_model import load_site
+        return load_site(site_ref).site.meter
+    except Exception:
+        return None
 
 
 def load_site_year(site_ref: str, year: int | None = None, tariff_id: str | None = None) -> dict:
@@ -113,6 +122,15 @@ def load_site_year(site_ref: str, year: int | None = None, tariff_id: str | None
 
     Real sites: the last 12 full months (or calendar ``year``). Templates: synthetic year.
     """
+    meter = _site_meter(site_ref) if is_template(site_ref) else None
+    if meter:
+        # Niche site on a real factory meter: bill its real year; the plan's day cut sets the movable share.
+        t = _template_plan(site_ref, tariff_id)
+        h = _real_frame(f"{meter['source']}:{meter['site']}")["kw"].resample("1h").mean().dropna()
+        h = h[h.index.year == year] if year else annual_billing.last_full_year(h)
+        cut = 1 - float(np.max(t["weekday_after"])) / max(float(np.max(t["weekday_before"])), 1e-9)
+        return {"kind": "real", "name": t["name"], "hourly": h, "after": annual_billing.shave(h, max(cut, 0.0)),
+                "template": t, "plan_cut_share": round(cut, 3), "source": _template_source(site_ref)}
     if is_template(site_ref):
         t = _template_plan(site_ref, tariff_id)
         y = year or TEMPLATE_YEAR

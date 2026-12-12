@@ -11,7 +11,7 @@
   },
   "production_days": "weekdays",
   "default_tariff": "kraftringen",
-  "default_subscribed_kw": 900,
+  "default_subscribed_kw": 500,
   "default_submeters": [],
   "slot_minutes": 15,
   "precedence": [],
@@ -21,14 +21,14 @@
       "name": "Tempering furnace 1",
       "category": "production",
       "flex_class": "shiftable",
-      "rated_kw": 120,
-      "startup_kw": 160,
+      "rated_kw": 68.07568965517241,
+      "startup_kw": 90.76758620689654,
       "startup_slots": 2,
       "duty_cycle": 1.0,
       "has_submeter": false,
       "shiftable": {
-        "earliest_start_slot": 0,
-        "latest_start_slot": 60,
+        "earliest_start_slot": 12,
+        "latest_start_slot": 44,
         "run_slots": 32,
         "must_finish_by_slot": 96,
         "timer_capable": true
@@ -40,14 +40,14 @@
       "name": "Tempering furnace 2",
       "category": "production",
       "flex_class": "shiftable",
-      "rated_kw": 120,
-      "startup_kw": 160,
+      "rated_kw": 68.07568965517241,
+      "startup_kw": 90.76758620689654,
       "startup_slots": 2,
       "duty_cycle": 1.0,
       "has_submeter": false,
       "shiftable": {
-        "earliest_start_slot": 0,
-        "latest_start_slot": 60,
+        "earliest_start_slot": 12,
+        "latest_start_slot": 44,
         "run_slots": 32,
         "must_finish_by_slot": 96,
         "timer_capable": true
@@ -59,14 +59,14 @@
       "name": "Parts washer",
       "category": "production",
       "flex_class": "shiftable",
-      "rated_kw": 60,
-      "startup_kw": 60,
+      "rated_kw": 34.037844827586206,
+      "startup_kw": 34.037844827586206,
       "startup_slots": 1,
       "duty_cycle": 1.0,
       "has_submeter": false,
       "shiftable": {
         "earliest_start_slot": 16,
-        "latest_start_slot": 60,
+        "latest_start_slot": 44,
         "run_slots": 12,
         "must_finish_by_slot": 92,
         "timer_capable": true
@@ -78,19 +78,19 @@
       "name": "Quench oil heater",
       "category": "utility",
       "flex_class": "storable",
-      "rated_kw": 80,
-      "startup_kw": 80,
+      "rated_kw": 45.38379310344827,
+      "startup_kw": 45.38379310344827,
       "startup_slots": 1,
       "duty_cycle": 1.0,
       "has_submeter": false,
       "storable": {
         "unit": "kWh",
-        "capacity_kwh": 240,
+        "capacity_kwh": 136.15137931034482,
         "state_min": 0.0,
-        "state_max": 240,
+        "state_max": 136.15137931034482,
         "state_init": 0.0,
-        "state_target_end": 240,
-        "charge_rate_per_slot": 20.0,
+        "state_target_end": 136.15137931034482,
+        "charge_rate_per_slot": 11.345948275862067,
         "loss_rate_per_slot": 0.0,
         "ambient_sensitivity": 0.0,
         "allowed_slots": [
@@ -98,7 +98,7 @@
           95
         ],
         "charge_direction": "heating",
-        "daily_energy_kwh": 240
+        "daily_energy_kwh": 136.15137931034482
       },
       "_why": "Oil holds its heat: warm it before the shift."
     },
@@ -107,8 +107,8 @@
       "name": "Cooling tower fans",
       "category": "utility",
       "flex_class": "interruptible",
-      "rated_kw": 50,
-      "startup_kw": 50,
+      "rated_kw": 28.36487068965517,
+      "startup_kw": 28.36487068965517,
       "startup_slots": 1,
       "duty_cycle": 1.0,
       "has_submeter": false,
@@ -117,7 +117,7 @@
           28,
           92
         ],
-        "curtailed_kw": 20,
+        "curtailed_kw": 11.345948275862067,
         "max_pause_slots": 2,
         "min_uptime_slots": 4,
         "max_curtailments_per_day": 3
@@ -129,8 +129,8 @@
       "name": "Endothermic gas generator",
       "category": "utility",
       "flex_class": "fixed",
-      "rated_kw": 40,
-      "startup_kw": 40,
+      "rated_kw": 22.691896551724135,
+      "startup_kw": 22.691896551724135,
       "startup_slots": 1,
       "duty_cycle": 1.0,
       "has_submeter": false,
@@ -147,8 +147,8 @@
       "name": "Compressors",
       "category": "utility",
       "flex_class": "fixed",
-      "rated_kw": 30,
-      "startup_kw": 30,
+      "rated_kw": 17.018922413793103,
+      "startup_kw": 17.018922413793103,
       "startup_slots": 1,
       "duty_cycle": 1.0,
       "has_submeter": false,
@@ -157,7 +157,7 @@
           24,
           92
         ],
-        "idle_kw": 5.0
+        "idle_kw": 2.836487068965517
       }
     },
     {
@@ -165,8 +165,8 @@
       "name": "Other loads (from the meter)",
       "category": "building",
       "flex_class": "interruptible",
-      "rated_kw": 886.1,
-      "startup_kw": 886.1,
+      "rated_kw": 404.1,
+      "startup_kw": 404.1,
       "startup_slots": 1,
       "duty_cycle": 1.0,
       "has_submeter": false,
@@ -175,7 +175,7 @@
           0,
           96
         ],
-        "curtailed_kw": 886.1,
+        "curtailed_kw": 404.1,
         "max_pause_slots": 1,
         "min_uptime_slots": 4,
         "max_curtailments_per_day": 0

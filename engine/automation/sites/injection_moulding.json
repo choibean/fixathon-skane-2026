@@ -5,10 +5,20 @@
   "tariff_id": "kraftringen",
   "location": "helsingborg",
   "meter": {
-    "source": "sintef",
-    "site": "r1v0.23b3",
-    "day": "2021-12-08",
-    "label": "real meter day of a comparable factory (SINTEF/CINELDI, Norway, CC BY 4.0, Wed 8 Dec 2021)"
+    "source": "kit",
+    "site": "2016_LG14",
+    "day": "2016-11-08",
+    "r": 0.948,
+    "dk36": "CG",
+    "industry": "Plast-, glas- og betonindustri (plastics, glass, concrete)",
+    "year_peak_kw": 346.0,
+    "basis": "reference",
+    "label": "real meter of an anonymous German SME (KIT 50 plants, LG14), chosen because its size and curve best match a typical plastics weekday (our reference shape, r = 0.95; Danish industry check pending); machine split modelled",
+    "backtest": {
+      "gbm_caught": 0,
+      "naive_caught": 1,
+      "months": 10
+    }
   },
   "loads": {
     "heat": {

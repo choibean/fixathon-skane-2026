@@ -78,7 +78,8 @@ type Check = { ok: boolean; kind: string; text: string; hard: boolean };
 type Lever = { id: string; name: string; lever: string; kw_at_routine_peak_hour: number };
 type Money = Record<string, unknown>;
 export type Automate = {
-  site: { id: string; name: string; loads: Load[]; rules: string[]; contact: string };
+  site: { id: string; name: string; loads: Load[]; rules: string[]; contact: string;
+    meter?: { label?: string; r?: number; site?: string; backtest?: { gbm_caught: number; naive_caught: number; months: number } } | null };
   date: string; tariff: { id: string; name: string }; temp_c: number | null;
   forecast: { p50_kw: number[]; p10_kw: number[]; p90_kw: number[]; p_new_peak: number[]; p_day: number; peak_hour: number; source: string };
   summary: { routine_peak_kw: number; routine_peak_hour: number; plan_peak_kw: number; plan_peak_hour: number; peak_cut_kw: number };
@@ -234,7 +235,7 @@ export default function AutomatePanel() {
           <select className={selectCls} value={date} onChange={e => setDate(e.target.value)}>{DATES.map(d => <option key={d}>{d}</option>)}</select></label>
         <Button variant={cold ? 'default' : 'outline'} onClick={() => setCold(c => !c)} aria-pressed={cold}><Snowflake />{cold ? 'Cold morning' : 'Normal day'}</Button>
         <Button onClick={() => void run()} disabled={busy}><Zap />{busy ? 'Planning…' : 'Plan tomorrow'}</Button>
-        <span className="ml-auto text-xs text-muted-foreground">Real meter data from a comparable factory (SINTEF, Norway); machine split modelled · real SE4 prices · <b>the operator carries out the tasks</b>; nothing is switched remotely</span>
+        <span className="ml-auto text-xs text-muted-foreground">{result?.site.meter?.label ? <>Load: {result.site.meter.label}{result.site.meter.backtest ? ` · full-year backtest: caught ${result.site.meter.backtest.gbm_caught} of ${result.site.meter.backtest.months} monthly peaks (simple rule ${result.site.meter.backtest.naive_caught})` : ''}</> : 'Real meter of an anonymous factory; machine split modelled'} · real SE4 prices · <b>the operator carries out the tasks</b>; nothing is switched remotely</span>
       </CardContent></Card>
 
       <Ladder extras={extras} />

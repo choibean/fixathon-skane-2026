@@ -34,7 +34,7 @@ def test_plan_cuts_peak_within_owner_limits(sid):
     s = summary(r)
     assert r["approval"]["status"] == "auto_approved"
     assert "dropped" not in (r["approval"].get("note") or "")
-    assert s["plan_peak_kw"] < s["routine_peak_kw"] - 15
+    assert s["plan_peak_kw"] < 0.95 * s["routine_peak_kw"]      # at least a 5 % cut
 
 
 @pytest.mark.parametrize("sid,town", NICHES.items())
@@ -42,6 +42,11 @@ def test_weather_follows_site_town(sid, town):
     assert service.site_location(sid) == town
     sm = load_site(sid)
     _real(sm)
-    mild = summary(plan_and_approve(sm, "2026-12-09"))["routine_peak_kw"]
-    cold = summary(plan_and_approve(sm, "2026-12-09", temp_c=-6.0))["routine_peak_kw"]
-    assert cold > mild                              # a cold morning raises today's heating load
+    mild = summary(plan_and_approve(sm, "2026-12-09"))["energy_kwh_routine"]
+    cold = summary(plan_and_approve(sm, "2026-12-09", temp_c=-6.0))["energy_kwh_routine"]
+    assert cold > mild                              # a cold morning raises today's heating energy
+
+
+@pytest.mark.parametrize("sid", NICHES)
+def test_niche_meter_is_kit(sid):
+    assert load_site(sid).site.meter["source"] == "kit"     # one dataset: KIT 50 German plants

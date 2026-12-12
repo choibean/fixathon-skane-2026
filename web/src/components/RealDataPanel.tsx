@@ -28,7 +28,7 @@ async function call<T>(path: string, post = false): Promise<T> {
   return r.json() as Promise<T>;
 }
 const kr = (v: number) => `${Math.round(v).toLocaleString('sv-SE')} kr`;
-const SOURCE: Record<string, string> = { sintef: 'Norway (SINTEF)', kit: 'Germany (KIT)', cossmic: 'Germany (CoSSMic)', mtu: 'Ireland (MTU)', csv: 'Customer data' };
+const SOURCE: Record<string, string> = { sintef: 'Norway (SINTEF)', kit: 'Germany (KIT 50 plants)', cossmic: 'Germany (CoSSMic)', mtu: 'Ireland (MTU)', csv: 'Customer data' };
 
 export default function RealDataPanel() {
   const [sites, setSites] = useState<RealSite[]>();
@@ -44,7 +44,7 @@ export default function RealDataPanel() {
     call<{ sites: RealSite[]; backtest_summary: Summary }>('real-sites').then(r => {
       const list = r.sites.filter(s => s.has_backtest);
       setSites(list); setSummary(r.backtest_summary);
-      const first = list.find(s => s.id === 'sintef:r1v0.23b3') ?? list[0];
+      const first = list.find(s => s.id.startsWith('kit:')) ?? list[0];
       if (first) setSel(first.id);
     }).catch(e => setError(e.message));
   }, []);
@@ -65,7 +65,7 @@ export default function RealDataPanel() {
   const g = bt?.gbm, n = bt?.naive;
   return (
     <div className="space-y-6">
-      <p className="text-sm text-muted-foreground">Real open data from companies in Norway and Germany (CC BY 4.0: SINTEF/CINELDI, KIT, OPSD/CoSSMic, MTU), billed with Swedish 2026 grid tariffs. Not Swedish customers. Forecast made at 17:00 the evening before, using only data known then.</p>
+      <p className="text-sm text-muted-foreground">Real open data from German SMEs (KIT 50 plants, CC BY 4.0; other open sets listed below for comparison), billed with Swedish 2026 grid tariffs. Not Swedish customers. Forecast made at 17:00 the evening before, using only data known then.</p>
 
       {Object.entries(summary).map(([src, s]) => s.all?.gbm && (
         <Card key={src} className="py-4"><CardContent className="flex flex-wrap items-center gap-6 text-sm">

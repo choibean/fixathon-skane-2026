@@ -66,7 +66,8 @@ SKANE_FIRMS = 800   # manufacturers 10–199 staff in Skåne (SCB 2025, scaled; 
 def _warm_pool():
     try:
         from . import pool
-        r = pool.demo_portfolio()
+        r = pool.demo_portfolio(n_per_source=10, sources=("kit",))   # one dataset: KIT 50 plants
+        r["label"] = r["label"].replace("real sites are open data (DE/NO)", "real sites are open data (KIT, Germany)")
         total = r["pool"]["total"]
         per_site_kw = 1000 * total["mw_cut"] / max(total["sites"], 1)
         per_site_msek = total["msek_saved"] / max(total["sites"], 1)
