@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Factory energy twin</title>
+<meta name="claude:search" content="Interactive digital twin of a small plastics factory. Watch each machine draw power through a day on real Swedish SE4 electricity prices, see which machines set the billing peak, drag start times or press Optimize, and compare the monthly bill across grid tariffs and electricity contracts. Engineering datasheet look with a factory floor plan, stacked load chart and schedule rows.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0d12,#e9edf7);--mute:light-dark(#4a5263,#9aa3b8);--pale:light-dark(#eef2ff,#131a33);--line:light-dark(#d5dcf0,#25305a);--cob:light-dark(#1240e0,#6b8cff);--red:#e6261f;--shift:light-dark(#1240e0,#6b8cff);--store:light-dark(#0a8f88,#2cc9bf);--intr:light-dark(#d99a00,#ffc233);--fix:light-dark(#7a8296,#8f98ad);--wall:light-dark(#0b0d12,#c9d2ea)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600}
+.strip{background:var(--cob);color:#fff;padding:14px max(3vw,16px);display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+.strip b{font:600 18px "Space Grotesk",sans-serif}.strip span{opacity:.85;font-size:15px}
+.wrap{max-width:1400px;margin:0 auto;padding:0 max(3vw,16px)}
+h1{font-size:clamp(26px,3.2vw,44px);line-height:1.08;margin:22px 0 6px;max-width:28ch}
+.sub{color:var(--mute);margin:0 0 16px;font-size:16px}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:end;padding:12px 0 16px;border-bottom:1px solid var(--line)}
+label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+select,button{font:500 16px Inter,sans-serif;min-height:44px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px}
+button{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--cob);outline-offset:2px}
+.seg{display:flex}.seg button{border-radius:0}.seg button:first-child{border-radius:6px 0 0 6px}.seg button:last-child{border-radius:0 6px 6px 0}
+.seg button[aria-pressed=true]{background:var(--cob);color:#fff;border-color:var(--cob)}
+#play{background:var(--ink);color:var(--bg);border-color:var(--ink);min-width:96px}
+.main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px;padding:18px 0}
+@media(max-width:980px){.main{grid-template-columns:minmax(0,1fr)}}
+.floor{background:var(--pale);border-radius:10px;padding:8px}
+.floor svg{width:100%;height:auto;display:block}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.fig{background:var(--pale);border-radius:8px;padding:10px 12px}.fig .num{font-size:clamp(22px,2.4vw,32px);line-height:1.1}.fig small{display:block;color:var(--mute);font-size:14px}
+.fig.hi .num{color:var(--cob)}
+.bill h2,.sec h2{font-size:20px;margin:6px 0 8px}
+.row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 6.5em;gap:8px;align-items:center;font-size:15px;margin:6px 0}
+.bars{display:grid;gap:3px}.bar{height:12px;border-radius:2px;background:var(--fix);transition:width .5s}.bar.now{background:var(--cob)}
+.row .v{text-align:right;font-variant-numeric:tabular-nums}
+.note{color:var(--mute);font-size:14px;margin:6px 0}
+.key{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:4px 0 0}.key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.sec{padding:10px 0 18px;border-top:1px solid var(--line)}
+#chart{width:100%;height:280px;display:block}
+.clockrow{display:flex;gap:12px;align-items:center}.clockrow input{flex:1;accent-color:var(--cob);height:44px}
+.clockrow .num{font-size:22px;min-width:3.2em}
+.gantt{display:grid;gap:3px;margin-top:6px}
+.g{display:grid;grid-template-columns:9em minmax(0,1fr);align-items:center;gap:8px;font-size:14px}
+.track{position:relative;height:22px;background:var(--pale);border-radius:3px;touch-action:none}
+.track .b{position:absolute;top:2px;bottom:2px;border-radius:3px;cursor:grab;transition:left .5s,width .5s}
+.track .b.drag{transition:none;cursor:grabbing;outline:2px solid var(--ink)}
+.track .wk{position:absolute;top:0;bottom:0;background:light-dark(#e6261f14,#e6261f22)}
+.track .ln{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);opacity:.6;pointer-events:none}
+.hours{display:grid;grid-template-columns:9em minmax(0,1fr);gap:8px;font-size:13px;color:var(--mute)}
+.hours div:last-child{display:flex;justify-content:space-between}
+table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;font-weight:500;color:var(--mute);font-size:14px}
+td,th{padding:6px 8px;border-bottom:1px solid var(--line)}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.pk{display:flex;align-items:center;gap:6px}.pk span{height:10px;background:var(--red);border-radius:2px}
+.chip{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.scroll{overflow-x:auto}
+.foot{background:var(--pale);padding:16px max(3vw,16px);font-size:14px;color:var(--mute)}
+.foot b{color:var(--ink)}
+details{margin-top:8px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+@media(prefers-reduced-motion:reduce){.bar,.track .b{transition:none}}
+</style>
+</head>
+<body>
+<div class="strip"><b>Factory energy twin</b><span>Team 4 · Fixathon Skåne 2026 · Real SE4 prices and 2026 grid tariffs, simulated plastics factory</span></div>
+<div class="wrap">
+  <h1 id="title">Loading the twin…</h1>
+  <p class="sub" id="subt">Every machine, every quarter-hour, priced on the real SE4 market.</p>
+  <div class="ctrl">
+    <label for="month">Month<select id="month"></select></label>
+    <label for="tariff">Grid company<select id="tariff"></select></label>
+    <label for="contract">Electricity contract<select id="contract"></select></label>
+    <div class="seg" role="group" aria-label="Schedule">
+      <button id="mBase" aria-pressed="true">Today's routine</button>
+      <button id="mOpt" aria-pressed="false">Optimize</button>
+    </div>
+    <button id="play">Play day</button>
+  </div>
+
+  <div class="main">
+    <div>
+      <div class="floor"><svg id="floor" viewBox="0 0 820 470" role="img" aria-label="Factory floor plan with live machine power"></svg></div>
+      <div class="key" id="key"></div>
+    </div>
+    <div class="bill">
+      <div class="figs">
+        <div class="fig"><div class="num" id="fPeak">–</div><small>billing peak, hourly</small></div>
+        <div class="fig hi"><div class="num" id="fMonth">–</div><small>saved this month</small></div>
+        <div class="fig hi"><div class="num" id="fYear">–</div><small>saved per year</small></div>
+      </div>
+      <h2>Monthly bill, SEK</h2>
+      <div id="billRows"></div>
+      <div class="key"><span><i style="background:var(--fix)"></i>today's routine</span><span><i style="background:var(--cob)"></i><span id="nowLbl">optimized</span></span></div>
+      <p class="note" id="tnote"></p>
+      <p class="note" id="cnote"></p>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2 id="chartT">One weekday, kW per machine</h2>
+    <svg id="chart" aria-label="Stacked load per machine over 24 hours with spot price"></svg>
+    <div class="clockrow"><span class="num" id="clock">06:00</span><input type="range" id="q" min="0" max="95" value="25" aria-label="Time of day"></div>
+  </div>
+
+  <div class="sec">
+    <h2>Schedule: drag a bar to move a machine</h2>
+    <p class="note">Shaded: hours that count for winter power fees (weekdays 07–21). Moulders pause for lunch 12:00–12:30 and restart.</p>
+    <div class="hours"><div></div><div><span>00</span><span>04</span><span>08</span><span>12</span><span>16</span><span>20</span><span>24</span></div></div>
+    <div class="gantt" id="gantt"></div>
+  </div>
+
+  <div class="sec">
+    <h2>Which machine costs the most, and when</h2>
+    <div class="scroll"><table><thead><tr><th>Machine</th><th>kWh / month</th><th>Energy SEK</th><th>Share of billing peak</th><th>Standby kWh</th></tr></thead><tbody id="board"></tbody></table></div>
+  </div>
+</div>
+<div class="foot">
+  <b>Real:</b> SE4 day-ahead prices Dec 2025 – Dec 2026, 15-min (ENTSO-E via Rebase Grid API, EUR/SEK 11). 2026 grid tariffs read from each grid company's price page (E.ON partly unconfirmed).
+  <b>Simulated:</b> the factory, its 14 machines and their profiles (typical engineering ranges). Same schedule every weekday, closed weekends.
+  <details><summary>Assumptions</summary>Energy tax at the reduced manufacturing rate 0.6 öre/kWh. Supplier margin 4 öre/kWh. Fixed contract = year average spot + 10 öre. Monthly contract uses the plain monthly average spot. Subscription-type fees assume this month's schedule runs all year. Excludes VAT, reactive power and overuse penalties. The optimizer is a greedy heuristic: storable loads go to the cheapest hours outside 06–21, start-ups are staggered to flatten the hourly peak, standby is switched off at night.</details>
+</div>
+
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script>
+{
+const T = window.Twin, P = window.PRICES, Q = T.Q, $ = id => document.getElementById(id);
+const CLS = { shiftable: 'Shiftable', storable: 'Storable', interruptible: 'Interruptible', fixed: 'Fixed' };
+const CV = { shiftable: '--shift', storable: '--store', interruptible: '--intr', fixed: '--fix' };
+const fmt = v => Math.round(v).toLocaleString('sv-SE');
+const kfmt = v => Math.abs(v) >= 1e6 ? (v / 1e6).toFixed(2).replace('.', ',') + ' M' : Math.round(v / 1000) + ' k';
+const hhmm = q => String(Math.floor(q / 4)).padStart(2, '0') + ':' + String(q % 4 * 15).padStart(2, '0');
+
+const months = [...new Set(Object.keys(P).map(d => d.slice(0, 7)))].filter(m => T.monthDays(P, m).length >= 28);
+const YEAR = ['2025-12-01', '2026-11-30'], YM = T.yearMean(P, ...YEAR);
+const yearMonths = months.filter(m => m >= '2025-12' && m <= '2026-11');
+const MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+$('month').innerHTML = months.map(m => `<option value="${m}">${MN[+m.slice(5) - 1]} ${m.slice(0, 4)}</option>`).join('');
+$('tariff').innerHTML = Object.entries(T.TARIFFS).map(([k, t]) => `<option value="${k}">${t.name}</option>`).join('');
+$('contract').innerHTML = Object.entries(T.CONTRACTS).map(([k, c]) => `<option value="${k}">${c.name}</option>`).join('');
+$('key').innerHTML = Object.keys(CLS).map(c => `<span><i style="background:var(${CV[c]})"></i>${CLS[c]}</span>`).join('');
+
+const st = { month: '2025-12', tariff: 'kraftringen', contract: 'spot', mode: 'base', sched: T.baseline(), q: 25, playing: null };
+$('month').value = st.month;
+const clone = s => JSON.parse(JSON.stringify(s));
+const optFor = m => T.optimize(T.avgProfile(P, m));
+
+// colour per machine: class colour, lighter for later items in the class
+const css = getComputedStyle(document.documentElement);
+function mcol(m) {
+  const same = T.MACHINES.filter(x => x.cls === m.cls), i = same.indexOf(m);
+  return `color-mix(in srgb, var(${CV[m.cls]}) ${100 - i * 9}%, var(--bg))`;
+}
+
+// ---------- floor plan ----------
+const POS = {
+  imm1: [210, 120], imm2: [350, 120], imm3: [490, 120], imm4: [210, 230], imm5: [350, 230], imm6: [490, 230],
+  dryer: [640, 110], grind: [640, 230], comp1: [215, 370], comp2: [325, 370], chill: [435, 370], hotw: [545, 370],
+  vent: [400, 40], light: [690, 370]
+};
+function machineArt(m) {
+  const c = mcol(m);
+  switch (m.id.replace(/\d/, '')) {
+    case 'imm': return `<rect x="-52" y="-18" width="104" height="36" rx="5" fill="var(--bg)" stroke="var(--wall)" stroke-width="2"/><rect x="-52" y="-18" width="38" height="36" rx="5" fill="${c}" opacity=".25"/><path d="M14 -18 l8 -16 h18 l8 16z" fill="var(--bg)" stroke="var(--wall)" stroke-width="2"/><line x1="-10" y1="-6" x2="44" y2="-6" stroke="var(--wall)" stroke-width="1.5"/><line x1="-10" y1="6" x2="44" y2="6" stroke="var(--wall)" stroke-width="1.5"/>`;
+    case 'comp': return `<rect x="-38" y="-24" width="44" height="48" rx="6" fill="var(--bg)" stroke="var(--wall)" stroke-width="2"/><circle cx="-16" cy="0" r="12" fill="none" stroke="var(--wall)" stroke-width="2"/><rect x="12" y="-20" width="26" height="44" rx="13" fill="var(--bg)" stroke="var(--wall)" stroke-width="2"/>`;
+    case 'chill': return `<rect x="-42" y="-24" width="84" height="48" rx="6" fill="var(--bg)" stroke="var(--wall)" stroke-width="2"/><circle cx="-18" cy="0" r="14" fill="none" stroke="var(--wall)" stroke-width="2"/><circle cx="18" cy="0" r="14" fill="none" stroke="var(--wall)" stroke-width="2"/><path d="M-18 -14 v28 M-32 0 h28 M18 -14 v28 M4 0 h28" stroke="var(--wall)" stroke-width="1.2"/>`;
+    case 'hotw': return `<rect x="-20" y="-28" width="40" height="56" rx="20" fill="var(--bg)" stroke="var(--wall)" stroke-width="2"/><path d="M-8 6 q8 -12 0 -20 q12 8 4 20z" fill="var(--wall)" opacity=".6"/>`;
+    case 'dryer': return `<path d="M-26 -34 h52 v32 l-18 22 h-16 l-18 -22z" fill="var(--bg)" stroke="var(--wall)" stroke-width="2"/><rect x="-8" y="20" width="16" height="12" fill="var(--wall)" opacity=".6"/>`;
+    case 'grind': return `<path d="M-30 -26 h60 l-14 18 h-32z" fill="var(--bg)" stroke="var(--wall)" stroke-width="2"/><rect x="-24" y="-8" width="48" height="34" rx="4" fill="var(--bg)" stroke="var(--wall)" stroke-width="2"/><path d="M-12 8 l24 0 M-12 16 l24 0" stroke="var(--wall)" stroke-width="2"/>`;
+    case 'vent': return `<rect x="-250" y="-12" width="500" height="24" rx="12" fill="var(--bg)" stroke="var(--wall)" stroke-width="2"/>${[-170, 0, 170].map(x => `<circle cx="${x}" cy="0" r="9" fill="none" stroke="var(--wall)" stroke-width="2"/>`).join('')}`;
+    case 'light': return `<rect x="-40" y="-22" width="80" height="44" rx="3" fill="var(--bg)" stroke="var(--wall)" stroke-width="2"/><rect x="-30" y="-12" width="26" height="14" fill="var(--wall)" opacity=".35"/><rect x="4" y="-12" width="26" height="14" fill="var(--wall)" opacity=".35"/>`;
+  }
+  return '';
+}
+function glowBox(m) { return m.id === 'vent' ? [-252, -16, 504, 32] : m.id.startsWith('imm') ? [-58, -38, 116, 62] : [-48, -38, 96, 74]; }
+function drawFloor() {
+  const zones = `
+    <rect x="20" y="16" width="780" height="438" rx="6" fill="var(--bg)" stroke="var(--wall)" stroke-width="4"/>
+    <line x1="120" y1="310" x2="800" y2="310" stroke="var(--wall)" stroke-width="3"/>
+    <line x1="590" y1="72" x2="590" y2="300" stroke="var(--wall)" stroke-width="2" stroke-dasharray="6 6"/>
+    <line x1="620" y1="310" x2="620" y2="454" stroke="var(--wall)" stroke-width="3"/>
+    <line x1="120" y1="16" x2="120" y2="454" stroke="var(--wall)" stroke-width="3"/>
+    <text x="140" y="300" font-size="15" fill="var(--mute)">Moulding hall</text>
+    <text x="604" y="300" font-size="15" fill="var(--mute)">Material</text>
+    <text x="140" y="442" font-size="15" fill="var(--mute)">Utility room</text>
+    <text x="636" y="442" font-size="15" fill="var(--mute)">Office</text>
+    <g transform="translate(70 235)"><rect x="-38" y="-70" width="76" height="140" rx="6" fill="var(--pale)" stroke="var(--wall)" stroke-width="2"/>
+      <text x="0" y="-44" text-anchor="middle" font-size="14" fill="var(--mute)">Grid meter</text>
+      <text id="meterKw" x="0" y="0" text-anchor="middle" font-size="28" font-family="Space Grotesk" font-weight="600" fill="var(--ink)">0</text>
+      <text x="0" y="22" text-anchor="middle" font-size="14" fill="var(--mute)">kW now</text>
+      <text id="meterP" x="0" y="52" text-anchor="middle" font-size="14" fill="var(--mute)"></text></g>
+    <path d="M70 165 V8" stroke="var(--wall)" stroke-width="3"/><text x="78" y="12" font-size="13" fill="var(--mute)" dominant-baseline="hanging">grid</text>`;
+  const ms = T.MACHINES.map(m => {
+    const [x, y] = POS[m.id], [gx, gy, gw, gh] = glowBox(m);
+    const ly = m.id === 'vent' ? 30 : m.id.startsWith('imm') ? 36 : 46;
+    return `<g transform="translate(${x} ${y})"><rect id="glow-${m.id}" x="${gx}" y="${gy}" width="${gw}" height="${gh}" rx="10" fill="${mcol(m)}" opacity="0"/>${machineArt(m)}
+      <text x="0" y="${ly}" text-anchor="middle" font-size="14" fill="var(--ink)">${m.name}</text>
+      <text id="kw-${m.id}" x="0" y="${ly + 17}" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)"></text></g>`;
+  }).join('');
+  $('floor').innerHTML = zones + ms;
+}
+
+// ---------- compute ----------
+let cur = {};
+function compute() {
+  const base = T.baseline();
+  const b = T.monthBill(P, st.month, base, st.tariff, st.contract, YM);
+  const n = T.monthBill(P, st.month, st.sched, st.tariff, st.contract, YM);
+  // year: today's routine vs the current mode, every month of Dec 2025 - Nov 2026
+  let yb = 0, yn = 0;
+  for (const m of yearMonths) {
+    yb += T.monthBill(P, m, base, st.tariff, st.contract, YM).total;
+    const s = st.mode === 'opt' ? optFor(m) : st.mode === 'base' ? base : st.sched;
+    yn += T.monthBill(P, m, s, st.tariff, st.contract, YM).total;
+  }
+  const L = T.dayLoad(st.sched, true), tot = T.total(L), price = T.avgProfile(P, st.month);
+  const bL = T.dayLoad(base, true);
+  cur = { b, n, yb, yn, L, tot, price, hr: T.hourly(tot), bhr: T.hourly(T.total(bL)) };
+}
+
+// ---------- render ----------
+function render() {
+  const { b, n, yb, yn } = cur;
+  const pk = n.peakAt, mName = MN[+st.month.slice(5) - 1] + ' ' + st.month.slice(0, 4);
+  $('title').textContent = st.mode === 'base'
+    ? `Shift start sets the bill: ${Math.round(b.peakKw)} kW at ${String(b.peakAt.h).padStart(2, '0')}:00 costs ${fmt(b.gridPeak)} SEK in peak fees in ${mName}`
+    : `Same production, ${Math.round((1 - n.peakKw / b.peakKw) * 100)}% lower peak: ${fmt(b.total - n.total)} SEK saved in ${mName}`;
+  $('subt').textContent = `${T.TARIFFS[st.tariff].name}, ${T.CONTRACTS[st.contract].name.toLowerCase()} contract. ${n.days} days, ${fmt(n.kwh)} kWh.`;
+  $('fPeak').textContent = `${Math.round(n.peakKw)} kW`;
+  $('fMonth').textContent = `${kfmt(b.total - n.total)} SEK`;
+  $('fYear').textContent = `${kfmt(yb - yn)} SEK`;
+  $('nowLbl').textContent = st.mode === 'opt' ? 'optimized' : st.mode === 'custom' ? 'your schedule' : 'today\'s routine';
+  const rows = [['Energy', b.energy, n.energy], ['Grid peak fees', b.gridPeak, n.gridPeak], ['Grid other', b.gridOther, n.gridOther], ['Standby waste', b.wasteSek, n.wasteSek], ['Total', b.total, n.total]];
+  const mx = Math.max(...rows.slice(0, 4).flatMap(r => [r[1], r[2]]));
+  $('billRows').innerHTML = rows.map(([l, x, y], i) => `<div class="row"><span>${l}${i === 4 ? '' : ''}</span>
+    ${i === 4 ? `<span class="note" style="margin:0">−${fmt(x - y)} SEK (${((x - y) / x * 100).toFixed(1)}%)</span>` : `<div class="bars"><div class="bar" style="width:${x / mx * 100}%"></div><div class="bar now" style="width:${y / mx * 100}%"></div></div>`}
+    <span class="v num">${fmt(y)}</span></div>`).join('');
+  $('tnote').textContent = 'Grid: ' + T.TARIFFS[st.tariff].note + '.';
+  $('cnote').textContent = 'Contract: ' + T.CONTRACTS[st.contract].note + '. Standby waste is part of energy, shown separately.';
+  ['mBase', 'mOpt'].forEach(id => $(id).setAttribute('aria-pressed', String((id === 'mOpt') === (st.mode === 'opt') && st.mode !== 'custom')));
+  drawChart(); drawGantt(); drawBoard(); tick();
+}
+
+function drawChart() {
+  const svg = $('chart'), W = svg.clientWidth || 800, H = 280, l = 44, r = 52, t = 16, bo = 26;
+  const iw = W - l - r, ih = H - t - bo, x = q => l + q / Q * iw;
+  const maxKw = Math.max(400, ...cur.tot) * 1.05, y = v => t + ih - v / maxKw * ih;
+  const pmax = Math.max(...cur.price) * 1.15, yp = v => t + ih - v / pmax * ih;
+  let acc = new Array(Q).fill(0), paths = '';
+  const order = [...T.MACHINES].sort((a, b) => Object.keys(CLS).indexOf(a.cls) - Object.keys(CLS).indexOf(b.cls));
+  for (const m of order) {
+    const a = cur.L[m.id], top = acc.map((v, q) => v + a[q]);
+    let d = '';
+    for (let q = 0; q < Q; q++) d += `${q ? 'L' : 'M'}${x(q)},${y(top[q])}L${x(q + 1)},${y(top[q])}`;
+    for (let q = Q - 1; q >= 0; q--) d += `L${x(q + 1)},${y(acc[q])}L${x(q)},${y(acc[q])}`;
+    paths += `<path d="${d}Z" fill="${mcol(m)}"><title>${m.name}</title></path>`;
+    acc = top;
+  }
+  // hourly mean step line (what the grid company bills on) + baseline ghost
+  const step = (hr, cls) => { let d = ''; hr.forEach((v, h) => d += `${h ? 'L' : 'M'}${x(h * 4)},${y(v)}L${x(h * 4 + 4)},${y(v)}`); return `<path d="${d}" fill="none" ${cls}/>`; };
+  const pk = cur.hr.indexOf(Math.max(...cur.hr)), pkv = cur.hr[pk];
+  let pl = ''; cur.price.forEach((v, q) => pl += `${q ? 'L' : 'M'}${x(q + .5)},${yp(v)}`);
+  const grid = [0, 100, 200, 300, 400].filter(v => v < maxKw).map(v => `<line x1="${l}" x2="${l + iw}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${l - 6}" y="${y(v) + 5}" text-anchor="end" font-size="13" fill="var(--mute)">${v}</text>`).join('');
+  const hrs = [0, 4, 8, 12, 16, 20, 24].map(h => `<text x="${x(h * 4)}" y="${H - 6}" text-anchor="middle" font-size="13" fill="var(--mute)">${String(h).padStart(2, '0')}</text>`).join('');
+  const pt = [0, 1, 2, 3].filter(v => v < pmax).map(v => `<text x="${l + iw + 6}" y="${yp(v) + 5}" font-size="13" fill="var(--mute)">${v}</text>`).join('');
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.innerHTML = grid + paths
+    + (st.mode !== 'base' ? step(cur.bhr, 'stroke="var(--mute)" stroke-width="2" stroke-dasharray="5 4"') : '')
+    + step(cur.hr, 'stroke="var(--ink)" stroke-width="2"')
+    + `<path d="${pl}" fill="none" stroke="var(--red)" stroke-width="2" opacity=".85"/>`
+    + `<circle cx="${x(pk * 4 + 2)}" cy="${y(pkv)}" r="6" fill="var(--red)"/><text x="${x(pk * 4 + 2) + 10}" y="${y(pkv) - 8}" font-size="14" font-weight="600" fill="var(--ink)">billing peak ${Math.round(pkv)} kW</text>`
+    + hrs + pt
+    + `<text x="${l}" y="${t - 4}" font-size="13" fill="var(--mute)">kW</text><text x="${l + iw + 6}" y="${t - 4}" font-size="13" fill="var(--red)">SEK/kWh</text>`
+    + `<line id="cur" x1="0" x2="0" y1="${t}" y2="${t + ih}" stroke="var(--ink)" stroke-width="1.5"/>`;
+  svg.dataset.l = l; svg.dataset.iw = iw;
+  $('chartT').textContent = `Average weekday in ${MN[+st.month.slice(5) - 1]}: kW per machine, hourly average (black${st.mode !== 'base' ? ', dashed = today\'s routine' : ''}) and spot price (red)`;
+}
+
+function drawGantt() {
+  const pct = q => q / Q * 100;
+  $('gantt').innerHTML = T.MACHINES.map(m => {
+    const c = st.sched[m.id];
+    let bars;
+    if (m.type === 'shift') bars = `<div class="b" data-id="${m.id}" style="left:${pct(c.start)}%;width:${pct(T.SHIFT1 - c.start)}%;background:${mcol(m)}" title="${m.name}: start ${hhmm(c.start)}"></div>`
+      + (c.on && m.night ? `<div class="b" style="left:0;width:${pct(c.start)}%;background:${mcol(m)};opacity:.3;cursor:default"></div><div class="b" style="left:${pct(T.SHIFT1)}%;width:${pct(Q - T.SHIFT1)}%;background:${mcol(m)};opacity:.3;cursor:default"></div>` : '');
+    else {
+      const s = c.start, e = s + m.n;
+      bars = `<div class="b" data-id="${m.id}" style="left:${pct(s)}%;width:${pct(Math.min(e, Q) - s)}%;background:${mcol(m)}" title="${m.name}: ${hhmm(s)}–${hhmm(e % Q)}"></div>`
+        + (e > Q ? `<div class="b" data-id="${m.id}" data-wrap="1" style="left:0;width:${pct(e - Q)}%;background:${mcol(m)}"></div>` : '');
+    }
+    return `<div class="g"><span><i class="chip" style="background:${mcol(m)}"></i>${m.name}</span><div class="track"><div class="wk" style="left:${pct(28)}%;width:${pct(56)}%"></div>${bars}<div class="ln" style="left:${pct(st.q)}%"></div></div></div>`;
+  }).join('');
+}
+
+function drawBoard() {
+  const L = cur.L, pkH = cur.n.peakAt.h, share = {};
+  let sum = 0;
+  for (const k in L) { share[k] = (L[k][pkH * 4] + L[k][pkH * 4 + 1] + L[k][pkH * 4 + 2] + L[k][pkH * 4 + 3]) / 4; sum += share[k]; }
+  const per = cur.n.per;
+  const rows = T.MACHINES.map(m => ({ m, kwh: per[m.id].kwh, sek: per[m.id].spot, sh: share[m.id] / sum,
+    sb: m.night && st.sched[m.id].on ? (Q - (T.SHIFT1 - st.sched[m.id].start)) * m.night / 4 * cur.n.days * 5 / 7 + Q * m.night / 4 * cur.n.days * 2 / 7 : 0 }))
+    .sort((a, b) => b.sh - a.sh || b.kwh - a.kwh);
+  $('board').innerHTML = rows.map(r => `<tr><td><i class="chip" style="background:${mcol(r.m)}"></i>${r.m.name} <span style="color:var(--mute)">${CLS[r.m.cls].toLowerCase()}</span></td>
+    <td class="n">${fmt(r.kwh)}</td><td class="n">${fmt(r.sek)}</td>
+    <td><div class="pk"><span style="width:${Math.round(r.sh * 160)}px"></span>${Math.round(r.sh * 100)}%</div></td><td class="n">${r.sb ? fmt(r.sb) : '–'}</td></tr>`).join('');
+}
+
+function tick() {
+  const q = st.q;
+  $('q').value = q; $('clock').textContent = hhmm(q);
+  for (const m of T.MACHINES) {
+    const kw = cur.L[m.id][q], mx = Math.max(m.su || m.kw, m.kw);
+    $('glow-' + m.id).setAttribute('opacity', (kw / mx * 0.85).toFixed(2));
+    $('kw-' + m.id).textContent = kw ? `${Math.round(kw)} kW` : 'off';
+  }
+  $('meterKw').textContent = Math.round(cur.tot[q]);
+  $('meterP').textContent = `${cur.price[q].toFixed(2).replace('.', ',')} SEK/kWh`;
+  const svg = $('chart'), l = +svg.dataset.l, iw = +svg.dataset.iw, ln = $('cur');
+  if (ln) { const xx = l + (q + .5) / Q * iw; ln.setAttribute('x1', xx); ln.setAttribute('x2', xx); }
+  document.querySelectorAll('.track .ln').forEach(e => e.style.left = (q / Q * 100) + '%');
+}
+
+function update() { compute(); render(); }
+function setMode(mode) {
+  st.mode = mode;
+  st.sched = mode === 'opt' ? optFor(st.month) : T.baseline();
+  update();
+}
+
+// ---------- events ----------
+$('month').onchange = e => { st.month = e.target.value; if (st.mode === 'opt') st.sched = optFor(st.month); update(); };
+$('tariff').onchange = e => { st.tariff = e.target.value; update(); };
+$('contract').onchange = e => { st.contract = e.target.value; update(); };
+$('mBase').onclick = () => setMode('base');
+$('mOpt').onclick = () => setMode('opt');
+$('q').oninput = e => { st.q = +e.target.value; tick(); };
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('play').onclick = () => {
+  if (st.playing) { clearInterval(st.playing); st.playing = null; $('play').textContent = 'Play day'; return; }
+  $('play').textContent = 'Pause';
+  st.playing = setInterval(() => { st.q = (st.q + 1) % Q; tick(); }, reduce ? 400 : 120);
+};
+
+// drag on the schedule
+let drag = null;
+$('gantt').addEventListener('pointerdown', e => {
+  const b = e.target.closest('.b[data-id]'); if (!b) return;
+  const m = T.BY[b.dataset.id], tr = b.parentElement;
+  drag = { m, tr, el: b, x0: e.clientX, s0: st.sched[m.id].start };
+  b.classList.add('drag'); b.setPointerCapture(e.pointerId);
+});
+$('gantt').addEventListener('pointermove', e => {
+  if (!drag) return;
+  const dq = Math.round((e.clientX - drag.x0) / drag.tr.clientWidth * Q), m = drag.m;
+  let s = drag.s0 + dq;
+  if (m.type === 'shift') s = Math.max(T.SHIFT0 - 12, Math.min(T.SHIFT0 + 4, s));
+  else if (m.lo === 0) s = ((s % Q) + Q) % Q; else s = Math.max(m.lo, Math.min(m.hi, s));
+  if (s !== st.sched[m.id].start) {
+    if (st.mode !== 'custom') { st.sched = clone(st.sched); st.mode = 'custom'; }
+    st.sched[m.id].start = s;
+    compute(); render();
+    const nb = document.querySelector(`.b[data-id="${m.id}"]:not([data-wrap])`);
+    if (nb) { nb.classList.add('drag'); drag.el = nb; }
+  }
+});
+const endDrag = () => { if (drag) { document.querySelectorAll('.b.drag').forEach(b => b.classList.remove('drag')); drag = null; } };
+addEventListener('pointerup', endDrag); addEventListener('pointercancel', endDrag);
+
+const chartRO = new ResizeObserver(() => { if (cur.tot) { drawChart(); tick(); } });
+chartRO.observe($('chart'));
+
+drawFloor(); update();
+}
+</script>
+</body>
+</html>
