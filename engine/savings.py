@@ -25,6 +25,12 @@ def calculate_savings(template: dict, tariff: dict, market: dict, baseline: dict
     winter_months = len(tariff.get("winter_months", []))
     annual_power = diff("power_fee_sek_month") * winter_months
     annual_subscription = diff("subscribed_fee_sek_month") * 12
+    if tariff.get("subscription_model") in ("six_month_ratchet", "annual_max"):
+        # Subscription follows the site's peaks (Kraftringen: mean of the 6 highest monthly
+        # peaks; Öresundskraft: subscribed kW set at the highest hour), so a peak cut that
+        # repeats every month lowers the subscribed kW by the same amount.
+        sub_cut_kw = max(0., float(h_before.max() - h_after.max()))
+        annual_subscription = sub_cut_kw * (tariff["subscription_per_kw_month"] * 12 + tariff.get("winter_addon_per_kw_year", 0))
     annual_over = diff("overuttag_penalty_sek_month") * 12
     annual_energy = energy / days * 250
     return {
@@ -40,7 +46,7 @@ def calculate_savings(template: dict, tariff: dict, market: dict, baseline: dict
         "annual": {"total_saved_sek": annual_power + annual_subscription + annual_over + annual_energy,
                    "power_fee_saved_sek": annual_power, "subscription_saved_sek": annual_subscription,
                    "overuttag_saved_sek": annual_over, "energy_saved_sek": annual_energy,
-                   "formula": "period power-fee difference × billed months + subscription and overuse difference × 12 + energy difference / simulated weekdays × 250"},
+                   "formula": "period power-fee difference × billed months + subscription (peak-following tariffs: hourly peak cut × kr/kW/yr) + overuse difference × 12 + energy difference / simulated weekdays × 250"},
         "assumptions": {"eur_sek": 11.0, "production_weekdays_per_year": 250,
                         "excludes": "VAT, energy tax, supplier margins, and fixed customer fees",
                         "scope": "Synthetic assets and schedules, observed prices; rolling simulation includes weekdays only, including for cold storage. The day view applies the template even on weekends. Annual projection assumes representative days and repeated monthly power reductions.",
