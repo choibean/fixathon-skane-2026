@@ -56,6 +56,25 @@ Skåne alone: 2–5 MW (niches), 9–18 MW (all SME manufacturers).
 |---|---|---|---|---|
 | All SME manufacturers (10–249 employees) | 4,455 / 311,000 | 50–130 MW / 3.4–7.2 GW | 0.2–0.4 TWh / 14–28 TWh | 60–420 MSEK / €0.4–2.6 bn |
 
+## Comparisons (rounded; reference values to double-check before stage)
+Reference values:
+- **One large nuclear reactor** (e.g. Forsmark 3 or Ringhals 4): about 1.1 GW, about 8–9 TWh a year.
+- **An EU household:** about 3,600 kWh a year.
+- **An electric car:** about 2,000 kWh a year.
+- **Sweden's total electricity use:** about 135 TWh a year.
+
+| Our figure | Compares to |
+|---|---|
+| EU three niches: **380–960 MW** off the peak | **Up to almost one nuclear reactor** of peak capacity, freed with software |
+| EU three niches: **0.8–1.9 TWh** saved a year | **About a fifth of a nuclear reactor's** yearly output · the use of **220,000–530,000 EU homes** · **400,000–950,000 electric cars** driven for a year |
+| Sweden three niches: **19–52 GWh** saved a year | **5,000–14,000 homes** · **10,000–26,000 electric cars** |
+| Sweden three niches: **9–27 MW** off the peak | A small hydro plant, or a large wind farm's capacity, that never has to run in the peak hour |
+| EU three niches: **€118–310M** a year back to factories | Pays the energy bills of about 30,000–80,000 EU homes |
+
+**Lines:**
+- "Three niches across Europe free up almost a nuclear reactor's worth of peak capacity, with no concrete, no uranium and no new power lines."
+- "The energy we save in three niches equals a quarter of a million to half a million European homes."
+
 ## All figures at full penetration
 
 ### Full penetration by scope
@@ -117,6 +136,28 @@ The large-company rows are rough estimates made today, not modelled with real da
 - **Why large is uncertain:** many large sites run 24/7 processes, have their own energy managers, or pay high-voltage tariffs, so they save less per kW. The 50% fit share is a guess.
 - **Line:** "Across all manufacturers in Europe, the ceiling is roughly 47 TWh a year and 13 GW of peak: tens of power plants' worth."
 - **Before using on stage:** check the counts of large manufacturers in Eurostat SBS (sbs_sc_ovw, NACE C, size class 250+) and in SCB's company register.
+
+### Comparisons for the upper limit (rounded; reference values to double-check)
+Reference values:
+- **One large nuclear reactor:** about 1.1 GW, about 8–9 TWh a year.
+- **France's nuclear fleet:** about 57 reactors, about 63 GW.
+- **An EU household:** about 3,600 kWh a year.
+- **Sweden's total electricity use:** about 135 TWh a year.
+- **Sweden's winter peak demand:** about 26 GW.
+
+| Ceiling | Compares to |
+|---|---|
+| All EU SMEs: **7.2 GW** off the peak | **About 6–7 nuclear reactors** of capacity |
+| All EU SMEs: **28 TWh** saved a year | **About 3 reactors'** yearly output · **~7.8 million EU homes** |
+| All EU manufacturers (SME + large): **~13 GW** off the peak | **About 12 nuclear reactors**, **a fifth of France's whole nuclear fleet** |
+| All EU manufacturers: **~47 TWh** saved a year | **About 5–6 reactors'** yearly output · **~13 million EU homes**, more than all homes in Sweden, Denmark, Norway and Finland together |
+| Sweden, all manufacturers: **~1.6 TWh** saved a year | **About 1.2% of Sweden's total electricity use** · ~440,000 homes |
+| Sweden, all manufacturers: **~0.5 GW** off the peak | **Half a nuclear reactor**, or about 2% of Sweden's winter peak demand |
+| Our share at the ceiling: **~€2 bn a year** in the EU | A software company the size of a large European listed company, from 30% of measured savings |
+
+**Line:** "At full scale, factories using our software would take about twelve nuclear reactors' worth of load off Europe's peak: a fifth of France's entire nuclear fleet."
+
+**Use with care:** these are ceilings. The home and reactor comparisons are rounded, and the Nordic home count is approximate (about 12 million homes).
 
 ### Skåne
 - Skåne (~18% of Swedish manufacturers): 2–5 MW from the three niches, 4–9 MW from all qualified manufacturers, 9–18 MW from all SME manufacturers.

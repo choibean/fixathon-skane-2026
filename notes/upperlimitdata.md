@@ -48,3 +48,25 @@ The large-company rows are rough estimates made today, not modelled with real da
 - **Why large is uncertain:** many large sites run 24/7 processes, have their own energy managers, or pay high-voltage tariffs, so they save less per kW. The 50% fit share is a guess.
 - **Line:** "Across all manufacturers in Europe, the ceiling is roughly 47 TWh a year and 13 GW of peak: tens of power plants' worth."
 - **Before using on stage:** check the counts of large manufacturers in Eurostat SBS (sbs_sc_ovw, NACE C, size class 250+) and in SCB's company register.
+
+## Comparisons for the upper limit (rounded; reference values to double-check)
+Reference values:
+- **One large nuclear reactor:** about 1.1 GW, about 8–9 TWh a year.
+- **France's nuclear fleet:** about 57 reactors, about 63 GW.
+- **An EU household:** about 3,600 kWh a year.
+- **Sweden's total electricity use:** about 135 TWh a year.
+- **Sweden's winter peak demand:** about 26 GW.
+
+| Ceiling | Compares to |
+|---|---|
+| All EU SMEs: **7.2 GW** off the peak | **About 6–7 nuclear reactors** of capacity |
+| All EU SMEs: **28 TWh** saved a year | **About 3 reactors'** yearly output · **~7.8 million EU homes** |
+| All EU manufacturers (SME + large): **~13 GW** off the peak | **About 12 nuclear reactors**, **a fifth of France's whole nuclear fleet** |
+| All EU manufacturers: **~47 TWh** saved a year | **About 5–6 reactors'** yearly output · **~13 million EU homes**, more than all homes in Sweden, Denmark, Norway and Finland together |
+| Sweden, all manufacturers: **~1.6 TWh** saved a year | **About 1.2% of Sweden's total electricity use** · ~440,000 homes |
+| Sweden, all manufacturers: **~0.5 GW** off the peak | **Half a nuclear reactor**, or about 2% of Sweden's winter peak demand |
+| Our share at the ceiling: **~€2 bn a year** in the EU | A software company the size of a large European listed company, from 30% of measured savings |
+
+**Line:** "At full scale, factories using our software would take about twelve nuclear reactors' worth of load off Europe's peak: a fifth of France's entire nuclear fleet."
+
+**Use with care:** these are ceilings. The home and reactor comparisons are rounded, and the Nordic home count is approximate (about 12 million homes).
