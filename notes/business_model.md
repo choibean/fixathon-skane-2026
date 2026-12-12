@@ -40,6 +40,7 @@ Building-automation/HVAC installers, electricians, energy consultants and ABB in
 Draft for the "what next" slide and jury questions. Amounts are our estimates. **No partner below has agreed to anything.** These are the ones we would approach.
 
 ### The ask
+- **On stage (decided 12 Dec): ask for 3 pilot sites and partner intros, no funding amount.** The amount below is for follow-up conversations only.
 - **Pre-seed ~3–5 MSEK** (grants + angel/pre-seed) for 18 months. It takes us from demo → 10 paying sites → first flex income on E.ON's market.
 - Non-dilutive first: Vinnova (innovation projects for startups), Energimyndigheten (energy innovation calls), Almi (innovation loan/grant), LU Innovation (verification funds, incubator). Then Norrsken / Nordic pre-seed funds. EU EIC Accelerator later, once pilots prove savings.
 

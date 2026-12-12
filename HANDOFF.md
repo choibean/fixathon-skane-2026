@@ -95,3 +95,9 @@ Pitch line: "The maths is easy to copy. Thousands of factories wired in, the his
 5. Open conflicts: flex revenue (~290 SEK/kW/yr) < peak savings (~400); factory size 20–60 kW (twins) vs 100–800 kW (pitch sizing). Resolve before slides.
 6. Never say "power tariffs mandatory from 2027" or "Skåne has no capacity".
 Full deep dive: `notes/problem_deepdive.md`, `notes/research/`.
+
+## Decisions 12 Dec, ~15:10 (Johannes)
+- **Industries: all three, ranked.** 1 plastics, 2 cold storage/food, 3 batch heat treatment (named as next; no demo site). Johan's analysis calls bakeries a poor fit; the bakery stays in the demo only as a third example.
+- **Funding ask on stage: pilots only, no amount.** "Which of your customers should we pilot with first?" The funding plan in notes/business_model.md is for follow-up conversations.
+- **Pricing: 30% of measured savings** (no saving, no fee). The 45k kr fixed fee from the multi-model analysis is dropped.
+- **Demo number:** plastics peak 217 to 170 kW against a realistic 08:00 routine (not 263).
