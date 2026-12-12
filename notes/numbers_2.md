@@ -56,6 +56,40 @@ Skåne alone: 2–5 MW (niches), 9–18 MW (all SME manufacturers).
 |---|---|---|---|---|
 | All SME manufacturers (10–249 employees) | 4,455 / 311,000 | 50–130 MW / 3.4–7.2 GW | 0.2–0.4 TWh / 14–28 TWh | 60–420 MSEK / €0.4–2.6 bn |
 
+## All figures at full penetration
+
+### Full penetration by scope
+| Scope | Sites SE / EU | MW SE / EU | Customer savings SE / EU (peaks) |
+|---|---|---|---|
+| Three niches | 175–385 / 7,800–13,800 | 9–27 / 380–960 | 21–55 MSEK / €80–171M |
+| All qualified manufacturers (≥300 kW, day shift, kW tariff) | 400–700 / 8,000–15,000 | 20–50 / 400–1,050 | 40–70 MSEK / €72–255M |
+| All SME manufacturers (Eurostat 2024, 10–249 employees) | 4,455 / 311,000 | 50–130 / 3,400–7,200 | 60–420 MSEK / ~€0.4–2.6 bn |
+
+### Energy per year by scope
+| Scope | Peak lowered SE / EU | Energy moved per yr SE / EU | Energy saved per yr SE / EU |
+|---|---|---|---|
+| Three niches | 9–27 MW / 380–960 MW | 27–75 GWh / 1.1–2.7 TWh | 19–52 GWh / 0.8–1.9 TWh |
+| All qualified | 20–50 MW / 400–1,050 MW | 80–200 GWh / 1.6–3 TWh | 55–140 GWh / 1.1–2.1 TWh |
+| All SME manufacturers | 50–130 MW / 3.4–7.2 GW | 0.3–0.6 TWh / 20–40 TWh | 0.2–0.4 TWh / 14–28 TWh |
+
+### Skåne and partial adoption
+- Skåne (~18% of Swedish manufacturers): 2–5 MW from the three niches, 4–9 MW from all qualified manufacturers, 9–18 MW from all SME manufacturers.
+- 20% adoption in the EU, three niches: about 76–190 MW (Johan's analysis: 80–120 MW).
+
+### Power plant comparison (working estimates, not verified)
+- Producing 0.8–1.9 TWh a year would take:
+  - **Gas (combined-cycle):** about 200–450 MW of plant, €0.2–0.5bn to build, €70–160M a year to run.
+  - **Onshore wind:** about 300–720 MW, €0.4–1.1bn to build, €12–30M a year to run.
+  - **Solar:** about 0.8–1.8 GW, €0.4–1.3bn to build, €10–25M a year to run.
+- Covering 380–960 MW of peak with gas peaker plants: about €0.6–0.9M per MW, so €0.2–0.9bn.
+- Line: "As much electricity as a mid-sized power plant, and nearly 1 GW of peak, with software and the factory's own staff."
+
+### Notes on the method
+- MW is each site's own peak cut. At the grid's single busiest hour, expect about 30–60% of it.
+- EU figures assume Swedish-level tariffs (Germany's are higher).
+- Energy assumes about 7% of kWh saved and about 10% moved, per site.
+- Only "saved" energy replaces generation. "Moved" energy shifts use out of peak hours.
+
 ## Proof points from real data
 - **Demo company** (real KIT plant LG18, heat treatment, full year, Kraftringen):
   - about 229,000 kr a year with the full package (range 190–274k), about 9% of its energy spend
