@@ -11,6 +11,7 @@ Repo: https://github.com/choibean/fixathon-skane-2026 (private). Rule: always co
 - **Customers don't know their power contract** → contract finder (invoice photo + address → grid co., tariff, subscribed kW; else infer from meter, flagged "estimated").
 - **Hook:** "We'd have caught X of your 12 monthly peaks, which cost Y kr" (backtest with only evening-before data; missed peaks shown).
 - **Demo data:** 3 FAKE customers (plastics/bakery/cold storage) + 8-week pilot Jan–Feb 2026 (plan section 9b, Phase 4b).
+- **Headline = money saved (decided):** lead every pitch moment with kr saved for the customer (per factory, then Sweden ≈230–410 MSEK/yr). Grid MW is a secondary bonus line only, never the headline.
 - **Numbers to use:** Skåne **20–50 MW** (≈800 firms × 24–66 kW). **Never use 12–36 MW.** Sweden ≈5,700 SMEs (SCB), ≈230–410 MSEK/yr avoidable peak fees. Price ≈20–25k kr/yr or 30% of savings (NOT 45k).
 - Video: not now.
 

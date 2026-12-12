@@ -66,6 +66,8 @@ Software-only peak-management engine for every high-energy asset in a small or m
 - **"When you start up, so does Skåne":** SE4 grid also peaks 06–09.
 - **"You pay twice for your morning":** grid peak fee + higher energy price (SE4 weekdays 06–09 avg 1.52 SEK/kWh vs 0.95 at night, past year).
 
+- **Headline = money saved (decided):** lead with kr saved per factory, then Sweden ≈230–410 MSEK/yr. Grid MW (20–50 MW Skåne manufacturers, ~140–375 MW Sweden, estimates) is a secondary bonus line only.
+
 ### 2.4 The digital twin
 - **The twin is a presentation stage, NOT the product.** Never pitch "we build digital twins". Pitch line: "This factory is a simulation we use to show the product. The product is the forecast and the plan."
 - The one factory: `engine/config/templates/plastics_factory.json` (plan schema 2.2): 6 injection moulders (shiftable, timer 04:30–06:00), 2 compressors (shiftable), dryer / hot water / granulator (storable), chiller + ventilation (interruptible), lighting (fixed); precedence comp1 → moulders; default submeters imm5, chill; subscribed 220 kW; Kraftringen.
