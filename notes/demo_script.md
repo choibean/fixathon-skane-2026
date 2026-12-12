@@ -1,24 +1,33 @@
-**UPDATED 15:30: operator mode (no automation). Check wording against the reworded UI.**
+**UPDATED ~16:45: leads with injection moulding (Johannes's call). Operator mode, no automation.**
 
-# Demo script (60 seconds) – draft 12 Dec, 15:15
+# Demo script (60 seconds)
 
-Check the clicks against the final web panel before 16:30. Numbers are from /api/automate on 9 Dec 2026, Kraftringen tariff.
+Numbers are from /api/automate on 9 Dec 2026 with the Kraftringen tariff. The site is a real meter day (SINTEF open data, Wed 8 Dec 2021) plus our modelled machines. Load we can't explain is marked must-run and never moved.
 
-**Before going on stage:** start the app (`scripts/dev.sh` or `.venv/bin/uvicorn api.main:app --port 8000`), open http://127.0.0.1:8000 in Firefox, select plastics + Kraftringen + 9 Dec. It runs offline.
+**Before going on stage:** run `scripts/demo.sh`, open http://127.0.0.1:8000 in Firefox, and select Injection moulding · Helsingborg (the default) + Kraftringen + 9 Dec. It runs offline.
 
 | Time | Click | Say |
 |---|---|---|
-| 0–10 s | Panel open on the plastics factory | "This is a plastics factory in Skåne. Every morning its machines, dryers and hot water start in the same hour. That one hour sets its peak fee for the month." |
-| 10–20 s | Press **Plan tomorrow**. Point at the risk hours | "At 17:00 the engine forecasts tomorrow's load from the meter history. It sees the peak coming at 08:00." |
-| 20–35 s | Point at the chart: routine vs plan | "It plans the whole site. Production line 3 and the lighting are critical, so they are never touched. Everything that can move, moves. Peak: 217 kW down to 170." |
-| 35–45 s | Point at **Auto-approved** and the action timeline | "The plan is checked against the owner's rules: what must never stop, when the cold room must be ready. At 17:00 the operator gets a short task list by text: start moulder 1 at 04:45, ventilation to 50 percent for half an hour. The operator stays in charge. Next morning the meter shows what was followed." |
-| 45–55 s | Point at the money box | "About 121,000 kronor a year for this site. Half is the subscription, 62,000, because the peak sets what you pay all year. Then 14,000 in power fees and about 45,000 from cheaper hours. That assumes the plan is followed. We take 30 percent of what we measurably save. No saving, no fee." |
-| 55–60 s | Point at pooled Skåne MW | "Pooled across many factories, that is megawatts of flexibility for E.ON's local market. We turn peaks into income." |
+| 0–10 s | Panel open on Injection moulding · Helsingborg | "This is a plastics moulder in Helsingborg. Real meter data. In the morning, moulders, the granule dryer, the chiller and the heating all ramp up together. That one hour sets its peak, and the peak sets what it pays all year." |
+| 10–20 s | Press **Plan tomorrow**. Point at the risk hours | "At 17:00 the engine forecasts tomorrow from the meter history. It sees the peak coming at 10:00: 214 kW." |
+| 20–35 s | Point at the chart: routine vs plan | "It plans the whole site. Moulder 3 runs a customer order, so it's never touched. The others start one at a time, from early morning with the night shift. The dryer and heating work overnight. The chiller eases off for half an hour at a time. Peak: 214 down to 185 kW." |
+| 35–45 s | Point at **Auto-approved** and the task list | "The plan is checked against the owner's rules. At 17:00 the shift lead gets a short task list by text. The operator stays in charge, and production always wins. Next morning the meter shows what was followed." |
+| 45–55 s | Point at the money box | "About 72,000 kronor a year for this site. 47,000 is lower peak fees and subscription. About 25,000 is cheaper hours, if they're on a spot-price contract. We take 30 percent of what we measurably save. No saving, no fee." |
+| 55–60 s | Point at pooled Skåne MW | "Across many factories, that's megawatts taken off the grid at its worst hours. We turn peaks into income." |
 
-**If there's time (rules, 15 s):** switch to cold storage. "Here the cheapest plan would move the defrost by more than two hours. That breaks the owner's rule, so the engine drops that change by itself and still approves the rest: peak 98 to 86 kW. Nobody has to answer anything."
+**If there's time (15 s):**
+- **Cold morning:** turn on cold morning. The peak rises to 217 kW, the plan still holds 185, and the saving goes up to about 78,000 kr/yr.
+- **Other niches, bigger sites:** laundry in Kristianstad, 368 → 324 kW, about 138,000 kr/yr. Heat treatment in Malmö, 886 → 833 kW, about 318,000 kr/yr. "The bigger the site, the bigger the saving."
 
-**If asked "is this real data?":** "The forecast and savings are tested on 44 real factories from Norway and Germany, billed with real Swedish 2026 tariffs and SE4 prices. Control is simulated today. A pilot connects to a real site's controls."
+**If asked "is this real data?":** "The meter curves are real factories from open data, billed with real Swedish 2026 tariffs and SE4 prices. We place modelled machines inside the real day. The forecast is tested on 44 real sites. Today the operator carries out the plan. Later, a small box on site can do it automatically."
 
-**If the app fails:** use the screenshots in the deck (take them at 16:15) and tell the same story.
+**If asked "is 72,000 realistic?":** "The 47,000 from peaks is solid: it comes straight from the tariff. The cheaper-hours part is an estimate. It needs a spot contract, and it assumes the plan is followed."
 
-**Don't say:** that E.ON or ABB is a partner; any funding amount; "all companies must" about the energy-audit law.
+**If the app fails:** use the screenshots in the deck and tell the same story.
+
+**Don't say:**
+- that E.ON or ABB is a partner
+- any funding amount
+- "all companies must" about the energy-audit law
+- that we control machines today
+- "zero overhead" (say "no lost production")
