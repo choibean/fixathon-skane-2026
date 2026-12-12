@@ -3,112 +3,141 @@
 <head>
 <meta charset="utf-8">
 <title>Peak twin – wireframe</title>
-<!-- Wireframe only: layout + data wiring. Reads ../out/engine/demo.js (written by twins/engine.py). Open the file directly. -->
+<!-- Wireframe: plain-language story per facility. Data: ../out/engine/demo.js (python3 twins/engine.py). Open the file directly. -->
 <style>
-  body { font: 14px/1.4 system-ui, sans-serif; margin: 0; background: #f4f4f4; color: #222; }
-  header, section { background: #fff; border: 1px dashed #999; margin: 12px; padding: 12px; }
-  h1 { font-size: 18px; margin: 0 0 8px; } h2 { font-size: 13px; text-transform: uppercase; color: #666; margin: 0 0 8px; }
-  .row { display: flex; gap: 12px; flex-wrap: wrap; }
-  .kpi { flex: 1; min-width: 150px; border: 1px solid #bbb; padding: 10px; }
-  .kpi b { display: block; font-size: 22px; }
-  .tag { display: inline-block; border: 1px solid #888; padding: 0 6px; border-radius: 9px; font-size: 11px; }
-  table { border-collapse: collapse; width: 100%; } td, th { border-bottom: 1px solid #ddd; padding: 4px 6px; text-align: left; }
-  td.n, th.n { text-align: right; }
-  svg { width: 100%; height: 260px; border: 1px solid #ccc; background: #fafafa; }
-  select, button { font: inherit; padding: 4px 8px; }
-  .note { color: #777; font-size: 12px; }
-  .bar { height: 12px; background: #999; display: inline-block; vertical-align: middle; }
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 0 auto; max-width: 980px; padding: 16px; background: #f4f4f4; color: #222; }
+  .box { background: #fff; border: 1px dashed #999; padding: 16px 20px; margin-bottom: 14px; }
+  .step { font-size: 12px; font-weight: 700; color: #888; letter-spacing: .05em; text-transform: uppercase; }
+  h1 { font-size: 26px; margin: 4px 0; } h2 { font-size: 20px; margin: 4px 0 10px; }
+  .lead { font-size: 18px; color: #444; margin: 0; }
+  .sites { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .sites button { font: inherit; padding: 8px 14px; border: 1px solid #999; background: #fff; cursor: pointer; border-radius: 6px; }
+  .sites button.on { background: #222; color: #fff; border-color: #222; }
+  .big { display: flex; gap: 14px; flex-wrap: wrap; }
+  .big div { flex: 1; min-width: 180px; border: 1px solid #ccc; padding: 12px; }
+  .big b { display: block; font-size: 30px; line-height: 1.2; }
+  .big small { color: #777; }
+  svg { width: 100%; height: 300px; display: block; }
+  .legend { font-size: 14px; color: #555; } .legend i { display: inline-block; width: 14px; height: 14px; vertical-align: -2px; margin: 0 4px 0 12px; }
+  ul.causes, ol.plan { padding-left: 20px; margin: 0; } ul.causes li, ol.plan li { margin: 6px 0; }
+  .pill { font-size: 12px; border: 1px solid #aaa; border-radius: 10px; padding: 0 7px; color: #555; white-space: nowrap; }
+  .real { display: flex; gap: 10px; flex-wrap: wrap; font-size: 14px; }
+  .real span { border: 1px solid #bbb; padding: 3px 9px; border-radius: 12px; background: #fafafa; }
+  details { font-size: 14px; } table { border-collapse: collapse; width: 100%; margin-top: 8px; }
+  td, th { border-bottom: 1px solid #ddd; padding: 4px 6px; text-align: left; } .n { text-align: right; }
+  .muted { color: #777; font-size: 14px; }
 </style>
 </head>
 <body>
-<header>
-  <h1>Peak twin <span class="note">wireframe · data from twins/config → twins/engine.py</span></h1>
-  <div class="row">
-    <label>Facility <select id="site"></select></label>
-    <label>Tariff <select id="tariff"></select></label>
-    <label><input type="checkbox" id="showSmart" checked> show smart plan</label>
+
+<div class="box">
+  <div class="step">The problem</div>
+  <h1>Factories pay for their single worst hour.</h1>
+  <p class="lead">The grid company looks at the hour each month when the factory used the most power, and charges for it all month. That hour is usually when everything switches on at once. Move a few machines in time, and the bill drops, with the same production and no new equipment.</p>
+  <div class="sites" id="sites"></div>
+</div>
+
+<div class="box">
+  <div class="step">1 · What it saves</div>
+  <h2 id="headline"></h2>
+  <div class="big" id="kpis"></div>
+</div>
+
+<div class="box">
+  <div class="step">2 · One day at this facility, hour by hour</div>
+  <h2 id="chartTitle"></h2>
+  <svg id="chart" viewBox="0 0 960 300"></svg>
+  <div class="legend"><i style="background:#bbb"></i>Today <i style="background:#222"></i>With our plan <i style="background:#ececec;border:1px solid #ccc"></i>Hours the grid charges extra (weekdays 07–21)</div>
+</div>
+
+<div class="box" style="display:flex;gap:24px;flex-wrap:wrap">
+  <div style="flex:1;min-width:280px">
+    <div class="step">3 · What causes the worst hour</div>
+    <ul class="causes" id="causes"></ul>
   </div>
-</header>
-
-<section>
-  <h2>[A] Savings summary</h2>
-  <div class="row" id="kpis"></div>
-</section>
-
-<section>
-  <h2>[B] Site load – worst day (<span id="day"></span>), 15-min kW</h2>
-  <svg id="chart" viewBox="0 0 960 260" preserveAspectRatio="none"></svg>
-  <div class="note">solid = today · dashed = smart plan · dotted = spot price (scaled) · shaded = 07–21 power-fee window</div>
-</section>
-
-<section class="row" style="border:none;background:none;padding:0;margin:0 12px">
-  <div style="flex:1;min-width:320px;background:#fff;border:1px dashed #999;padding:12px">
-    <h2>[C] Who causes the peak (worst hour)</h2>
-    <div id="peak"></div>
+  <div style="flex:1;min-width:280px">
+    <div class="step">4 · What to change tomorrow</div>
+    <ol class="plan" id="plan"></ol>
   </div>
-  <div style="flex:1;min-width:320px;background:#fff;border:1px dashed #999;padding:12px">
-    <h2>[D] Operator plan for tomorrow</h2>
-    <ol id="plan"></ol>
-    <div class="note">Generated from asset schedules that differ between baseline and smart.</div>
-  </div>
-</section>
+</div>
 
-<section>
-  <h2>[E] Asset registry (edit in twins/config/sites/&lt;site&gt;.json)</h2>
-  <table id="assets"></table>
-</section>
+<div class="box">
+  <div class="step">What is real, what is simulated</div>
+  <div class="real" id="real"></div>
+  <details style="margin-top:12px">
+    <summary>Details for the technical reader</summary>
+    <p class="muted" id="techNote"></p>
+    <table id="assets"></table>
+  </details>
+</div>
 
 <script src="../out/engine/demo.js"></script>
 <script>
-const D = window.DEMO || [];
+const D = window.DEMO || [], TARIFF = 'kraftringen';
 const $ = id => document.getElementById(id);
 const fmt = n => Math.round(n).toLocaleString('sv-SE');
-D.forEach((s, i) => $('site').add(new Option(s.name, i)));
-function tariffs() { const s = D[$('site').value]; $('tariff').innerHTML = ''; Object.entries(s.tariffs).forEach(([k, t]) => $('tariff').add(new Option(t.name, k))); }
-function sum(obj, i) { return Object.values(obj).reduce((a, arr) => a + arr[i], 0); }
+const PLAIN = { shiftable: 'can start at another time', storable: 'can store heat, cold or air in advance',
+                interruptible: 'can pause for a short while', fixed: 'must run as it does today' };
+const SHORT = { plastics: 'Plastics factory', metal: 'Metal workshop + foundry', food: 'Food factory + cold store', bakery: 'Bakery', glass: 'Glassworks' };
+let cur = 0;
+
+D.forEach((s, i) => { const b = document.createElement('button'); b.textContent = SHORT[s.site] || s.name; b.onclick = () => { cur = i; render(); }; $('sites').append(b); });
+
+function hourly(obj) {  // site total per hour (what the grid bills on)
+  const n = Object.values(obj)[0].length, q = [...Array(n)].map((_, i) => Object.values(obj).reduce((a, arr) => a + arr[i], 0));
+  return [...Array(24)].map((_, h) => (q[h*4] + q[h*4+1] + q[h*4+2] + q[h*4+3]) / 4);
+}
 
 function render() {
-  const s = D[$('site').value], t = s.tariffs[$('tariff').value], smartOn = $('showSmart').checked;
-  $('day').textContent = s.day;
-  $('kpis').innerHTML = [
-    ['Worst hour today', fmt(t.baseline.month_peak_kw) + ' kW'],
-    ['Worst hour, smart plan', fmt(t.smart.month_peak_kw) + ' kW'],
-    ['Peak cut', fmt(t.peak_cut_kw) + ' kW'],
-    ['Saved peak fees / month', fmt(t.saved_peak_fees_sek_month) + ' SEK'],
-    ['Per year (x12, indicative)', fmt(t.saved_peak_fees_sek_month * 12) + ' SEK'],
-    ['Spot cost change (period)', fmt(t.saved_spot_sek_period) + ' SEK saved'],
-  ].map(([l, v]) => `<div class="kpi">${l}<b>${v}</b></div>`).join('');
+  const s = D[cur], t = s.tariffs[TARIFF], names = Object.fromEntries(s.assets.map(a => [a.id, a]));
+  [...$('sites').children].forEach((b, i) => b.className = i === cur ? 'on' : '');
+  const pct = Math.round(t.peak_cut_kw / t.baseline.month_peak_kw * 100);
+  $('headline').textContent = t.saved_peak_fees_sek_month > 0
+    ? `${SHORT[s.site]}: ${pct}% lower worst hour, about ${fmt(t.saved_peak_fees_sek_month * 12)} kr a year.`
+    : `${SHORT[s.site]}: little to gain here. The peak comes from production that cannot move.`;
+  $('kpis').innerHTML = `
+    <div>Worst hour today<b>${fmt(t.baseline.month_peak_kw)} kW</b><small>sets this month's bill</small></div>
+    <div>Worst hour with our plan<b>${fmt(t.smart.month_peak_kw)} kW</b><small>${fmt(t.peak_cut_kw)} kW lower</small></div>
+    <div>Saved<b>${fmt(t.saved_peak_fees_sek_month)} kr / month</b><small>grid peak fees, ${t.name}</small></div>`;
 
-  // chart
-  const n = s.times.length, base = s.times.map((_, i) => sum(s.baseline, i)), smart = s.times.map((_, i) => sum(s.smart, i));
-  const max = Math.max(...base, ...smart) * 1.1, W = 960, H = 260;
-  const x = i => i / (n - 1) * W, y = v => H - v / max * H;
-  const line = (arr, dash) => `<polyline fill="none" stroke="#333" stroke-width="2" ${dash ? `stroke-dasharray="${dash}"` : ''} points="${arr.map((v, i) => x(i) + ',' + y(v)).join(' ')}"/>`;
-  const pmax = Math.max(...s.price_sek_kwh);
-  const price = `<polyline fill="none" stroke="#999" stroke-dasharray="2 3" points="${s.price_sek_kwh.map((v, i) => x(i) + ',' + (H - v / pmax * H * 0.5)).join(' ')}"/>`;
-  const win = `<rect x="${x(28)}" width="${x(84) - x(28)}" y="0" height="${H}" fill="#e8e8e8"/>`;
-  const ticks = [0, 16, 32, 48, 64, 80].map(i => `<text x="${x(i) + 2}" y="${H - 4}" font-size="11" fill="#666">${s.times[i]}</text>`).join('');
-  $('chart').innerHTML = win + price + line(base) + (smartOn ? line(smart, '6 4') : '') + ticks +
-    `<text x="4" y="14" font-size="11" fill="#666">${fmt(max)} kW</text>`;
+  // chart: 24 hourly bar pairs
+  const b = hourly(s.baseline), m = hourly(s.smart), max = Math.max(...b, ...m) * 1.18;
+  const W = 960, H = 300, top = 20, bot = 30, ph = H - top - bot, cw = W / 24, y = v => top + ph - v / max * ph;
+  const dayIsWeekday = new Date(s.day).getDay() % 6 !== 0;
+  let svg = dayIsWeekday ? `<rect x="${7*cw}" y="${top}" width="${14*cw}" height="${ph}" fill="#ececec"/>` : '';
+  const bi = b.indexOf(Math.max(...b)), mi = m.indexOf(Math.max(...m));
+  for (let h = 0; h < 24; h++) {
+    svg += `<rect x="${h*cw+4}" y="${y(b[h])}" width="${cw/2-4}" height="${top+ph-y(b[h])}" fill="${h === bi ? '#888' : '#bbb'}"/>`;
+    svg += `<rect x="${h*cw+cw/2}" y="${y(m[h])}" width="${cw/2-4}" height="${top+ph-y(m[h])}" fill="#222"/>`;
+    if (h % 3 === 0) svg += `<text x="${h*cw+2}" y="${H-10}" font-size="13" fill="#666">${String(h).padStart(2,'0')}:00</text>`;
+  }
+  const label = (h, v, txt, dy) => `<line x1="${h*cw+cw/2}" x2="${h*cw+cw/2}" y1="${y(v)-4}" y2="${y(v)-14+dy}" stroke="#222"/><text x="${Math.min(h*cw, W-230)}" y="${y(v)-18+dy}" font-size="14" font-weight="700">${txt}</text>`;
+  svg += label(bi, b[bi], `Worst hour today: ${fmt(b[bi])} kW`, 0);
+  if (mi !== bi || Math.abs(m[mi] - b[bi]) > 1) svg += label(mi, m[mi], `With plan: ${fmt(m[mi])} kW`, mi === bi ? 18 : 0);
+  $('chart').innerHTML = svg;
+  $('chartTitle').textContent = `${new Date(s.day).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}: the day with the highest peak`;
 
-  // peak attribution
-  const pk = s.peak_hour.baseline.kw_by_asset, top = Math.max(...Object.values(pk));
-  const names = Object.fromEntries(s.assets.map(a => [a.id, a]));
-  $('peak').innerHTML = `<div class="note">${s.peak_hour.baseline.hour}</div><table>` + Object.entries(pk).filter(([, v]) => v > 0).map(([id, v]) =>
-    `<tr><td>${names[id].name} <span class="tag">${names[id].class}</span></td><td class="n">${v} kW</td><td><span class="bar" style="width:${v / top * 120}px"></span></td></tr>`).join('') + '</table>';
+  // causes: top 3 machines in the worst hour
+  const pk = Object.entries(s.peak_hour.baseline.kw_by_asset).filter(([, v]) => v > 0), total = pk.reduce((a, [, v]) => a + v, 0);
+  $('causes').innerHTML = pk.slice(0, 3).map(([id, v]) => `<li><b>${names[id].name}</b>: ${fmt(v)} kW, ${Math.round(v/total*100)}% of the peak <span class="pill">${PLAIN[names[id].class]}</span></li>`).join('')
+    + `<li class="muted">${pk.length - 3} other machines make up the rest.</li>`;
 
-  // operator plan: first quarter each asset turns on, baseline vs smart
-  const firstOn = arr => { const i = arr.findIndex(v => v > 0.5); return i < 0 ? null : s.times[i]; };
-  const plan = s.assets.map(a => ({ a, b: firstOn(s.baseline[a.id]), m: firstOn(s.smart[a.id]) })).filter(p => p.b !== p.m);
-  $('plan').innerHTML = plan.length ? plan.map(p => `<li>${p.a.name}: start <b>${p.m ?? 'off'}</b> instead of ${p.b ?? 'off'}</li>`).join('') : '<li>No changes</li>';
+  // plan: machines whose start time changes, largest first
+  const on = arr => { const i = arr.findIndex(v => v > 0.5); return i < 0 ? null : `${String(Math.floor(i/4)).padStart(2,'0')}:${String(i%4*15).padStart(2,'0')}`; };
+  const size = id => Math.max(...s.baseline[id]);
+  const changes = s.assets.map(a => ({ a, was: on(s.baseline[a.id]), now: on(s.smart[a.id]) })).filter(c => c.was !== c.now).sort((x, z) => size(z.a.id) - size(x.a.id));
+  const other = s.assets.filter(a => !changes.some(c => c.a === a) && a.class !== 'fixed' && s.baseline[a.id].join() !== s.smart[a.id].join());
+  $('plan').innerHTML = changes.slice(0, 4).map(c => `<li>Start <b>${c.a.name}</b> at <b>${c.now}</b> instead of ${c.was}</li>`).join('')
+    + other.slice(0, 2).map(a => `<li>Change how <b>${a.name}</b> runs (${PLAIN[a.class]})</li>`).join('')
+    + (changes.length > 4 ? `<li class="muted">…and ${changes.length - 4} more small changes</li>` : '')
+    + `<li class="muted">Everything else runs exactly as today.</li>`;
 
-  // registry
-  $('assets').innerHTML = '<tr><th>Asset</th><th>Model</th><th>Class</th><th class="n">kWh today</th><th class="n">kWh smart</th></tr>' +
-    s.assets.map(a => `<tr><td>${a.name}</td><td>${a.model}</td><td><span class="tag">${a.class}</span></td><td class="n">${fmt(s.baseline[a.id].reduce((x, y) => x + y, 0) / 4)}</td><td class="n">${fmt(s.smart[a.id].reduce((x, y) => x + y, 0) / 4)}</td></tr>`).join('');
+  $('real').innerHTML = `<span>✔ Real: electricity prices ${s.zone}, December 2026</span><span>✔ Real: ${t.name} grid tariff</span><span>◌ Simulated: this ${SHORT[s.site].toLowerCase()} and its machines (typical values)</span><span>◌ Simulated: the plan (written by hand today, AI optimizer next)</span>`;
+  $('techNote').textContent = `Billing on hourly averages. Monthly peak ${t.baseline.month_peak_kw} → ${t.smart.month_peak_kw} kW; weekday 07–21 peak (avg of top 3 days) ${t.baseline.window_peak_kw} → ${t.smart.window_peak_kw} kW. Spot cost over the period changes by ${fmt(-t.saved_spot_sek_period)} kr. Energy ${fmt(t.baseline.kwh)} → ${fmt(t.smart.kwh)} kWh. Machines simulated per minute (twins/assets.py), configured in twins/config/sites/${s.site}.json.`;
+  $('assets').innerHTML = '<tr><th>Machine</th><th>What it can do</th><th class="n">kWh this day, today</th><th class="n">with plan</th></tr>' +
+    s.assets.map(a => `<tr><td>${a.name}</td><td>${PLAIN[a.class]}</td><td class="n">${fmt(s.baseline[a.id].reduce((x, z) => x + z, 0) / 4)}</td><td class="n">${fmt(s.smart[a.id].reduce((x, z) => x + z, 0) / 4)}</td></tr>`).join('');
 }
-$('site').onchange = () => { tariffs(); render(); };
-$('tariff').onchange = render; $('showSmart').onchange = render;
-if (D.length) { tariffs(); render(); } else document.body.insertAdjacentHTML('afterbegin', '<p>No data: run python3 twins/engine.py</p>');
+if (D.length) render(); else document.body.insertAdjacentHTML('afterbegin', '<p>No data yet: run <code>python3 twins/engine.py</code></p>');
 </script>
 </body>
 </html>
