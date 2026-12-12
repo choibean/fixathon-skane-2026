@@ -19,3 +19,6 @@ web/node_modules/
 web/dist/
 .pytest_cache/
 web/*.tsbuildinfo
+
+# Backtest results on customer data stay local
+engine/automation/results/*_csv.json
