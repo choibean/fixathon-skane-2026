@@ -1,6 +1,7 @@
 # Fixathon Skåne 2026 – Team 4, Energy & Sustainable Industry
 
 > **Where to build:** everything new goes in `engine/`, `api/` and `web/`, following [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md).
+> **The digital twin:** one plastics factory, defined in [`engine/config/templates/plastics_factory.json`](engine/TWIN.md). Everyone builds on that one.
 > Older prototypes (`sim/`, `twins/`, `twin/`) are in [`archive/`](archive/README.md): reference only.
 
 

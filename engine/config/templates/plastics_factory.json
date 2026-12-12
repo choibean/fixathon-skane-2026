@@ -1,0 +1,365 @@
+{
+  "id": "plastics_factory",
+  "name": "Plastics factory (injection moulding, 2 shifts)",
+  "_concept": "THE digital twin everyone builds on. One facility, one file. The engine, API and UI all read this. Bakery and cold storage are later copies of this exact schema (IMPLEMENTATION_PLAN.md 2.2-2.4). Values are typical, not a real customer.",
+  "sector": "plastics",
+  "price_zone": "SE4",
+  "shift": {
+    "start_slot": 24,
+    "end_slot": 88,
+    "label": "06:00-22:00"
+  },
+  "production_days": "weekdays",
+  "default_tariff": "kraftringen",
+  "default_subscribed_kw": 220,
+  "default_submeters": [
+    "imm5",
+    "chill"
+  ],
+  "slot_minutes": 15,
+  "assets": [
+    {
+      "id": "imm1",
+      "name": "Injection Moulder 1",
+      "category": "production",
+      "flex_class": "shiftable",
+      "rated_kw": 14.0,
+      "startup_kw": 32.0,
+      "startup_slots": 2,
+      "duty_cycle": 1.0,
+      "has_submeter": false,
+      "shiftable": {
+        "earliest_start_slot": 18,
+        "latest_start_slot": 24,
+        "run_slots": 64,
+        "must_finish_by_slot": 88,
+        "timer_capable": true
+      },
+      "_why": "Barrel heaters can be started on a timer 04:30-06:00 so the six heat-ups do not overlap."
+    },
+    {
+      "id": "imm2",
+      "name": "Injection Moulder 2",
+      "category": "production",
+      "flex_class": "shiftable",
+      "rated_kw": 14.0,
+      "startup_kw": 32.0,
+      "startup_slots": 2,
+      "duty_cycle": 1.0,
+      "has_submeter": false,
+      "shiftable": {
+        "earliest_start_slot": 18,
+        "latest_start_slot": 24,
+        "run_slots": 64,
+        "must_finish_by_slot": 88,
+        "timer_capable": true
+      },
+      "_why": "Barrel heaters can be started on a timer 04:30-06:00 so the six heat-ups do not overlap."
+    },
+    {
+      "id": "imm3",
+      "name": "Injection Moulder 3",
+      "category": "production",
+      "flex_class": "shiftable",
+      "rated_kw": 14.0,
+      "startup_kw": 32.0,
+      "startup_slots": 2,
+      "duty_cycle": 1.0,
+      "has_submeter": false,
+      "shiftable": {
+        "earliest_start_slot": 18,
+        "latest_start_slot": 24,
+        "run_slots": 64,
+        "must_finish_by_slot": 88,
+        "timer_capable": true
+      },
+      "_why": "Barrel heaters can be started on a timer 04:30-06:00 so the six heat-ups do not overlap."
+    },
+    {
+      "id": "imm4",
+      "name": "Injection Moulder 4",
+      "category": "production",
+      "flex_class": "shiftable",
+      "rated_kw": 14.0,
+      "startup_kw": 32.0,
+      "startup_slots": 2,
+      "duty_cycle": 1.0,
+      "has_submeter": false,
+      "shiftable": {
+        "earliest_start_slot": 18,
+        "latest_start_slot": 24,
+        "run_slots": 64,
+        "must_finish_by_slot": 88,
+        "timer_capable": true
+      },
+      "_why": "Barrel heaters can be started on a timer 04:30-06:00 so the six heat-ups do not overlap."
+    },
+    {
+      "id": "imm5",
+      "name": "Injection Moulder 5",
+      "category": "production",
+      "flex_class": "shiftable",
+      "rated_kw": 18.0,
+      "startup_kw": 40.0,
+      "startup_slots": 2,
+      "duty_cycle": 1.0,
+      "has_submeter": true,
+      "shiftable": {
+        "earliest_start_slot": 18,
+        "latest_start_slot": 24,
+        "run_slots": 64,
+        "must_finish_by_slot": 88,
+        "timer_capable": true
+      },
+      "_why": "Barrel heaters can be started on a timer 04:30-06:00 so the six heat-ups do not overlap."
+    },
+    {
+      "id": "imm6",
+      "name": "Injection Moulder 6",
+      "category": "production",
+      "flex_class": "shiftable",
+      "rated_kw": 18.0,
+      "startup_kw": 40.0,
+      "startup_slots": 2,
+      "duty_cycle": 1.0,
+      "has_submeter": false,
+      "shiftable": {
+        "earliest_start_slot": 18,
+        "latest_start_slot": 24,
+        "run_slots": 64,
+        "must_finish_by_slot": 88,
+        "timer_capable": true
+      },
+      "_why": "Barrel heaters can be started on a timer 04:30-06:00 so the six heat-ups do not overlap."
+    },
+    {
+      "id": "comp1",
+      "name": "Compressor 1",
+      "category": "utility",
+      "flex_class": "shiftable",
+      "rated_kw": 18.0,
+      "startup_kw": 30.0,
+      "startup_slots": 1,
+      "duty_cycle": 0.8,
+      "has_submeter": false,
+      "shiftable": {
+        "earliest_start_slot": 18,
+        "latest_start_slot": 24,
+        "run_slots": 64,
+        "must_finish_by_slot": 88,
+        "timer_capable": true
+      },
+      "_why": "Starting early pre-fills the air receiver before the moulders need air."
+    },
+    {
+      "id": "comp2",
+      "name": "Compressor 2",
+      "category": "utility",
+      "flex_class": "shiftable",
+      "rated_kw": 18.0,
+      "startup_kw": 30.0,
+      "startup_slots": 1,
+      "duty_cycle": 0.8,
+      "has_submeter": false,
+      "shiftable": {
+        "earliest_start_slot": 18,
+        "latest_start_slot": 24,
+        "run_slots": 64,
+        "must_finish_by_slot": 88,
+        "timer_capable": true
+      },
+      "_why": "Starting early pre-fills the air receiver before the moulders need air."
+    },
+    {
+      "id": "dryer",
+      "name": "Granule Dryer",
+      "category": "production",
+      "flex_class": "storable",
+      "rated_kw": 15.0,
+      "startup_kw": 15.0,
+      "startup_slots": 1,
+      "duty_cycle": 1.0,
+      "has_submeter": false,
+      "storable": {
+        "unit": "kWh",
+        "capacity_kwh": 150.0,
+        "state_min": 0.0,
+        "state_max": 150.0,
+        "state_init": 0.0,
+        "state_target_end": 150.0,
+        "charge_rate_per_slot": 3.75,
+        "loss_rate_per_slot": 0.0,
+        "ambient_sensitivity": 0.0,
+        "allowed_slots": [
+          0,
+          95
+        ],
+        "charge_direction": "energy",
+        "daily_energy_kwh": 150.0
+      },
+      "_why": "Dried resin keeps in the hopper, so drying can happen at night."
+    },
+    {
+      "id": "hotw",
+      "name": "Hot Water + Space Heat",
+      "category": "building",
+      "flex_class": "storable",
+      "rated_kw": 20.0,
+      "startup_kw": 20.0,
+      "startup_slots": 1,
+      "duty_cycle": 1.0,
+      "has_submeter": false,
+      "storable": {
+        "unit": "°C",
+        "capacity_kwh": 80.0,
+        "state_min": 55.0,
+        "state_max": 75.0,
+        "state_init": 65.0,
+        "state_target_end": 65.0,
+        "charge_rate_per_slot": 1.25,
+        "loss_rate_per_slot": -0.21,
+        "ambient_sensitivity": 0.0,
+        "allowed_slots": [
+          0,
+          95
+        ],
+        "charge_direction": "heating",
+        "daily_energy_kwh": 80.0
+      },
+      "_why": "Tank temperature can float 55-75 °C, so heating can avoid peak hours."
+    },
+    {
+      "id": "grind",
+      "name": "Regrind Granulator",
+      "category": "production",
+      "flex_class": "storable",
+      "rated_kw": 12.0,
+      "startup_kw": 12.0,
+      "startup_slots": 1,
+      "duty_cycle": 1.0,
+      "has_submeter": false,
+      "storable": {
+        "unit": "kWh",
+        "capacity_kwh": 36.0,
+        "state_min": 0.0,
+        "state_max": 36.0,
+        "state_init": 0.0,
+        "state_target_end": 36.0,
+        "charge_rate_per_slot": 3.0,
+        "loss_rate_per_slot": 0.0,
+        "ambient_sensitivity": 0.0,
+        "allowed_slots": [
+          24,
+          87
+        ],
+        "charge_direction": "energy",
+        "daily_energy_kwh": 36.0
+      },
+      "_why": "Regrind is a buffer job; any 3 hours during the shift."
+    },
+    {
+      "id": "chill",
+      "name": "Process Chiller",
+      "category": "utility",
+      "flex_class": "interruptible",
+      "rated_kw": 25.0,
+      "startup_kw": 35.0,
+      "startup_slots": 1,
+      "duty_cycle": 1.0,
+      "has_submeter": true,
+      "interruptible": {
+        "active_window": [
+          24,
+          88
+        ],
+        "curtailed_kw": 8.0,
+        "max_pause_slots": 2,
+        "min_uptime_slots": 4,
+        "max_curtailments_per_day": 3
+      },
+      "_why": "Mould cooling water has thermal inertia: can coast at 8 kW for 30 min."
+    },
+    {
+      "id": "vent",
+      "name": "Ventilation",
+      "category": "building",
+      "flex_class": "interruptible",
+      "rated_kw": 16.0,
+      "startup_kw": 16.0,
+      "startup_slots": 1,
+      "duty_cycle": 1.0,
+      "has_submeter": false,
+      "interruptible": {
+        "active_window": [
+          24,
+          88
+        ],
+        "curtailed_kw": 8.0,
+        "max_pause_slots": 2,
+        "min_uptime_slots": 4,
+        "max_curtailments_per_day": 3
+      },
+      "_why": "Fan speed can step down briefly (fan power falls with the cube of speed)."
+    },
+    {
+      "id": "light",
+      "name": "Lighting + Office",
+      "category": "building",
+      "flex_class": "fixed",
+      "rated_kw": 8.0,
+      "startup_kw": 8.0,
+      "startup_slots": 1,
+      "duty_cycle": 1.0,
+      "has_submeter": false,
+      "fixed": {
+        "active_window": [
+          24,
+          88
+        ],
+        "idle_kw": 1.5
+      }
+    }
+  ],
+  "precedence": [
+    {
+      "predecessor_id": "comp1",
+      "successor_id": "imm1",
+      "min_lead_slots": 1,
+      "description": "Compressor 1 pre-fills the air receiver before Moulder 1 starts"
+    },
+    {
+      "predecessor_id": "comp1",
+      "successor_id": "imm2",
+      "min_lead_slots": 1,
+      "description": "Compressor 1 pre-fills the air receiver before Moulder 2 starts"
+    },
+    {
+      "predecessor_id": "comp1",
+      "successor_id": "imm3",
+      "min_lead_slots": 1,
+      "description": "Compressor 1 pre-fills the air receiver before Moulder 3 starts"
+    },
+    {
+      "predecessor_id": "comp1",
+      "successor_id": "imm4",
+      "min_lead_slots": 1,
+      "description": "Compressor 1 pre-fills the air receiver before Moulder 4 starts"
+    },
+    {
+      "predecessor_id": "comp1",
+      "successor_id": "imm5",
+      "min_lead_slots": 1,
+      "description": "Compressor 1 pre-fills the air receiver before Moulder 5 starts"
+    },
+    {
+      "predecessor_id": "comp1",
+      "successor_id": "imm6",
+      "min_lead_slots": 1,
+      "description": "Compressor 1 pre-fills the air receiver before Moulder 6 starts"
+    }
+  ],
+  "_open_questions": [
+    "Plan 2.4 also says the chiller must start 1 slot before the moulders, but the chiller is interruptible with a fixed window from 06:00 while moulders may start 04:30: that rule is infeasible as written, so it is left out. Decide: chiller before moulders (then give it a start window) or drop the rule.",
+    "Baseline (no optimizer): every shiftable starts at 06:00 (slot 24), storables run from 06:00 until done, nothing is curtailed."
+  ]
+}
