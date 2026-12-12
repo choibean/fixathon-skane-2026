@@ -83,3 +83,10 @@ Script `analysis/bill_six_dsos.py`, results `analysis/real_companies_six_dsos.cs
 - Same load, same behaviour: the fee and the saving differ **3.4×** between grid companies. Sell first in Kraftringen / Öresundskraft / E.ON areas, and to sites ≥300 kW.
 - Öresundskraft modelled with subscribed kW set exactly right; a wrongly set subscription (overuse = double fee) would make it worse and our saving larger.
 - This is why the tariff library + contract finder are part of the product: the rules are data, ~170 grid companies in Sweden.
+
+## Lever test: pre-cool and coast (CoSSMic site 3, real metered cooling, Jun 2016 – May 2017)
+Script `analysis/cooling_precool.py`. Cooling (aggregate + pumps) is ~27 kW at the monthly peak hours (~14% of a ~195 kW peak).
+- Coast 50% of cooling for the day's peak hour, pre-cool in the 2 hours before, energy unchanged → billing kW −4.9 kW, **≈7k kr/yr at Kraftringen**. Some months drop 15 kW (201→186), most only 0–5 kW.
+- Why so little: this site's peaks are **wide plateaus** (several hours almost as high). Cutting one hour just exposes the next one. Cooling can't coast for 3–4 hours.
+- Lesson: **one lever alone is small; the whole site has to be scheduled together** (cooling + compressed air + ventilation + process order), which is what the optimizer does. Cooling matters most at cold-heavy sites (food, cold storage) where it is 30–50% of load.
+- Simple greedy heuristic, not the optimizer; a real optimizer would plan several hours and levers at once.
