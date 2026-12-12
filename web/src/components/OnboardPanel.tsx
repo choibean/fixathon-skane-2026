@@ -205,6 +205,7 @@ export default function OnboardPanel() {
               <option value="">{companies.length ? 'Choose…' : 'none saved yet'}</option>
               {companies.map(c => <option key={c.slug} value={c.slug}>{c.name}</option>)}
             </select></label>
+          <Button onClick={() => fileRef.current?.click()} disabled={!!busy}><FileUp />Upload your files</Button>
           <Button variant="outline" onClick={() => void samples()} disabled={!!busy}><Sparkles />Try with sample files</Button>
         </div>
         <div onDragOver={e => e.preventDefault()} onDrop={e => { e.preventDefault(); void onPick(e.dataTransfer.files); }} onClick={() => fileRef.current?.click()}
