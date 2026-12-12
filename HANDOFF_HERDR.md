@@ -21,7 +21,7 @@ Also read: `HANDOFF.md` (short version), `notes/HANDOFF_deepdive_session.md` (ot
 |---|---|
 | Event | Norrsken Fixathon 2026, Lund edition (Fixathon Skåne). Challenge area "Energy & Sustainable Industry". |
 | Place | X-Lab, LU Innovation, Kommunikationsvägen 5, Lund |
-| Team 4 | Johannes Wolter (calls Claude "Jimmy"), William Kalläne, Johan Källstrand, William Lundin. Rasmus Alpsten wrote `IMPLEMENTATION_PLAN.md`. |
+| Team 4 | Johannes Wolter (calls Claude "Jimmy"), William Kalläne, Johan Källstrand, Rasmus Alpsten (wrote `IMPLEMENTATION_PLAN.md`). William Lundin left the team. |
 | Schedule | Build 11:00–17:45. Jury walks tables 17:45–18:30 (~6 min per team). Top 3 chosen 18:30. Final pitches 18:45 (4 min pitch + 4 min Q&A). Winner ~19:10–19:30. |
 | Submission | Google Slides deck + prototype link (GitHub or Lovable). Video: **dropped for now** (Johannes). |
 | Prize | 10,000 SEK from LU Innovation. Top 3 go to Norrsken's Stockholm jury → Fixathon final. |
@@ -30,7 +30,7 @@ Also read: `HANDOFF.md` (short version), `notes/HANDOFF_deepdive_session.md` (ot
 | Organizer advice | "Build something small, working and credible. One decision you can show working in a day. Be honest about what the data supports. Useful to a real operator." |
 
 **Repo:** https://github.com/choibean/fixathon-skane-2026 (private, gh account `choibean`).
-Collaborators: johankallstrand (write), Rasalp1 = Rasmus Alpsten (write), **williamk-ui = William Kalläne (invited 14:00, must accept)**. William Lundin: GitHub username still needed.
+Collaborators: johankallstrand (write), Rasalp1 = Rasmus Alpsten (write), **williamk-ui = William Kalläne (invited 14:00, must accept)**..
 Local path: `~/projects/fixathon-2026`.
 
 **Working rules (Johannes):**
@@ -200,7 +200,6 @@ Build:
 
 ## 8. Pending asks / people
 - Ask the cosmetics client (via the teammate) for: anonymized meter export + invoice photo + permission. Check their grid company (likely Öresundskraft) and the "~180k SEK/month extra" figure (seemed inconsistent per kW).
-- William Lundin's GitHub username → invite.
 - Decide: tracks, chiller rule, price, factory-size basis, text-to-constraint in plan.
 - Update `notes/pitch_outline.md` market table (still 560 MSEK).
 

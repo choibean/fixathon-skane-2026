@@ -1,6 +1,6 @@
 # HANDOFF (2026-12-12, ~14:00) – read this first after /compact
 
-Fixathon Skåne 2026, Team 4 (Johannes, William Kalläne, Johan Källstrand, William Lundin; Rasmus Alpsten wrote the plan).
+Fixathon Skåne 2026, Team 4 (Johannes, William Kalläne, Johan Källstrand, Rasmus Alpsten).
 Submit by **17:45** (Google Slides deck + prototype link; video dropped for now). Jury at tables 17:45–18:30 (~6 min), top 3 pitch 18:45 (4+4 min).
 Repo: https://github.com/choibean/fixathon-skane-2026 (private). Rule: always commit + push. Build only in ONE place.
 
