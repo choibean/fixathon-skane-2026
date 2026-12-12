@@ -15,6 +15,14 @@ Repo: https://github.com/choibean/fixathon-skane-2026 (private). Rule: always co
 - **Numbers to use:** Skåne **20–50 MW** (≈800 firms × 24–66 kW). **Never use 12–36 MW.** Sweden ≈5,700 SMEs (SCB), ≈230–410 MSEK/yr avoidable peak fees. Price ≈20–25k kr/yr or 30% of savings (NOT 45k).
 - Video: not now.
 
+## Product logic in Johannes's words (decided)
+- **Critical systems stay up**: never touched (process lines, safety, IT, anything the operator marks critical).
+- The system looks at **tomorrow's anticipated peak** (weather forecast + production plan + month-to-date peaks + the site's grid tariff) and decides **when to turn X, Y and Z on**.
+- Example: "It is going to be super cold tomorrow → heat the building before anyone arrives → heating doesn't run during the morning ramp when people and machines start." Same for pre-cooling cold stores, filling the compressed-air tank, charging forklifts.
+- One lever alone is small (real cooling test: ~5 kW); the **whole site is planned together** for the few risky hours.
+- Caveat: pre-heating only saves on the power bill where heating is **electric** (heat pumps, electric heaters). Many Swedish factories use district heating: ask at onboarding.
+- Evidence: SE4 demand rises ~83 MW per °C colder at 06–09 (`notes/research/swedish_datasets.md`), so cold mornings are also grid-stress mornings.
+
 ## Who owns what (decided 2026-12-12 afternoon)
 - **Data:** Johan Källstrand.
 - **Implementation plan (`IMPLEMENTATION_PLAN.md`) and its build:** Rasmus Alpsten.
