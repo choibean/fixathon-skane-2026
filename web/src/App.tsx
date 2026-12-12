@@ -107,7 +107,7 @@ return (
         <TabsContent value="nilm"><DisaggregationTab template={params.template_id} date={params.date} assets={assets} defaults={defaults}/></TabsContent>
         <TabsContent value="month"><MonthView month={month}/></TabsContent>
       </main>
-      <footer className="border-t px-4 py-6 text-center text-xs text-muted-foreground">Peakwise · Built for Fixathon Skåne 2026 · Simulated assets, real SE4 market data</footer>
+      <footer className="border-t px-4 py-6 text-center text-xs text-muted-foreground">PeakShift · Built for Fixathon Skåne 2026 · Simulated assets, real SE4 market data</footer>
     </Tabs>
   </TooltipProvider>
 );

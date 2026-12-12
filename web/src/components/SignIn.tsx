@@ -14,7 +14,7 @@ export default function SignIn({ onDone }: { onDone: () => void }) {
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
       <div className="relative hidden overflow-hidden bg-gradient-to-br from-primary/30 via-primary/10 to-background p-12 lg:flex lg:flex-col lg:justify-between">
-        <div className="flex items-center gap-2 text-lg font-semibold"><Zap className="size-5 text-primary" />Peakwise</div>
+        <div className="flex items-center gap-2 text-lg font-semibold"><Zap className="size-5 text-primary" />PeakShift</div>
         <div className="space-y-4">
           <h1 className="text-5xl font-semibold leading-tight tracking-tight">Turn your peaks<br />into income.</h1>
           <p className="max-w-md text-lg text-muted-foreground">Send us your meter data, your bill and your machine list. Every evening your shift lead gets a short plan. You only pay from what you save.</p>

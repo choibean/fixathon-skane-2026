@@ -1,6 +1,6 @@
 # Pitch deck: slide text for William (final, 12 Dec 2026)
 
-Peakwise · Team 4 · Fixathon Skåne 2026. Plain text, ready to paste into Google Slides. Talk time: about 5 minutes. Big number on each slide, a short line under it, speaker notes below.
+PeakShift · Team 4 · Fixathon Skåne 2026. Plain text, ready to paste into Google Slides. Talk time: about 5 minutes. Big number on each slide, a short line under it, speaker notes below.
 
 **Sources:**
 - Numbers: `notes/numbers_2.md`.
@@ -10,7 +10,7 @@ Peakwise · Team 4 · Fixathon Skåne 2026. Plain text, ready to paste into Goog
 ---
 
 ## 1. Title
-**On slide:** Peakwise. Turn your power peaks into profit.
+**On slide:** PeakShift. Turn your power peaks into profit.
 Sub: Peak management for small and mid-sized manufacturers. Nothing to install.
 
 **Say:** "We help small factories stop paying for their worst hour of the month."
