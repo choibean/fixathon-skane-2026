@@ -1,6 +1,6 @@
 # Grid capacity without building new grid (Sweden, Skåne / SE4)
 
-> Our estimate used here: about 800 small/mid manufacturers in Skåne (SCB) x 24-66 kW peak cut per site (twins) = **20-50 MW**. The earlier 12-36 MW figure is dropped (team decision).
+> Our estimate used here: about 800 small/mid manufacturers in Skåne (SCB) x 24-66 kW peak cut per site (twins) = **20-50 MW**.
 
 Researched 2026-12-12. Labels: VERIFIED = I read it on the page or in the PDF. ESTIMATE = my arithmetic or a reasoned guess. ANECDOTE = search snippet, wiki or secondary source I could not confirm.
 
