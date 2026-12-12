@@ -29,3 +29,13 @@ Repo: https://github.com/choibean/fixathon-skane-2026 (private). Rule: always co
 - Keep the three lenses (customer sees / behind the scenes for presenters / value created) and make super clear: we forecast tomorrow's peak, we create the optimized schedule, operator decides, real vs simulated.
 - Real facility data later (cosmetics client meter export, with permission); 3D models later.
 - Reuse `showcase/engine.js` + `data.js` (do not start a parallel engine). Build in `showcase/`.
+
+## From the deep-dive/twin session (read `notes/HANDOFF_deepdive_session.md` too)
+1. **Reuse for the floor plan:** `archive/twin/index.html` already has a working top-down floor plan (machines glow by kW, play-day clock, drag/optimize, bill per grid company × contract). Reuse its `drawFloor` / `machineArt` / `POS` in `showcase/` instead of starting from scratch.
+2. Peak fees are 22–24% of the bill at Kraftringen / Öresundskraft / E.ON, only 4–7% at Växjö → sell in the first three first.
+3. Contract type matters: fixed/monthly energy contracts gain only from peaks + standby.
+4. SE4 grid peaks also 06–09: "when you start up, so does Skåne".
+5. Real steel plant data: peaks also after the lunch restart.
+6. Open conflicts: flex revenue (~290 SEK/kW/yr) < peak savings (~400); factory size 20–60 kW (twins) vs 100–800 kW (pitch sizing). Resolve before slides.
+7. Never say "power tariffs mandatory from 2027" or "Skåne has no capacity".
+Full deep dive: `notes/problem_deepdive.md`, `notes/research/`.
