@@ -32,6 +32,9 @@ Repo: https://github.com/choibean/fixathon-skane-2026 (private). Rule: always co
 ## DECISION (12 Dec ~15:00): automate the whole site
 Replaces "advice, never control". The product runs the site's flexible loads automatically: AI forecasts tomorrow and plans the whole site, the owner sets the rules once (and approves exceptions), and the plan is written into the site's own controls. Critical systems are never touched; anyone can override at any time and the plan adapts. Sites without connectable controls start in advice mode. The engine is built in this repo (`engine/`).
 
+## How it connects (IoT, decided direction)
+The engine sequences when each flexible load runs and writes that straight into the site's systems: an IoT/control layer. Prefer existing controls (building management, PLCs, cold-store controllers, ABB drives) via Modbus TCP, BACnet, OPC UA or MQTT through one small on-site gateway; add cheap smart relays only where nothing is connectable. Meter data from the grid company/meter. Outbound-only connection; if the link drops, the site falls back to its normal schedule; critical systems are never wired in. Pitch: "Software where possible, a small gateway where needed. No new sensors, no batteries."
+
 ## Headline idea (Johannes): convert the peaks into income
 A peak is a cost today. We turn it into money three ways: (1) **avoid** it (lower grid fees), (2) **move** energy to cheap SE4 hours, (3) **sell** the movable kW to E.ON's local flex market when the grid needs it. Same movable load, three income streams.
 Rough per site (Skåne, our estimates): avoided peak fees 17–34k kr/yr (median) or ~100k (≥300 kW) + flex ≈3–10k. Skåne: peak fees 14–76 MSEK/yr + flex ≈4–7 MSEK/yr (9–18 MW × ~400 kr/kW; capped by E.ON's 31 MSEK budget).
