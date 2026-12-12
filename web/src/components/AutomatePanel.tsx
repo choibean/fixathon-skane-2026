@@ -180,6 +180,15 @@ function Stat({ label, value, sub, strong }: { label: string; value: string; sub
 }
 
 // ---------------------------------------------------------------- panel
+// Operator's WhatsApp number: typed once in the browser, kept in localStorage only (never in the repo or sent to our server).
+const PHONE_KEY = 'pw_operator_phone';
+export const operatorPhone = () => (localStorage.getItem(PHONE_KEY) ?? '').replace(/[^0-9]/g, '');
+function OperatorPhoneInput() {
+  const [v, setV] = useState(() => localStorage.getItem(PHONE_KEY) ?? '');
+  return <input className="h-8 w-44 rounded-md border bg-background px-2 text-sm" placeholder="Operator mobile, +46…" value={v}
+    onChange={e => { setV(e.target.value); localStorage.setItem(PHONE_KEY, e.target.value); }} title="Saved in this browser only" />;
+}
+
 export default function AutomatePanel() {
   // The plan runs on the companies uploaded in Get started (all data comes from the upload).
   const [companies, setCompanies] = useState<{ id: string; label: string; tariff: string }[]>();
@@ -321,9 +330,10 @@ export default function AutomatePanel() {
                     'Reply DONE when finished, or SKIP + task to skip one. Nothing is switched remotely.'].join('\n');
                   return (
                     <div className="flex flex-wrap items-center gap-2">
-                      <Button size="sm" asChild><a href={`https://wa.me/?text=${encodeURIComponent(msg)}`} target="_blank" rel="noreferrer">Send to operator on WhatsApp</a></Button>
+                      <OperatorPhoneInput />
+                      <Button size="sm" asChild><a href={`https://wa.me/${operatorPhone()}?text=${encodeURIComponent(msg)}`} target="_blank" rel="noreferrer">Send to operator on WhatsApp</a></Button>
                       <Button size="sm" variant="outline" asChild><a href={`mailto:?subject=${encodeURIComponent(`Tomorrow's tasks · ${result.site.name}`)}&body=${encodeURIComponent(msg)}`}>Send by email</a></Button>
-                      <span className="text-xs text-muted-foreground">Opens WhatsApp or your mail app with the message filled in; you pick the operator and press send.</span>
+                      <span className="text-xs text-muted-foreground">Opens WhatsApp straight to the operator's chat with the message filled in; press send.</span>
                     </div>
                   );
                 })()}
