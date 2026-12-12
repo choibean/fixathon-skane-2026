@@ -67,3 +67,19 @@ Manufacturers with 10–249 employees: **EU27 ≈ 311,000** (147,349 + 101,839 +
 - Note: Eurostat Sweden (4,455, 10–249) ≠ SCB (≈5,700, 10–199). Different registers; pick one per slide and cite it.
 - MW, real-data cut 11–23 kW per firm (10–20% movable): **EU27 ≈ 3.4–7.2 GW**; Germany ≈ 0.7–1.4 GW; Nordics (SE+DK+FI+NO) ≈ 0.16–0.32 GW. (Our estimate.)
 - Money at Swedish (Kraftringen) tariff level, 18–36k kr per firm: EU27 ≈ 5.6–11 BSEK/yr. Illustrative only: peak charges differ by country; verify a per-country €/kW before using a euro figure.
+
+## Same 38 real companies under 6 Swedish grid companies (2026, 400 V, peak-related fees only)
+Script `analysis/bill_six_dsos.py`, results `analysis/real_companies_six_dsos.csv`. Rules from `notes/tariffs_and_factcheck.md`.
+
+| Grid company | Median peak fees/yr | Per kW of peak | Saved, 10% movable | Saved, 20% movable | Saved, ≥300 kW sites, 10% |
+|---|---|---|---|---|---|
+| Kraftringen | 191k kr | 1,491 | 18k | 36k | 111k |
+| Öresundskraft | 178k kr | 1,409 | 17k | 34k | 101k |
+| E.ON (rule unconfirmed) | 166k kr | 1,285 | 16k | 31k | 99k |
+| Kalmar | 102k kr | 791 | 10k | 19k | 61k |
+| Karlshamn | 89k kr | 720 | 9k | 17k | 53k |
+| Växjö | 56k kr | 441 | 6k | 11k | 33k |
+
+- Same load, same behaviour: the fee and the saving differ **3.4×** between grid companies. Sell first in Kraftringen / Öresundskraft / E.ON areas, and to sites ≥300 kW.
+- Öresundskraft modelled with subscribed kW set exactly right; a wrongly set subscription (overuse = double fee) would make it worse and our saving larger.
+- This is why the tariff library + contract finder are part of the product: the rules are data, ~170 grid companies in Sweden.
