@@ -5,7 +5,17 @@
 > Older prototypes (`sim/`, `twins/`, `twin/`) are in [`archive/`](archive/README.md): reference only.
 
 
-Load shifting for small and medium manufacturers: read a factory's power use, predict tomorrow's peaks and prices, and tell the operator when to run each machine. No battery, no investment.
+## The idea: convert the peaks into income
+A factory's power peaks are a cost today. We turn them into money three ways:
+1. **Avoid** the peak: lower grid fees (the few hours a month that set the bill).
+2. **Move** energy to cheap SE4 hours.
+3. **Sell** the movable kW, pooled across many sites, to E.ON's local flex markets when the grid needs it.
+
+How: we find the **peak**, anticipate tomorrow's (**anticipated peak**), know **what you can move** (critical systems never touched), and do the **load shifting**: AI proposes, the owner approves, the site's own controls carry it out. Pricing: a percentage of measured savings, so no savings, no fee.
+
+Real-data basis (38 real companies billed with Swedish 2026 tariffs, see [`notes/real_factory_data.md`](notes/real_factory_data.md)): Skåne ≈14–76 MSEK/yr in avoidable peak fees and 9–18 MW freed; Sweden ≈60–420 MSEK/yr and 50–130 MW (our estimates). Details and decisions: [`HANDOFF.md`](HANDOFF.md).
+
+Load shifting for small and medium manufacturers: read a factory's power use, predict tomorrow's peaks and prices, and plan when each flexible load runs. No battery, no investment.
 
 ## Contents
 - `archive/sim/simulate_factory.py` – simulation of a 2-shift plastics factory on real SE4 day-ahead prices (1–11 Dec 2026). Baseline (everything starts at 06:00) vs smart (staggered starts, flexible loads in cheap quarter-hours).
