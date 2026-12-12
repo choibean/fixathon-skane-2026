@@ -68,14 +68,14 @@ export default function DisaggregationTab({ template, date, assets, defaults }: 
   return (
     <div className="grid items-start gap-6 lg:grid-cols-[360px_minmax(0,1fr)]">
       <Reveal><Card>
-        <CardHeader className="gap-1">
-          <CardTitle role="heading" aria-level={2} className="text-xl tracking-tight">Submeters</CardTitle>
+        <CardHeader>
+          <CardTitle>Submeters</CardTitle>
           <CardDescription>Known measurements are locked. Remaining loads are estimated from equipment profiles.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="space-y-2 rounded-lg bg-muted/60 p-4">
             <Label htmlFor="csv">Upload site meter CSV</Label>
-            <Input id="csv" type="file" accept=".csv,text/csv" className="cursor-pointer bg-card pt-2" onChange={e => void upload(e.target)} />
+            <Input id="csv" type="file" accept=".csv,text/csv" className="cursor-pointer file:mr-3" onChange={e => void upload(e.target)} />
             {uploaded && (
               <div className="space-y-2 text-sm">
                 <p>Uploaded meter: 96 values</p>
@@ -107,7 +107,7 @@ export default function DisaggregationTab({ template, date, assets, defaults }: 
       <Reveal delay={120} className="lg:sticky lg:top-24"><Card>
         <CardHeader className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1">
-            <CardTitle role="heading" aria-level={2} className="text-xl tracking-tight">Where energy goes</CardTitle>
+            <CardTitle>Where energy goes</CardTitle>
             <CardDescription aria-live="polite">{loading ? 'Reconstructing…' : 'Simulated site meter and estimated asset loads, kW'}</CardDescription>
           </div>
           <dl className="flex gap-8 tabular-nums">
@@ -116,7 +116,7 @@ export default function DisaggregationTab({ template, date, assets, defaults }: 
           </dl>
         </CardHeader>
         <CardContent className="space-y-4">
-          {error && <Alert className="text-warning animate-in fade-in slide-in-from-top-1"><TriangleAlert /><AlertDescription className="text-warning">{error}</AlertDescription></Alert>}
+          {error && <Alert variant="warning" className="animate-in fade-in slide-in-from-top-1"><TriangleAlert /><AlertDescription>{error}</AlertDescription></Alert>}
           <DayChart label="Metered load and stacked reconstructed asset loads" max={max}
             series={[
               { label: 'Site meter', kw: meter, color: 'var(--foreground)' },

@@ -21,3 +21,14 @@ export function Stat({ label, value, digits, unit, note, action, delay, classNam
     </Reveal>
   );
 }
+
+/** A compact figure inside a card: label, number, one line of context. */
+export function Figure({ label, value, sub, strong }: { label: string; value: ReactNode; sub?: ReactNode; strong?: boolean }) {
+  return (
+    <div className={cn('min-w-0 space-y-1 rounded-xl p-4', strong ? 'bg-primary/10' : 'bg-background dark:bg-muted')}>
+      <p className="text-xs font-medium text-muted-foreground">{label}</p>
+      <p className="text-2xl font-semibold tracking-tight tabular-nums">{value}</p>
+      {sub && <p className="text-xs leading-5 text-muted-foreground">{sub}</p>}
+    </div>
+  );
+}

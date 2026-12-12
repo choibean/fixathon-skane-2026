@@ -14,8 +14,8 @@ export default function MonthView({ month }: { month?: Month }) {
         <Stat label="Estimated savings" digits={0} delay={200} value={month.savings?.total_sek} unit="SEK" className="text-success" />
       </div>
       <Card>
-        <CardHeader className="gap-1">
-          <CardTitle role="heading" aria-level={2} className="text-xl tracking-tight">Rolling billing simulation</CardTitle>
+        <CardHeader>
+          <CardTitle>Rolling billing simulation</CardTitle>
           <CardDescription>December 1–11, 2026. Weekday operations with month-to-date peak state carried forward.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">

@@ -32,7 +32,7 @@ export default function MachineGanttDrag({ baseline, schedule, overrides, violat
     <Card>
       <CardHeader className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-64 flex-1 space-y-1">
-          <CardTitle role="heading" aria-level={2} className="text-xl tracking-tight">Machine schedule</CardTitle>
+          <CardTitle>Machine schedule</CardTitle>
           <CardDescription>Drag a shiftable machine, or focus it and use the arrow keys, to move its start in 15-minute steps. Point at a row to see where it started.</CardDescription>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -42,10 +42,10 @@ export default function MachineGanttDrag({ baseline, schedule, overrides, violat
       </CardHeader>
       <CardContent ref={ref} className="space-y-4">
         {violations.length > 0 && (
-          <Alert className="text-warning">
+          <Alert variant="warning">
             <TriangleAlert />
             <AlertTitle>Schedule needs attention</AlertTitle>
-            <AlertDescription className="text-warning">{violations.map((v, i) => <p key={i}>{typeof v === 'string' ? v : JSON.stringify(v)}</p>)}</AlertDescription>
+            <AlertDescription>{violations.map((v, i) => <p key={i}>{typeof v === 'string' ? v : JSON.stringify(v)}</p>)}</AlertDescription>
           </Alert>
         )}
         <div>

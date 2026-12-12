@@ -1,9 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
-import { CircleAlert, Download, FileUp, Plus, Sparkles, Trash2 } from 'lucide-react';
+import { CircleAlert, Download, FileUp, LoaderCircle, Plus, Sparkles, Trash2, TriangleAlert } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Input } from '@/components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Picker, TextField } from '@/components/Field';
+import { Figure } from '@/components/Stat';
 import { cn } from '@/lib/utils';
 import { FullValue, type Extras } from '@/components/Extras';
 import { keyTasks, type Action } from '@/components/AutomatePanel';
@@ -14,11 +20,13 @@ type Read = { file: string; kind: 'meter' | 'bill' | 'machines' | 'unknown'; con
 type Company = { slug: string; name: string; has_meter: boolean; has_results: boolean };
 type Results = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 
-const TARIFFS: [string, string][] = [['kraftringen', 'Kraftringen'], ['oresundskraft', 'Öresundskraft'], ['eon', 'E.ON'], ['kalmar', 'Kalmar Energi'], ['karlshamn', 'Karlshamn Energi'], ['vaxjo', 'Växjö Energi']];
+const TARIFFS = [['kraftringen', 'Kraftringen'], ['oresundskraft', 'Öresundskraft'], ['eon', 'E.ON'], ['kalmar', 'Kalmar Energi'], ['karlshamn', 'Karlshamn Energi'], ['vaxjo', 'Växjö Energi']].map(([id, name]) => ({ id, name }));
+const CONTRACTS = [{ id: 'spot', name: 'spot' }, { id: 'fixed', name: 'fixed price' }];
 const TYPES: [string, string][] = [['batch', 'start-time batch'], ['pause', 'can pause'], ['store_heat', 'store: heat'], ['store_cold', 'store: cold'], ['store_air', 'store: air'], ['fixed', 'fixed']];
 const SAMPLES = ['SAMPLE_matardata_kraftringen.csv', 'SAMPLE_faktura_kraftringen.pdf', 'SAMPLE_maskinlista.xlsx'];
 const PRIO: Record<number, string> = { 1: 'critical', 2: 'important', 3: 'normal', 4: 'flexible', 5: 'move first' };
-const COLORS = ['#3b82f6', '#f59e0b', '#10b981', '#ef4444', '#8b5cf6', '#06b6d4', '#ec4899', '#84cc16', '#f97316', '#64748b'];
+const color = (i: number) => `var(--series-${(i % 14) + 1})`;
+const note = 'text-xs leading-5 text-muted-foreground';
 const kr = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? `${Math.round(v).toLocaleString('sv-SE')} kr` : '—');
 const kwf = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? `${Math.round(v)} kW` : '—');
 
@@ -38,12 +46,12 @@ function Stack({ title, series, names }: { title: string; series: Record<string,
   const x = (h: number) => L + (h / 23) * (W - L - 6), y = (v: number) => T + (1 - v / max) * (H - T - B);
   const acc = Array(24).fill(0);
   return (
-    <div><div className="text-xs font-medium text-muted-foreground">{title} · peak {Math.round(Math.max(...tot))} kW</div>
-      <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full">
+    <div className="space-y-2"><div className="text-sm font-medium">{title} · peak {Math.round(Math.max(...tot))} kW</div>
+      <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label={title}>
         {ids.map((id, k) => {
           const lo = [...acc]; series[id].forEach((v, h) => { acc[h] += v; });
           const pts = [...acc.map((v, h) => `${x(h)},${y(v)}`), ...lo.map((v, h) => `${x(h)},${y(v)}`).reverse()].join(' ');
-          return <polygon key={id} points={pts} fill={COLORS[k % COLORS.length]} fillOpacity={0.75}><title>{names[id] ?? id}</title></polygon>;
+          return <polygon key={id} points={pts} fill={color(k)} fillOpacity={0.8}><title>{names[id] ?? id}</title></polygon>;
         })}
         {[0, 6, 12, 18, 23].map(h => <text key={h} x={x(h)} y={H - 4} fontSize={10} textAnchor="middle" className="fill-muted-foreground">{String(h).padStart(2, '0')}</text>)}
         <text x={2} y={y(max / 1.1) + 4} fontSize={10} className="fill-muted-foreground">{Math.round(max / 1.1)}</text>
@@ -51,46 +59,59 @@ function Stack({ title, series, names }: { title: string; series: Record<string,
     </div>);
 }
 
+function Choice({ label, value, options, onChange }: { label: string; value: string; options: [string, string][]; onChange: (v: string) => void }) {
+  return (
+    <Select value={value} onValueChange={onChange}>
+      <SelectTrigger aria-label={label} className="w-full"><SelectValue /></SelectTrigger>
+      <SelectContent position="popper">{options.map(([v, l]) => <SelectItem key={v} value={v}>{l}</SelectItem>)}</SelectContent>
+    </Select>
+  );
+}
+
+const PRIORITIES = [1, 2, 3, 4, 5].map((p): [string, string] => [String(p), `${p} · ${PRIO[p]}`]);
+const TIMES = [['earliest_start', 'Earliest start'], ['usual_start', 'Usual start'], ['latest_finish', 'Latest finish']] as const;
+
 function MachineTable({ rows, onChange }: { rows: Machine[]; onChange: (r: Machine[]) => void }) {
   const set = (i: number, k: keyof Machine, v: unknown) => onChange(rows.map((r, j) => (j === i ? { ...r, [k]: v, ...(k === 'priority' && v === 1 ? { critical: true } : {}) } : r)));
-  const cell = 'h-8 w-full rounded border bg-background px-1.5 text-sm';
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full min-w-[900px] text-sm">
-        <thead><tr className="text-left text-xs text-muted-foreground">
-          {['Machine', 'kW', 'Type', 'Priority', 'Never touch', 'Earliest start', 'Usual start', 'Latest finish', 'Run h', 'Max move (min)', ''].map(h => <th key={h} className="px-1 pb-1 font-medium">{h}</th>)}
-        </tr></thead>
-        <tbody>{rows.map((r, i) => (
-          <tr key={i}>
-            <td className="p-0.5"><input className={cell} value={r.name} onChange={e => set(i, 'name', e.target.value)} /></td>
-            <td className="w-16 p-0.5"><input className={cell} value={r.rated_kw} onChange={e => set(i, 'rated_kw', e.target.value)} /></td>
-            <td className="p-0.5"><select className={cell} value={r.type} onChange={e => set(i, 'type', e.target.value)}>{TYPES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></td>
-            <td className="p-0.5"><select className={cell} value={r.priority} onChange={e => set(i, 'priority', Number(e.target.value))}>{[1, 2, 3, 4, 5].map(p => <option key={p} value={p}>{p} · {PRIO[p]}</option>)}</select></td>
-            <td className="p-0.5 text-center"><input type="checkbox" className="size-4" checked={r.critical} onChange={e => set(i, 'critical', e.target.checked)} /></td>
-            {(['earliest_start', 'usual_start', 'latest_finish'] as const).map(k => <td key={k} className="w-20 p-0.5"><input className={cell} value={r[k] ?? ''} placeholder="HH:MM" onChange={e => set(i, k, e.target.value)} /></td>)}
-            <td className="w-14 p-0.5"><input className={cell} value={r.run_hours ?? ''} onChange={e => set(i, 'run_hours', e.target.value)} /></td>
-            <td className="w-16 p-0.5"><input className={cell} value={r.max_shift_minutes ?? ''} onChange={e => set(i, 'max_shift_minutes', e.target.value)} /></td>
-            <td className="p-0.5"><button className="text-muted-foreground hover:text-destructive" onClick={() => onChange(rows.filter((_, j) => j !== i))} aria-label="Remove"><Trash2 className="size-4" /></button></td>
-          </tr>))}
-        </tbody>
-      </table>
-      <Button variant="ghost" size="sm" onClick={() => onChange([...rows, { name: '', rated_kw: '', type: 'batch', priority: 3, critical: false }])}><Plus />Add machine</Button>
+    <div className="space-y-2">
+      <Table className="min-w-[1120px]">
+        <TableHeader>
+          <TableRow className="hover:bg-transparent">
+            {['Machine', 'kW', 'Type', 'Priority', 'Never touch', ...TIMES.map(t => t[1]), 'Run h', 'Max move (min)'].map(h => <TableHead key={h} className="px-1">{h}</TableHead>)}
+            <TableHead className="px-1"><span className="sr-only">Remove</span></TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>{rows.map((r, i) => {
+          const of = (h: string) => `${h}, ${r.name || `row ${i + 1}`}`;
+          return (
+            <TableRow key={i}>
+              <TableCell className="min-w-44 px-1 py-2"><Input aria-label={of('Machine')} value={r.name} onChange={e => set(i, 'name', e.target.value)} /></TableCell>
+              <TableCell className="w-20 px-1 py-2"><Input aria-label={of('kW')} inputMode="decimal" value={r.rated_kw} onChange={e => set(i, 'rated_kw', e.target.value)} /></TableCell>
+              <TableCell className="w-44 px-1 py-2"><Choice label={of('Type')} value={r.type} options={TYPES} onChange={v => set(i, 'type', v)} /></TableCell>
+              <TableCell className="w-40 px-1 py-2"><Choice label={of('Priority')} value={String(r.priority)} options={PRIORITIES} onChange={v => set(i, 'priority', Number(v))} /></TableCell>
+              <TableCell className="px-1 py-2 text-center"><Checkbox aria-label={of('Never touch')} checked={r.critical} onCheckedChange={on => set(i, 'critical', on === true)} /></TableCell>
+              {TIMES.map(([k, h]) => <TableCell key={k} className="w-24 px-1 py-2"><Input aria-label={of(h)} value={r[k] ?? ''} placeholder="HH:MM" onChange={e => set(i, k, e.target.value)} /></TableCell>)}
+              <TableCell className="w-20 px-1 py-2"><Input aria-label={of('Run hours')} inputMode="decimal" value={r.run_hours ?? ''} onChange={e => set(i, 'run_hours', e.target.value)} /></TableCell>
+              <TableCell className="w-24 px-1 py-2"><Input aria-label={of('Max move in minutes')} inputMode="numeric" value={r.max_shift_minutes ?? ''} onChange={e => set(i, 'max_shift_minutes', e.target.value)} /></TableCell>
+              <TableCell className="px-1 py-2"><Button variant="ghost" size="icon-sm" className="text-muted-foreground hover:text-destructive" onClick={() => onChange(rows.filter((_, j) => j !== i))} aria-label={of('Remove')}><Trash2 /></Button></TableCell>
+            </TableRow>
+          );
+        })}</TableBody>
+      </Table>
+      <Button variant="ghost" size="sm" className="text-primary" onClick={() => onChange([...rows, { name: '', rated_kw: '', type: 'batch', priority: 3, critical: false }])}><Plus />Add machine</Button>
     </div>);
 }
 
 function BillForm({ bill, onChange }: { bill: Bill; onChange: (b: Bill) => void }) {
-  const f = 'h-9 rounded-md border bg-background px-2 text-sm';
   const n = (k: keyof Bill, label: string) => (
-    <label className="grid gap-1 text-xs"><span className="text-muted-foreground">{label}</span>
-      <input className={cn(f, 'w-32')} value={(bill[k] as number | null | undefined) ?? ''} onChange={e => onChange({ ...bill, [k]: e.target.value === '' ? null : e.target.value })} /></label>);
+    <TextField label={label} inputMode="decimal" value={(bill[k] as number | null | undefined) ?? ''} onChange={e => onChange({ ...bill, [k]: e.target.value === '' ? null : e.target.value })} />);
   return (
-    <div className="flex flex-wrap items-end gap-3">
-      <label className="grid gap-1 text-xs"><span className="text-muted-foreground">Grid company</span>
-        <select className={f} value={bill.tariff_id} onChange={e => onChange({ ...bill, tariff_id: e.target.value })}>{TARIFFS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></label>
+    <div className="grid items-end gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      <Picker label="Grid company" value={bill.tariff_id} options={TARIFFS} onChange={v => onChange({ ...bill, tariff_id: v })} />
       {n('subscribed_kw', 'Subscribed kW (abonnerad effekt)')}
       {n('peak_kw', 'Peak kW on the bill')}
-      <label className="grid gap-1 text-xs"><span className="text-muted-foreground">Contract</span>
-        <select className={f} value={bill.contract} onChange={e => onChange({ ...bill, contract: e.target.value })}><option value="spot">spot</option><option value="fixed">fixed price</option></select></label>
+      <Picker label="Contract" value={bill.contract} options={CONTRACTS} onChange={v => onChange({ ...bill, contract: v })} />
       {n('total_sek', 'Bill total kr (optional)')}
     </div>);
 }
@@ -159,108 +180,103 @@ export default function OnboardPanel() {
 
   return (
     <div className="space-y-6">
-      <Card><CardContent className="space-y-4 pt-6">
-        <div className="flex flex-wrap items-end gap-3">
-          <label className="grid gap-1 text-sm"><span className="text-muted-foreground">Company</span>
-            <input className="h-9 w-72 rounded-md border bg-background px-2" value={company} placeholder="Company name" onChange={e => setCompany(e.target.value)} /></label>
-          <label className="grid gap-1 text-sm"><span className="text-muted-foreground">Open existing company</span>
-            <select className="h-9 rounded-md border bg-background px-2" value="" onChange={e => void open(e.target.value)}>
-              <option value="">{companies.length ? 'Choose…' : 'none saved yet'}</option>
-              {companies.map(c => <option key={c.slug} value={c.slug}>{c.name}</option>)}
-            </select></label>
-          <Button variant="outline" onClick={() => void samples()} disabled={!!busy}><Sparkles />Try with sample files</Button>
+      <Card><CardContent className="space-y-6">
+        <div className="grid items-end gap-4 sm:grid-cols-2 lg:grid-cols-[18rem_16rem_1fr]">
+          <TextField label="Company" value={company} placeholder="Company name" onChange={e => setCompany(e.target.value)} />
+          <Picker label="Open existing company" value="" placeholder={companies.length ? 'Choose…' : 'none saved yet'} disabled={!companies.length}
+            options={companies.map(c => ({ id: c.slug, name: c.name }))} onChange={v => void open(v)} />
+          <Button variant="secondary" className="sm:col-span-2 lg:col-span-1 lg:justify-self-end" onClick={() => void samples()} disabled={!!busy}><Sparkles />Try with sample files</Button>
         </div>
-        <div onDragOver={e => e.preventDefault()} onDrop={e => { e.preventDefault(); void onPick(e.dataTransfer.files); }} onClick={() => fileRef.current?.click()}
-          className="flex cursor-pointer flex-col items-center gap-2 rounded-xl border-2 border-dashed p-8 text-center hover:bg-muted/40">
-          <FileUp className="size-7 text-muted-foreground" />
-          <div className="font-medium">Drop your files here: meter export, energy bill, machine list</div>
-          <div className="text-xs text-muted-foreground">CSV or Excel from the grid company's portal · the bill as PDF · machines in any column layout. We read it all; you check it.</div>
-          <input ref={fileRef} type="file" multiple accept=".csv,.txt,.xlsx,.pdf" className="hidden" onChange={e => void onPick(e.target.files)} />
-        </div>
-        <div className="flex flex-wrap gap-4 text-xs">
-          <a className="text-primary hover:underline" href="/api/onboard/template/meter.csv"><Download className="mr-1 inline size-3" />meter template</a>
-          <a className="text-primary hover:underline" href="/api/onboard/template/machines.csv"><Download className="mr-1 inline size-3" />machine list template</a>
+        <button type="button" onDragOver={e => e.preventDefault()} onDrop={e => { e.preventDefault(); void onPick(e.dataTransfer.files); }} onClick={() => fileRef.current?.click()}
+          className="group flex w-full flex-col items-center gap-2 rounded-2xl border-2 border-dashed bg-background px-4 py-10 text-center transition-colors hover:border-primary hover:bg-primary/5 dark:bg-muted/40">
+          <span aria-hidden className="mb-2 grid size-12 place-items-center rounded-full bg-primary/10 text-primary transition-transform duration-300 group-hover:-translate-y-1"><FileUp className="size-6" /></span>
+          <span className="text-base font-semibold">Drop your files here: meter export, energy bill, machine list</span>
+          <span className={cn(note, 'max-w-xl')}>CSV or Excel from the grid company's portal · the bill as PDF · machines in any column layout. We read it all; you check it.</span>
+        </button>
+        <input ref={fileRef} type="file" multiple accept=".csv,.txt,.xlsx,.pdf" className="hidden" onChange={e => void onPick(e.target.files)} />
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
+          <a className="inline-flex items-center gap-1 py-1 font-medium text-primary hover:underline" href="/api/onboard/template/meter.csv"><Download className="size-3" />meter template</a>
+          <a className="inline-flex items-center gap-1 py-1 font-medium text-primary hover:underline" href="/api/onboard/template/machines.csv"><Download className="size-3" />machine list template</a>
           <span className="text-muted-foreground">Stored per company on our server only (data/customer/), never shared.</span>
         </div>
       </CardContent></Card>
 
-      {busy && <p className="text-sm text-muted-foreground">{busy}</p>}
+      {busy && <p role="status" className="flex items-center gap-2 text-sm text-muted-foreground"><LoaderCircle className="size-4 animate-spin" />{busy}</p>}
       {error && <Alert variant="destructive"><CircleAlert /><AlertTitle>Something needs a look</AlertTitle><AlertDescription>{error}</AlertDescription></Alert>}
 
       {reads.length > 0 && (
-        <Card><CardHeader><CardTitle>What we read</CardTitle></CardHeader><CardContent className="space-y-5">
+        <Card><CardHeader><CardTitle>What we read</CardTitle></CardHeader><CardContent className="space-y-4">
           {reads.map(r => (
-            <div key={r.file} className={cn('space-y-2 rounded-lg border p-3', ok[r.file] && 'border-primary/50')}>
+            <div key={r.file} className={cn('space-y-3 rounded-xl border p-4 transition-colors', ok[r.file] && 'border-success/50 bg-success/5')}>
               <div className="flex flex-wrap items-center gap-2 text-sm">
-                <b>{r.file}</b>
-                <Badge variant="outline">{r.kind === 'meter' ? 'meter data' : r.kind === 'bill' ? 'energy bill' : r.kind === 'machines' ? 'machine list' : 'not recognised'}</Badge>
-                <Badge variant={r.confidence === 'high' ? 'default' : 'outline'}>confidence {r.confidence}</Badge>
+                <b className="font-semibold break-all">{r.file}</b>
+                <Badge variant="secondary">{r.kind === 'meter' ? 'meter data' : r.kind === 'bill' ? 'energy bill' : r.kind === 'machines' ? 'machine list' : 'not recognised'}</Badge>
+                <Badge variant={r.confidence === 'high' ? 'success' : 'warning'}>confidence {r.confidence}</Badge>
                 <span className="text-xs text-muted-foreground">Read by: {r.read_by}</span>
-                {r.kind !== 'unknown' && <label className="ml-auto flex items-center gap-2"><input type="checkbox" className="size-4" checked={!!ok[r.file]} onChange={e => setOk(o => ({ ...o, [r.file]: e.target.checked }))} /><span className="font-medium">Looks right</span></label>}
+                {r.kind !== 'unknown' && <label className="ml-auto flex cursor-pointer items-center gap-2 py-1 font-medium"><Checkbox checked={!!ok[r.file]} onCheckedChange={on => setOk(o => ({ ...o, [r.file]: on === true }))} />Looks right</label>}
               </div>
-              {r.flags?.map((f, i) => <p key={i} className="text-xs text-amber-700 dark:text-amber-400">⚠ Check this: {f}</p>)}
-              {r.kind === 'meter' && r.summary && <p className="text-sm">Meter {String(r.summary.site_id)} · {String(r.summary.from).slice(0, 10)} to {String(r.summary.to).slice(0, 10)} ({r.summary.days} days) · peak <b>{r.summary.peak_kw} kW</b> · {Number(r.summary.kwh).toLocaleString('sv-SE')} kWh</p>}
-              {r.kind === 'bill' && <><BillForm bill={bill} onChange={setBill} /><p className="text-xs text-muted-foreground">{r.bill?.period ? `Period ${r.bill.period.join(' to ')} · ` : ''}{r.bill?.kwh ? `${r.bill.kwh.toLocaleString('sv-SE')} kWh · ` : ''}{r.bill?.power_fee_sek ? `power fee ${kr(r.bill.power_fee_sek)}` : ''} The PDF is stored with your company.</p></>}
+              {r.flags?.map((f, i) => <p key={i} className="flex gap-2 text-xs leading-5 text-warning"><TriangleAlert className="mt-0.5 size-3.5 shrink-0" />Check this: {f}</p>)}
+              {r.kind === 'meter' && r.summary && <p className="text-sm leading-6">Meter {String(r.summary.site_id)} · {String(r.summary.from).slice(0, 10)} to {String(r.summary.to).slice(0, 10)} ({r.summary.days} days) · peak <b className="font-semibold">{r.summary.peak_kw} kW</b> · {Number(r.summary.kwh).toLocaleString('sv-SE')} kWh</p>}
+              {r.kind === 'bill' && <><BillForm bill={bill} onChange={setBill} /><p className={note}>{r.bill?.period ? `Period ${r.bill.period.join(' to ')} · ` : ''}{r.bill?.kwh ? `${r.bill.kwh.toLocaleString('sv-SE')} kWh · ` : ''}{r.bill?.power_fee_sek ? `power fee ${kr(r.bill.power_fee_sek)}` : ''} The PDF is stored with your company.</p></>}
               {r.kind === 'machines' && <>
-                {r.columns && <p className="text-xs text-muted-foreground">Columns used: {Object.entries(r.columns).map(([h, f]) => `${h} → ${f}`).join(' · ')}{r.unknown_columns?.length ? ` · ignored: ${r.unknown_columns.join(', ')}` : ''}</p>}
+                {r.columns && <p className={note}>Columns used: {Object.entries(r.columns).map(([h, f]) => `${h} → ${f}`).join(' · ')}{r.unknown_columns?.length ? ` · ignored: ${r.unknown_columns.join(', ')}` : ''}</p>}
                 <MachineTable rows={machines} onChange={setMachines} /></>}
             </div>))}
         </CardContent></Card>
       )}
 
-      <Card><CardHeader><CardTitle>Or enter it by hand</CardTitle></CardHeader><CardContent className="space-y-4">
-        {!reads.some(r => r.kind === 'bill') && <div className="space-y-2"><div className="text-sm font-medium">Energy bill</div><BillForm bill={bill} onChange={setBill} /></div>}
-        {!reads.some(r => r.kind === 'machines') && <div className="space-y-2">
-          <div className="flex items-center gap-3 text-sm font-medium">Machines and what you prioritise
-            {!machines.length && <Button size="sm" variant="outline" onClick={() => setMachines(examples)}>Start from 5 example rows</Button>}</div>
-          <p className="text-xs text-muted-foreground">Priority: 1 production-critical (never touch) · 2 important, move a little · 3 normal · 4 flexible · 5 move or pause first.</p>
+      <Card><CardHeader><CardTitle>{reads.some(r => r.kind === 'bill') && reads.some(r => r.kind === 'machines') ? 'Ready to analyse' : 'Or enter it by hand'}</CardTitle></CardHeader><CardContent className="space-y-6">
+        {!reads.some(r => r.kind === 'bill') && <div className="space-y-3"><h3 className="text-sm font-semibold">Energy bill</h3><BillForm bill={bill} onChange={setBill} /></div>}
+        {!reads.some(r => r.kind === 'machines') && <div className="space-y-3">
+          <div className="flex flex-wrap items-center gap-3">
+            <h3 className="text-sm font-semibold">Machines and what you prioritise</h3>
+            {!machines.length && <Button size="sm" variant="secondary" onClick={() => setMachines(examples)}>Start from 5 example rows</Button>}</div>
+          <p className={note}>Priority: 1 production-critical (never touch) · 2 important, move a little · 3 normal · 4 flexible · 5 move or pause first.</p>
           {machines.length > 0 && <MachineTable rows={machines} onChange={setMachines} />}
         </div>}
-        <div className="flex flex-wrap items-center gap-3">
-          <Button onClick={() => void analyse()} disabled={!canAnalyse || !!busy}>Analyse</Button>
-          {!canAnalyse && <span className="text-xs text-muted-foreground">{!company.trim() ? 'Add a company name. ' : ''}{!meterRead && !meterCsv ? 'Add a meter export. ' : ''}{pending.length ? `Tick "Looks right" on ${pending.length} file${pending.length > 1 ? 's' : ''}.` : ''}</span>}
+        <div className="flex flex-wrap items-center gap-3 border-t pt-6">
+          <Button size="lg" onClick={() => void analyse()} disabled={!canAnalyse || !!busy}>Analyse</Button>
+          {!canAnalyse && <span className={note}>{!company.trim() ? 'Add a company name. ' : ''}{!meterRead && !meterCsv ? 'Add a meter export. ' : ''}{pending.length ? `Tick "Looks right" on ${pending.length} file${pending.length > 1 ? 's' : ''}.` : ''}</span>}
         </div>
       </CardContent></Card>
 
       {res && (
         <div className="space-y-6">
-          <h2 className="text-2xl font-semibold">{res.company}: what we found</h2>
-          {Object.keys(res.errors ?? {}).length > 0 && <p className="text-xs text-amber-700 dark:text-amber-400">Not available: {Object.entries(res.errors).map(([k, v]) => `${k} (${String(v).slice(0, 80)})`).join(' · ')}</p>}
-          <div className="grid gap-4 md:grid-cols-3">
-            <Card><CardHeader><CardTitle>Your meter</CardTitle></CardHeader><CardContent className="text-sm">
-              {res.meter.days} days · peak <b>{kwf(res.meter.peak_kw)}</b> · {Number(res.meter.kwh).toLocaleString('sv-SE')} kWh
-              {res.forecast && <p className="mt-2">Tomorrow: peak about <b>{kwf(res.forecast.peak_kw_p50)}</b> at {String(res.forecast.peak_hour).padStart(2, '0')}:00 · risk of a new monthly peak <b>{Math.round(100 * res.forecast.p_day)} %</b>{(res.forecast.p_new_peak as number[]).some(p => p >= 0.1) ? ` (hours ${(res.forecast.p_new_peak as number[]).map((p, h) => (p >= 0.1 ? String(h).padStart(2, '0') : '')).filter(Boolean).join(', ')})` : ''}</p>}
+          <h2 className="pt-4 text-2xl font-semibold tracking-tight sm:text-3xl">{res.company}: what we found</h2>
+          {Object.keys(res.errors ?? {}).length > 0 && <p className="text-sm text-warning">Not available: {Object.entries(res.errors).map(([k, v]) => `${k} (${String(v).slice(0, 80)})`).join(' · ')}</p>}
+          <div className="grid gap-6 lg:grid-cols-3">
+            <Card><CardHeader><CardTitle>Your meter</CardTitle></CardHeader><CardContent className="text-sm leading-6">
+              {res.meter.days} days · peak <b className="font-semibold">{kwf(res.meter.peak_kw)}</b> · {Number(res.meter.kwh).toLocaleString('sv-SE')} kWh
+              {res.forecast && <p className="mt-3">Tomorrow: peak about <b className="font-semibold">{kwf(res.forecast.peak_kw_p50)}</b> at {String(res.forecast.peak_hour).padStart(2, '0')}:00 · risk of a new monthly peak <b className="font-semibold">{Math.round(100 * res.forecast.p_day)} %</b>{(res.forecast.p_new_peak as number[]).some(p => p >= 0.1) ? ` (hours ${(res.forecast.p_new_peak as number[]).map((p, h) => (p >= 0.1 ? String(h).padStart(2, '0') : '')).filter(Boolean).join(', ')})` : ''}</p>}
             </CardContent></Card>
-            <Card><CardHeader><CardTitle>Would we have caught your peaks?</CardTitle></CardHeader><CardContent className="text-sm">
-              {res.backtest ? <><span className="text-3xl font-semibold">{res.backtest.gbm.caught ?? '—'} of {res.backtest.gbm.months ?? '—'}</span> monthly peaks<p className="text-xs text-muted-foreground">AI model, forecast at 17:00 the day before · simple rule: {res.backtest.naive.caught} of {res.backtest.naive.months}</p></> : 'Needs more data'}
+            <Card><CardHeader><CardTitle>Would we have caught your peaks?</CardTitle></CardHeader><CardContent className="text-sm leading-6">
+              {res.backtest ? <><p><span className="text-4xl font-semibold tracking-tight tabular-nums">{res.backtest.gbm.caught ?? '—'} of {res.backtest.gbm.months ?? '—'}</span> monthly peaks</p><p className={cn(note, 'mt-2')}>AI model, forecast at 17:00 the day before · simple rule: {res.backtest.naive.caught} of {res.backtest.naive.months}</p></> : 'Needs more data'}
             </CardContent></Card>
-            <Card><CardHeader><CardTitle>Your year's peak fees</CardTitle></CardHeader><CardContent className="space-y-1 text-sm">
+            <Card><CardHeader><CardTitle>Your year's peak fees</CardTitle></CardHeader><CardContent className="space-y-2 text-sm leading-6">
               {tb ? <>
-                <div>{tb.before.name}: <b>{kr(tb.before.total_sek)}</b>/yr <span className="text-xs text-muted-foreground">(subscription {kr(tb.before.subscription_sek)} + power fee {kr(tb.before.power_sek)})</span></div>
-                <div>With the plan (10 % of each peak moved): <b>{kr(tb.after['0.1'].total_sek)}</b> · saves <b className="text-primary">{kr(tb.after['0.1'].saved_sek)}</b></div>
-                <div className="text-xs text-muted-foreground">20 % moved: saves {kr(tb.after['0.2']?.saved_sek)} · our fee 30 % of measured savings: {kr(0.3 * tb.after['0.1'].saved_sek)}</div>
-                {res.annual_bill.extrapolated_from_days && <div className="text-xs text-amber-700 dark:text-amber-400">Estimate: the year is extrapolated from your {res.annual_bill.extrapolated_from_days} days.</div>}
+                <p>{tb.before.name}: <b className="font-semibold">{kr(tb.before.total_sek)}</b>/yr <span className="text-xs text-muted-foreground">(subscription {kr(tb.before.subscription_sek)} + power fee {kr(tb.before.power_sek)})</span></p>
+                <p>With the plan (10 % of each peak moved): <b className="font-semibold">{kr(tb.after['0.1'].total_sek)}</b> · saves <b className="font-semibold text-success">{kr(tb.after['0.1'].saved_sek)}</b></p>
+                <p className={note}>20 % moved: saves {kr(tb.after['0.2']?.saved_sek)} · our fee 30 % of measured savings: {kr(0.3 * tb.after['0.1'].saved_sek)}</p>
+                {res.annual_bill.extrapolated_from_days && <p className="text-xs text-warning">Estimate: the year is extrapolated from your {res.annual_bill.extrapolated_from_days} days.</p>}
               </> : '—'}
             </CardContent></Card>
           </div>
 
           {res.priorities && <Card><CardHeader><CardTitle>Your priorities</CardTitle></CardHeader><CardContent>
-            <div className="grid gap-2 sm:grid-cols-5">{(res.priorities as { priority: number; label: string; machines: string[]; kw: number; can_free_kw: number }[]).map(g => (
-              <div key={g.priority} className={cn('rounded-lg border p-2 text-xs', g.priority === 1 && 'border-destructive/50')}>
-                <div className="font-semibold">{g.priority} · {g.label}</div><div>{g.machines.join(', ')}</div>
-                <div className="mt-1 tabular-nums">{g.kw} kW · can free {g.can_free_kw} kW</div></div>))}</div>
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">{(res.priorities as { priority: number; label: string; machines: string[]; kw: number; can_free_kw: number }[]).map(g => (
+              <Figure key={g.priority} label={`${g.priority} · ${g.label}`} value={`${g.kw} kW`} sub={<>can free {g.can_free_kw} kW<br />{g.machines.join(', ')}</>} />))}</div>
           </CardContent></Card>}
 
-          {plan ? <Card><CardHeader><CardTitle>Tomorrow's key tasks for your operator <span className="text-sm font-normal text-muted-foreground">({plan.date} prices · peak {kwf(plan.summary.routine_peak_kw)} → {kwf(plan.summary.plan_peak_kw)})</span></CardTitle></CardHeader><CardContent className="space-y-3">
-            <p className="text-xs text-muted-foreground">{kt.filter(t => !t.schedule).length} tasks for the operator · {kt.filter(t => t.schedule).length} schedules set once{plan.moved_first?.length ? ` · moved first: ${plan.moved_first.slice(0, 3).map((m: { name: string; priority: number }) => `${m.name} (priority ${m.priority})`).join(', ')}` : ''}</p>
-            <ul className="space-y-1 text-sm">{kt.map((t, i) => <li key={i} className="flex gap-3"><span className="w-12 font-mono text-muted-foreground">{t.schedule ? 'once' : t.time}</span>{t.text}</li>)}</ul>
-            {plan.untouched?.length > 0 && <div className="flex flex-wrap gap-2 text-sm"><span className="text-muted-foreground">Never touch:</span>{plan.untouched.map((n: string) => <Badge key={n} variant="outline">{n}</Badge>)}</div>}
-            <div className="grid gap-4 md:grid-cols-2">
+          {plan ? <Card><CardHeader><CardTitle>Tomorrow's key tasks for your operator <span className="text-sm font-normal tracking-normal text-muted-foreground">({plan.date} prices · peak {kwf(plan.summary.routine_peak_kw)} → {kwf(plan.summary.plan_peak_kw)})</span></CardTitle></CardHeader><CardContent className="space-y-4">
+            <p className={note}>{kt.filter(t => !t.schedule).length} tasks for the operator · {kt.filter(t => t.schedule).length} schedules set once{plan.moved_first?.length ? ` · moved first: ${plan.moved_first.slice(0, 3).map((m: { name: string; priority: number }) => `${m.name} (priority ${m.priority})`).join(', ')}` : ''}</p>
+            <ul className="divide-y rounded-xl border text-sm">{kt.map((t, i) => <li key={i} className="flex gap-3 px-4 py-3 leading-5"><span className="w-12 shrink-0 font-semibold tabular-nums text-muted-foreground">{t.schedule ? 'once' : t.time}</span>{t.text}</li>)}</ul>
+            {plan.untouched?.length > 0 && <div className="flex flex-wrap items-center gap-2 text-sm"><span className="text-muted-foreground">Never touch:</span>{plan.untouched.map((n: string) => <Badge key={n} variant="secondary">{n}</Badge>)}</div>}
+            <div className="grid gap-6 md:grid-cols-2">
               <Stack title="Today's routine, by machine" series={plan.stack.routine} names={plan.stack.names} />
               <Stack title="Tomorrow's plan, by machine" series={plan.stack.plan} names={plan.stack.names} />
             </div>
-            <div className="flex flex-wrap gap-3 text-xs">{Object.entries(plan.stack.names as Record<string, string>).map(([id, n], k) => <span key={id} className="flex items-center gap-1"><span className="inline-block size-3 rounded-sm" style={{ background: COLORS[k % COLORS.length] }} />{n} (p{plan.stack.priority[id]})</span>)}</div>
-          </CardContent></Card> : <Card><CardContent className="pt-6 text-sm text-muted-foreground">{res.plan_note ?? 'Add your machines to get the task list and see the machine stack.'}</CardContent></Card>}
+            <ul className="flex flex-wrap gap-x-4 gap-y-2 text-xs text-muted-foreground">{Object.entries(plan.stack.names as Record<string, string>).map(([id, n], k) => <li key={id} className="flex items-center gap-2"><span aria-hidden className="size-2 rounded-full" style={{ background: color(k) }} />{n} (p{plan.stack.priority[id]})</li>)}</ul>
+          </CardContent></Card> : <Card><CardContent className="text-sm text-muted-foreground">{res.plan_note ?? 'Add your machines to get the task list and see the machine stack.'}</CardContent></Card>}
 
           {res.value && <FullValue extras={{ value: { available: true, ...res.value } } as unknown as Extras} title="Everything we could offer (incl. estimates)" />}
           <Button variant="outline" asChild><a href={`/api/onboard/record/${slug}.csv`} download><Download />Download energy record (CSV)</a></Button>

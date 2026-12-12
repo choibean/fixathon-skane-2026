@@ -4,7 +4,8 @@
 /* Light and dark follow the system setting. Text colours meet WCAG AA on their surfaces. */
 :root {
   color-scheme: light dark;
-  --radius: 0.5rem;
+  --radius: 0.75rem;
+  --shadow-color: rgb(0 0 0 / 0.05);
   --background: #f5f5f7; --foreground: #1d1d1f;
   --card: #ffffff; --card-foreground: #1d1d1f;
   --popover: #ffffff; --popover-foreground: #1d1d1f;
@@ -30,6 +31,7 @@
     --destructive: #ff6961; --success: #30d158; --warning: #ffb340;
     --border: #38383a; --input: #76767c; --ring: #409cff;
     --teal: #40c8e0; --orange: #ffa033; --neutral: #98989d;
+    --shadow-color: rgb(0 0 0 / 0.4);
   }
 }
 
@@ -46,7 +48,8 @@
   --color-border: var(--border); --color-input: var(--input); --color-ring: var(--ring);
   --color-teal: var(--teal); --color-orange: var(--orange); --color-neutral: var(--neutral);
   --radius-sm: calc(var(--radius) - 4px); --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius); --radius-xl: calc(var(--radius) + 4px);
+  --radius-lg: var(--radius); --radius-xl: calc(var(--radius) + 4px); --radius-2xl: calc(var(--radius) + 8px);
+  --shadow-card: 0 1px 2px var(--shadow-color), 0 8px 24px -4px var(--shadow-color);
 }
 
 /* Charts draw in from the left, the direction the day runs. */

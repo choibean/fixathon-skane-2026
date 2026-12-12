@@ -22,7 +22,7 @@ export default function LoadTimelineChart({ result, subscribed, floor, tariff }:
     <Card>
       <CardHeader className="flex flex-wrap items-start justify-between gap-4">
         <div className="space-y-1">
-          <CardTitle role="heading" aria-level={2} className="text-xl tracking-tight">Load through the day</CardTitle>
+          <CardTitle>Load through the day</CardTitle>
           <CardDescription>kW in 15-minute steps · real SE4 price and imbalance data, simulated facility. Point at the chart to read a time.</CardDescription>
         </div>
         <div className="sm:text-right">

@@ -57,10 +57,10 @@ return (
     <Tabs value={tab} onValueChange={setTab} className="min-h-screen gap-0">
       <TopBar tab={tab}/>
       <main className="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-8 sm:px-8 md:py-12">
-        <div key={tab} className="space-y-2 pb-2 animate-in fade-in slide-in-from-bottom-2 duration-500">
+        <div key={tab} className="max-w-3xl space-y-3 py-2 animate-in fade-in slide-in-from-bottom-2 duration-500 md:py-4">
           {(tab==='optimizer'||tab==='nilm'||tab==='month')&&<p className="text-sm font-semibold text-primary tabular-nums">{params.date} · SE4</p>}
-          <h1 className="text-4xl font-semibold tracking-tight md:text-5xl">{title}</h1>
-          <p className="text-lg text-muted-foreground">{subtitle}</p>
+          <h1 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl md:text-5xl md:leading-[1.1]">{title}</h1>
+          <p className="text-base leading-7 text-muted-foreground text-pretty sm:text-lg">{subtitle}</p>
         </div>
         <TabsContent value="onboard"><OnboardPanel /></TabsContent>
           <TabsContent value="automate"><AutomatePanel/></TabsContent>
@@ -78,9 +78,9 @@ return (
         )}
         <TabsContent value="optimizer" aria-busy={busy} className={cn('space-y-6 transition-opacity duration-300',busy&&result&&'opacity-60')}>
           {result?.solver?.optimal===false&&(
-            <Alert className="text-warning animate-in fade-in slide-in-from-top-2">
+            <Alert variant="warning" className="animate-in fade-in slide-in-from-top-2">
               <Info/>
-              <AlertDescription className="text-warning">The solver returned a feasible schedule but did not prove it optimal{result.solver.mip_gap!=null?` (gap ${num(result.solver.mip_gap*100,1)}%)`:''}.</AlertDescription>
+              <AlertDescription>The solver returned a feasible schedule but did not prove it optimal{result.solver.mip_gap!=null?` (gap ${num(result.solver.mip_gap*100,1)}%)`:''}.</AlertDescription>
             </Alert>
           )}
           {result?(
@@ -102,7 +102,7 @@ return (
         <TabsContent value="nilm"><DisaggregationTab template={params.template_id} date={params.date} assets={assets} defaults={defaults}/></TabsContent>
         <TabsContent value="month"><MonthView month={month}/></TabsContent>
       </main>
-      <footer className="border-t px-4 py-6 text-center text-xs text-muted-foreground">Peakwise · Built for Fixathon Skåne 2026 · Simulated assets, real SE4 market data</footer>
+      <footer className="border-t px-4 py-8 text-center text-xs text-muted-foreground">Peakwise · Built for Fixathon Skåne 2026 · Simulated assets, real SE4 market data</footer>
     </Tabs>
   </TooltipProvider>
 );

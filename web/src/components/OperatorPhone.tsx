@@ -13,7 +13,7 @@ export default function OperatorPhone({ messages }: { messages: Result['operator
     <Card className="h-full">
       <CardHeader className="flex items-start justify-between gap-4">
         <div className="space-y-1">
-          <CardTitle role="heading" aria-level={2} className="text-xl tracking-tight">Operator briefing</CardTitle>
+          <CardTitle>Operator briefing</CardTitle>
           <CardDescription>Ready to send to the floor as a text message.</CardDescription>
         </div>
         <ToggleGroup type="single" variant="outline" size="sm" value={lang} onValueChange={v => { if (v) setLang(v as 'en' | 'sv'); }} aria-label="Briefing language">

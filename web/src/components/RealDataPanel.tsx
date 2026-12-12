@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
-import { CircleAlert } from 'lucide-react';
+import { Check, CircleAlert, X } from 'lucide-react';
 import { num } from '@/api/client';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Figure } from '@/components/Stat';
 import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
 import { FullValue, useExtras } from '@/components/Extras';
@@ -59,58 +61,61 @@ export default function RealDataPanel() {
   }, [sel]);
 
   if (error && !sites) return <Alert variant="destructive"><CircleAlert /><AlertTitle>Real data not available on this machine</AlertTitle><AlertDescription>{error}</AlertDescription></Alert>;
-  if (!sites) return <Skeleton className="h-64 rounded-xl" />;
-  if (!sites.length) return <Card><CardContent className="py-10 text-center text-muted-foreground">No cached backtest yet. Run <code>python -m engine.automation.run_backtest sintef</code>.</CardContent></Card>;
+  if (!sites) return <Skeleton className="h-64" />;
+  if (!sites.length) return <Card><CardContent className="py-8 text-center text-sm text-muted-foreground">No cached backtest yet. Run <code className="rounded-md bg-muted px-2 py-1 break-words text-foreground">python -m engine.automation.run_backtest sintef</code>.</CardContent></Card>;
 
   const g = bt?.gbm, n = bt?.naive;
   return (
     <div className="space-y-6">
-      <p className="text-sm text-muted-foreground">Real open data from companies in Norway and Germany (CC BY 4.0: SINTEF/CINELDI, KIT, OPSD/CoSSMic, MTU), billed with Swedish 2026 grid tariffs. Not Swedish customers. Forecast made at 17:00 the evening before, using only data known then.</p>
+      <p className="max-w-3xl text-sm leading-6 text-muted-foreground">Real open data from companies in Norway and Germany (CC BY 4.0: SINTEF/CINELDI, KIT, OPSD/CoSSMic, MTU), billed with Swedish 2026 grid tariffs. Not Swedish customers. Forecast made at 17:00 the evening before, using only data known then.</p>
 
       {Object.entries(summary).map(([src, s]) => s.all?.gbm && (
-        <Card key={src} className="py-4"><CardContent className="flex flex-wrap items-center gap-6 text-sm">
-          <b>{SOURCE[src] ?? src}: median across {s.all.gbm.n_sites} sites</b>
-          <span>AI model: caught <b>{num(s.all.gbm.headline.caught_per_12, 1)} of 12</b> monthly peaks · naive rule {num(s.all.naive.headline.caught_per_12, 1)} of 12</span>
-          {s.day_shift?.gbm?.n_sites ? <span>day-shift sites ({s.day_shift.gbm.n_sites}): {num(s.day_shift.gbm.headline.caught_per_12, 1)} vs {num(s.day_shift.naive.headline.caught_per_12, 1)} of 12</span> : null}
-          <span>daily-peak error {num(s.all.gbm.median_daily_peak_mape_pct, 0)} % vs {num(s.all.naive.median_daily_peak_mape_pct, 0)} %</span>
-          <span className="text-muted-foreground">alarm days/month {num(s.all.gbm.headline.median_alarm_days_per_month, 1)}</span>
-        </CardContent></Card>
+        <Card key={src}>
+          <CardHeader><CardTitle>{SOURCE[src] ?? src}: median across {s.all.gbm.n_sites} sites</CardTitle></CardHeader>
+          <CardContent className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <Figure strong label="AI model: monthly peaks caught" value={`${num(s.all.gbm.headline.caught_per_12, 1)} of 12`} sub={`naive rule ${num(s.all.naive.headline.caught_per_12, 1)} of 12`} />
+            {s.day_shift?.gbm?.n_sites ? <Figure label={`Day-shift sites (${s.day_shift.gbm.n_sites})`} value={`${num(s.day_shift.gbm.headline.caught_per_12, 1)} of 12`} sub={`naive rule ${num(s.day_shift.naive.headline.caught_per_12, 1)} of 12`} /> : null}
+            <Figure label="Daily-peak error" value={`${num(s.all.gbm.median_daily_peak_mape_pct, 0)} %`} sub={`naive rule ${num(s.all.naive.median_daily_peak_mape_pct, 0)} %`} />
+            <Figure label="Alarm days per month" value={num(s.all.gbm.headline.median_alarm_days_per_month, 1)} />
+          </CardContent>
+        </Card>
       ))}
 
-      <div className="grid gap-6 lg:grid-cols-[280px_1fr]">
-        <Card className="max-h-[560px] overflow-auto py-2"><CardContent className="px-2">
+      <div className="grid items-start gap-6 lg:grid-cols-[280px_minmax(0,1fr)]">
+        <Card className="max-h-80 overflow-auto py-2 lg:max-h-[560px]"><CardContent className="px-2 sm:px-2">
           <ul className="space-y-1 text-sm">{sites.map(s => (
-            <li key={s.id}><button onClick={() => setSel(s.id)} className={cn('w-full rounded-md px-2 py-1.5 text-left hover:bg-muted', sel === s.id && 'bg-muted font-semibold')}>
-              {s.id.split(':')[1]} <span className="text-muted-foreground">· {s.country} · peak {num(s.peak_kw, 0)} kW</span></button></li>))}</ul>
+            <li key={s.id}><button type="button" aria-current={sel === s.id} onClick={() => setSel(s.id)} className={cn('w-full rounded-xl px-3 py-2 text-left transition-colors', sel === s.id ? 'bg-primary text-primary-foreground' : 'hover:bg-muted')}>
+              <span className="block truncate font-medium">{s.id.split(':')[1]}</span>
+              <span className={cn('block text-xs', sel !== s.id && 'text-muted-foreground')}>{s.country} · peak {num(s.peak_kw, 0)} kW</span></button></li>))}</ul>
         </CardContent></Card>
 
-        <div className="space-y-6">
-          {busy && <Skeleton className="h-48 rounded-xl" />}
+        <div className="min-w-0 space-y-6">
+          {busy && <Skeleton className="h-48" />}
           {error && sites && <Alert variant="destructive"><CircleAlert /><AlertTitle>{error}</AlertTitle></Alert>}
           {g && n && (
             <Card><CardHeader><CardTitle>Would we have caught this company's monthly peaks?</CardTitle></CardHeader><CardContent className="space-y-4">
-              <div className="flex flex-wrap items-baseline gap-6">
-                <div><div className="text-4xl font-semibold tabular-nums">{g.caught} of {g.months}</div><div className="text-sm text-muted-foreground">AI model (gradient boosting, p10–p90)</div></div>
-                <div><div className="text-2xl font-semibold tabular-nums text-muted-foreground">{n.caught} of {n.months}</div><div className="text-sm text-muted-foreground">naive rule (last 4 same weekdays)</div></div>
-                <div className="text-sm">Alarm days/month: {num(g.alarm_days_per_month, 1)} (false {num(g.false_alarms_per_month, 1)})<br />Daily-peak error: {num(g.daily_peak_mape_pct, 0)} % vs {num(n.daily_peak_mape_pct, 0)} %</div>
+              <div className="grid gap-3 sm:grid-cols-3">
+                <Figure strong label="AI model (gradient boosting, p10–p90)" value={`${g.caught} of ${g.months}`} />
+                <Figure label="Naive rule (last 4 same weekdays)" value={`${n.caught} of ${n.months}`} />
+                <Figure label="Alarm days per month" value={num(g.alarm_days_per_month, 1)} sub={<>false {num(g.false_alarms_per_month, 1)}<br />daily-peak error {num(g.daily_peak_mape_pct, 0)} % vs {num(n.daily_peak_mape_pct, 0)} %</>} />
               </div>
-              <div className="flex flex-wrap gap-1">{g.detail.map(d => {
+              <ul className="flex flex-wrap gap-2">{g.detail.map(d => {
                 const hit = d.by_threshold[String(g.threshold)]?.caught;
-                return <Badge key={d.month} variant={hit ? 'default' : 'outline'} title={`${d.peak_day} ${d.peak_hour}:00, ${d.peak_kw} kW`}>{d.month} {hit ? '✓' : '✗'}</Badge>;
-              })}</div>
-              <p className="text-[11px] text-muted-foreground">Caught = the hour that set the month's peak was flagged (±1 h) at 17:00 the evening before (P(new peak) ≥ {Math.round(g.threshold * 100)} %). Missed peaks are shown.</p>
+                return <li key={d.month}><Badge variant={hit ? 'success' : 'danger'} title={`${d.peak_day} ${d.peak_hour}:00, ${d.peak_kw} kW`}>{d.month} {hit ? <Check aria-label="caught" /> : <X aria-label="missed" />}</Badge></li>;
+              })}</ul>
+              <p className="text-xs leading-5 text-muted-foreground">Caught = the hour that set the month's peak was flagged (±1 h) at 17:00 the evening before (P(new peak) ≥ {Math.round(g.threshold * 100)} %). Missed peaks are shown.</p>
             </CardContent></Card>
           )}
           {sel && <FullValue extras={extras} title="Everything we could offer (incl. estimates) · Kraftringen, 10 % movable" />}
           {bill && (
-            <Card><CardHeader><CardTitle>Annual peak fees under six Swedish grid companies</CardTitle></CardHeader><CardContent>
-              <table className="w-full text-sm tabular-nums">
-                <thead className="text-left text-muted-foreground"><tr><th className="py-1">Grid company</th><th>Peak fees/yr</th><th>Saved, 10 % movable</th><th>Saved, 20 % movable</th><th>kW cut</th></tr></thead>
-                <tbody>{Object.entries(bill.tariffs).map(([id, t]) => (
-                  <tr key={id} className="border-t" title={t.before.rule}><td className="py-1.5">{t.before.name}</td><td>{kr(t.before.total_sek)}</td>
-                    <td className="font-semibold">{kr(t.after['0.1'].saved_sek)}</td><td>{kr(t.after['0.2'].saved_sek)}</td><td>{num(t.after['0.1'].peak_cut_kw, 0)}–{num(t.after['0.2'].peak_cut_kw, 0)}</td></tr>))}</tbody>
-              </table>
-              <p className="mt-2 text-[11px] text-muted-foreground">{bill.period[0].slice(0, 10)} – {bill.period[1].slice(0, 10)}. Peak-related grid fees only (excl. VAT); subscription follows the peaks. "Movable" = share of each day's peak that can move to other hours of the same day. E.ON rule unconfirmed.</p>
+            <Card><CardHeader><CardTitle>Annual peak fees under six Swedish grid companies</CardTitle></CardHeader><CardContent className="space-y-3">
+              <Table className="tabular-nums">
+                <TableHeader><TableRow>{['Grid company', 'Peak fees/yr', 'Saved, 10 % movable', 'Saved, 20 % movable', 'kW cut'].map((h, i) => <TableHead key={h} className={cn(i && 'text-right')}>{h}</TableHead>)}</TableRow></TableHeader>
+                <TableBody>{Object.entries(bill.tariffs).map(([id, t]) => (
+                  <TableRow key={id} title={t.before.rule}><TableCell className="font-medium">{t.before.name}</TableCell><TableCell className="text-right">{kr(t.before.total_sek)}</TableCell>
+                    <TableCell className="text-right font-semibold text-success">{kr(t.after['0.1'].saved_sek)}</TableCell><TableCell className="text-right">{kr(t.after['0.2'].saved_sek)}</TableCell><TableCell className="text-right">{num(t.after['0.1'].peak_cut_kw, 0)}–{num(t.after['0.2'].peak_cut_kw, 0)}</TableCell></TableRow>))}</TableBody>
+              </Table>
+              <p className="text-xs leading-5 text-muted-foreground">{bill.period[0].slice(0, 10)} – {bill.period[1].slice(0, 10)}. Peak-related grid fees only (excl. VAT); subscription follows the peaks. "Movable" = share of each day's peak that can move to other hours of the same day. E.ON rule unconfirmed.</p>
             </CardContent></Card>
           )}
         </div>

@@ -27,6 +27,7 @@
   },
   "include": [
     "src",
+    "video",
     "vite.config.ts"
   ]
 }

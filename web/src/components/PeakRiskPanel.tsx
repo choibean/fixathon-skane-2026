@@ -9,8 +9,8 @@ export default function PeakRiskPanel({ baseline, smart }: { baseline: Risk; sma
   const [ref, seen] = useInView<HTMLDivElement>();
   return (
     <Card className="h-full">
-      <CardHeader className="gap-1">
-        <CardTitle role="heading" aria-level={2} className="text-xl tracking-tight">Peak risk forecast</CardTitle>
+      <CardHeader>
+        <CardTitle>Peak risk forecast</CardTitle>
         <CardDescription>Chance of setting a new monthly peak, by hour. 200 simulated scenarios.</CardDescription>
       </CardHeader>
       <CardContent className="mt-auto space-y-4">

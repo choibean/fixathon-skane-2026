@@ -1,10 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
-import { CircleAlert, MessageSquare, ShieldCheck, Snowflake, Zap } from 'lucide-react';
+import { Check as CheckIcon, ChevronRight, CircleAlert, MessageSquare, ShieldCheck, Snowflake, Sun, Zap } from 'lucide-react';
 import { num } from '@/api/client';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Checkbox } from '@/components/ui/checkbox';
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
+import { Picker } from '@/components/Field';
+import { Figure } from '@/components/Stat';
 import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
 import { FullValue, Ladder, Outlook, RecordButton, billedMask, useExtras } from '@/components/Extras';
@@ -102,16 +106,17 @@ async function post<T>(path: string, body?: unknown): Promise<T> {
 
 // Core niches: total load = a real open meter day of a comparable factory; machine split modelled.
 const SITES = [
-  { id: 'injection_moulding', label: 'Injection moulding · Helsingborg' },
-  { id: 'heat_treatment', label: 'Heat treatment · Malmö' },
-  { id: 'industrial_laundry', label: 'Industrial laundry · Kristianstad' },
+  { id: 'injection_moulding', name: 'Injection moulding · Helsingborg' },
+  { id: 'heat_treatment', name: 'Heat treatment · Malmö' },
+  { id: 'industrial_laundry', name: 'Industrial laundry · Kristianstad' },
 ];
-const TARIFFS = [{ id: 'kraftringen', label: 'Kraftringen' }, { id: 'oresundskraft', label: 'Öresundskraft' }, { id: 'kalmar', label: 'Kalmar Energi' }];
+const TARIFFS = [{ id: 'kraftringen', name: 'Kraftringen' }, { id: 'oresundskraft', name: 'Öresundskraft' }, { id: 'kalmar', name: 'Kalmar Energi' }];
 const DATES = Array.from({ length: 11 }, (_, i) => `2026-12-${String(i + 1).padStart(2, '0')}`);
 const kr = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? `${Math.round(v).toLocaleString('sv-SE')} kr` : '—');
 const kw = (v: unknown, d = 0) => (typeof v === 'number' && Number.isFinite(v) ? `${num(v, d)} kW` : '—');
 const hh = (h: number) => `${String(h).padStart(2, '0')}:00`;
-const selectCls = 'h-9 rounded-md border border-input bg-background px-2 text-sm shadow-xs focus-visible:outline-2 focus-visible:outline-ring';
+const note = 'text-xs leading-5 text-muted-foreground';
+const skip = 'h-7 px-2 text-xs text-primary';
 
 // ---------------------------------------------------------------- small charts (24 hourly values)
 function RiskBars({ p }: { p: number[] }) {
@@ -121,12 +126,12 @@ function RiskBars({ p }: { p: number[] }) {
         {p.map((v, h) => (
           <div key={h} className="group relative flex h-full flex-1 items-end">
             <div title={`${hh(h)}: ${Math.round(v * 100)}%`}
-              className={cn('w-full rounded-sm transition-all', v >= 0.5 ? 'bg-destructive' : v >= 0.2 ? 'bg-amber-500' : 'bg-muted-foreground/25')}
+              className={cn('w-full rounded-full transition-[height,filter] duration-500 group-hover:brightness-110', v >= 0.5 ? 'bg-destructive' : v >= 0.2 ? 'bg-orange' : 'bg-muted-foreground/25')}
               style={{ height: `${Math.max(2, v * 100)}%` }} />
           </div>
         ))}
       </div>
-      <div className="mt-1 flex justify-between text-[11px] text-muted-foreground tabular-nums"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+      <div className="mt-2 flex justify-between text-xs text-muted-foreground tabular-nums"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
     </div>
   );
 }
@@ -140,7 +145,7 @@ function LoadLines({ routine, plan, billed }: { routine: number[]; plan: number[
   const rp = Math.max(...routine), pp = Math.max(...plan);
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label="Load today versus plan">
-      {billed?.map((b, h) => b && <rect key={h} x={x(Math.max(0, h - 0.5))} width={x(Math.min(23, h + 0.5)) - x(Math.max(0, h - 0.5))} y={T} height={H - T - B} className="fill-amber-500/10" />)}
+      {billed?.map((b, h) => b && <rect key={h} x={x(Math.max(0, h - 0.5))} width={x(Math.min(23, h + 0.5)) - x(Math.max(0, h - 0.5))} y={T} height={H - T - B} className="fill-orange/10" />)}
       {[0, 0.25, 0.5, 0.75, 1].map(f => (
         <g key={f}><line x1={L} x2={W - R} y1={y(max * f)} y2={y(max * f)} className="stroke-border" />
           <text x={L - 6} y={y(max * f) + 4} textAnchor="end" className="fill-muted-foreground text-[11px]">{Math.round(max * f)}</text></g>
@@ -170,16 +175,6 @@ export function taskText(a: { text: string; mode: string }): string {
   if ((m = rest.match(/^back to (\d+)%/))) return `Set ${name} back to ${m[1]}%`;
   if ((m = rest.match(/^setpoint ([\d.\-]+) (°C)(.*)$/))) { const v = Number(m[1]); return `Set ${name} to ${Math.abs(v) < 30 ? v.toFixed(1) : Math.round(v)} ${m[2]}${m[3]}`; }
   return `${name}: ${rest}`;
-}
-
-function Stat({ label, value, sub, strong }: { label: string; value: string; sub?: string; strong?: boolean }) {
-  return (
-    <div className={cn('rounded-lg border p-3', strong && 'border-primary/40 bg-primary/5')}>
-      <div className="text-xs text-muted-foreground">{label}</div>
-      <div className="text-xl font-semibold tabular-nums">{value}</div>
-      {sub && <div className="text-[11px] text-muted-foreground">{sub}</div>}
-    </div>
-  );
 }
 
 // ---------------------------------------------------------------- panel
@@ -224,17 +219,21 @@ export default function AutomatePanel() {
 
   return (
     <div className="space-y-6">
-      {/* controls */}
-      <Card className="py-4"><CardContent className="flex flex-wrap items-end gap-4">
-        <label className="grid gap-1 text-sm">Site
-          <select className={selectCls} value={site} onChange={e => setSite(e.target.value)}>{SITES.map(s => <option key={s.id} value={s.id}>{s.label}</option>)}</select></label>
-        <label className="grid gap-1 text-sm">Grid company
-          <select className={selectCls} value={tariff} onChange={e => setTariff(e.target.value)}>{TARIFFS.map(t => <option key={t.id} value={t.id}>{t.label}</option>)}</select></label>
-        <label className="grid gap-1 text-sm">Tomorrow
-          <select className={selectCls} value={date} onChange={e => setDate(e.target.value)}>{DATES.map(d => <option key={d}>{d}</option>)}</select></label>
-        <Button variant={cold ? 'default' : 'outline'} onClick={() => setCold(c => !c)} aria-pressed={cold}><Snowflake />{cold ? 'Cold morning' : 'Normal day'}</Button>
-        <Button onClick={() => void run()} disabled={busy}><Zap />{busy ? 'Planning…' : 'Plan tomorrow'}</Button>
-        <span className="ml-auto text-xs text-muted-foreground">Real meter data from a comparable factory (SINTEF, Norway); machine split modelled · real SE4 prices · <b>the operator carries out the tasks</b>; nothing is switched remotely</span>
+      <Card className="py-4"><CardContent className="space-y-4">
+        <div className="grid items-end gap-4 sm:grid-cols-2 lg:grid-cols-[2fr_1.2fr_1fr_auto_auto]">
+          <Picker label="Site" value={site} options={SITES} onChange={setSite} />
+          <Picker label="Grid company" value={tariff} options={TARIFFS} onChange={setTariff} />
+          <Picker label="Tomorrow" value={date} options={DATES.map(d => ({ id: d, name: d }))} onChange={setDate} />
+          <ToggleGroup type="single" variant="outline" aria-label="Weather" className="h-10 w-full rounded-full bg-muted p-1 lg:w-auto"
+            value={cold ? 'cold' : 'normal'} onValueChange={v => { if (v) setCold(v === 'cold'); }}>
+            {[['normal', 'Normal day', Sun], ['cold', 'Cold morning', Snowflake]].map(([id, text, Icon]) => (
+              <ToggleGroupItem key={id as string} value={id as string} className="h-8 flex-1 rounded-full border-0! whitespace-nowrap data-[state=on]:bg-card data-[state=on]:shadow-sm">
+                <Icon />{text as string}
+              </ToggleGroupItem>))}
+          </ToggleGroup>
+          <Button onClick={() => void run()} disabled={busy}><Zap />{busy ? 'Planning…' : 'Plan tomorrow'}</Button>
+        </div>
+        <p className={cn(note, 'border-t pt-3')}>Real meter data from a comparable factory (SINTEF, Norway); machine split modelled · real SE4 prices · <b className="font-semibold text-foreground">the operator carries out the tasks</b>; nothing is switched remotely</p>
       </CardContent></Card>
 
       <Ladder extras={extras} />
@@ -244,98 +243,99 @@ export default function AutomatePanel() {
 
       {result && (
         <div className={cn('space-y-6 transition-opacity', busy && 'opacity-60')}>
-          <div className="grid gap-6 lg:grid-cols-[1fr_1.4fr]">
+          <div className="grid gap-6 lg:grid-cols-[1fr_1.5fr]">
             {/* (a) forecast */}
-            <Card><CardHeader><CardTitle>1 · Tomorrow's peak risk</CardTitle></CardHeader><CardContent className="space-y-3">
+            <Card><CardHeader><CardTitle>1 · Tomorrow's peak risk</CardTitle></CardHeader><CardContent className="space-y-4">
               <RiskBars p={result.forecast.p_new_peak} />
-              <p className="text-sm">
+              <p className="text-sm leading-6">
                 {highRisk.length ? <>High risk of a new monthly peak at <b>{highRisk.map(hh).join(', ')}</b>.</> : 'No hour above 50 % risk.'}{' '}
                 Day risk {Math.round(result.forecast.p_day * 100)} %{result.temp_c != null && <> · forecast {result.temp_c} °C</>}.
               </p>
-              <p className="text-[11px] text-muted-foreground">Scenario forecast on today's routine (real meter day, machine split modelled). On a customer's full meter history: gradient-boosting model, see "Real data".</p>
+              <p className={note}>Scenario forecast on today's routine (real meter day, machine split modelled). On a customer's full meter history: gradient-boosting model, see "Real data".</p>
             </CardContent></Card>
             {/* (b) load */}
-            <Card><CardHeader className="flex-row items-baseline justify-between"><CardTitle>2 · Today's routine vs tonight's plan</CardTitle>
-              <Badge className="text-sm">−{num(result.summary.peak_cut_kw, 0)} kW at the peak</Badge></CardHeader>
-              <CardContent><LoadLines routine={result.routine_kw} plan={result.plan_kw} billed={billed} />
-                {billed && <p className="text-[11px] text-amber-700 dark:text-amber-400">Shaded: hours that count for the power fee under {result.tariff.name}. Unshaded hours are free to use.</p>}
-                <p className="text-xs text-muted-foreground">Grey: what the site does today (peak {hh(result.summary.routine_peak_hour)}). Blue: the plan, same work done, energy unchanged.</p>
+            <Card><CardHeader className="flex flex-wrap items-center justify-between gap-2"><CardTitle>2 · Today's routine vs tonight's plan</CardTitle>
+              <Badge variant="info" className="px-3 py-1 text-sm font-semibold">−{num(result.summary.peak_cut_kw, 0)} kW at the peak</Badge></CardHeader>
+              <CardContent className="space-y-2"><LoadLines routine={result.routine_kw} plan={result.plan_kw} billed={billed} />
+                {billed && <p className="text-xs leading-5 text-warning">Shaded: hours that count for the power fee under {result.tariff.name}. Unshaded hours are free to use.</p>}
+                <p className={note}>Grey: what the site does today (peak {hh(result.summary.routine_peak_hour)}). Blue: the plan, same work done, energy unchanged.</p>
               </CardContent></Card>
           </div>
 
           {/* (c) approval */}
-          <Card><CardHeader><CardTitle>3 · Checked against the owner's rules</CardTitle></CardHeader><CardContent className="space-y-3">
-            <div className="flex flex-wrap items-center gap-3">
-              <Badge variant={approved ? 'default' : 'destructive'} className="text-sm"><ShieldCheck />
+          <Card><CardHeader><CardTitle>3 · Checked against the owner's rules</CardTitle></CardHeader><CardContent className="space-y-4">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <Badge variant={approved ? 'success' : 'danger'} className="px-3 py-1 text-sm whitespace-normal"><ShieldCheck />
                 {approved ? 'Every task is inside the owner\'s rules' : 'No plan for tomorrow: the site runs as today'}</Badge>
-              <span className="text-xs text-muted-foreground">Rules set once by the owner at setup · tasks that would break a rule are left out</span>
+              <span className={note}>Rules set once by the owner at setup · tasks that would break a rule are left out</span>
             </div>
-            {Object.keys(held).length > 0 && <p className="text-sm text-muted-foreground">Skipped by the operator: {Object.keys(held).map(id => result.site.loads.find(l => l.id === id)?.name ?? id).join(', ')} kept as today, plan re-made around it. <button className="text-primary hover:underline" onClick={() => { setHeld({}); void run({}); }}>undo</button></p>}
-            {result.approval.note && <p className="flex gap-2 text-sm text-amber-700 dark:text-amber-400"><MessageSquare className="mt-0.5 size-4 shrink-0" />{result.approval.note.replace(/^Auto-approved: (\d+) changes? dropped/, (_, n) => `Left out of the plan: ${n} task${n === '1' ? '' : 's'} that would break the owner's rules`)}</p>}
-            <ul className="grid gap-1 text-sm sm:grid-cols-2">
+            {Object.keys(held).length > 0 && <p className="text-sm text-muted-foreground">Skipped by the operator: {Object.keys(held).map(id => result.site.loads.find(l => l.id === id)?.name ?? id).join(', ')} kept as today, plan re-made around it. <Button variant="link" className="h-auto p-0" onClick={() => { setHeld({}); void run({}); }}>Undo</Button></p>}
+            {result.approval.note && <p className="flex gap-2 text-sm text-warning"><MessageSquare className="mt-0.5 size-4 shrink-0" />{result.approval.note.replace(/^Auto-approved: (\d+) changes? dropped/, (_, n) => `Left out of the plan: ${n} task${n === '1' ? '' : 's'} that would break the owner's rules`)}</p>}
+            <ul className="grid gap-x-6 gap-y-2 text-sm md:grid-cols-2">
               {result.approval.checks.filter(c => c.ok).map((c, i) => (
-                <li key={i} className={cn('flex gap-2', !c.ok && 'text-destructive')}><span>{c.ok ? '✓' : '✗'}</span>{c.text}</li>))}
+                <li key={i} className="flex gap-2"><CheckIcon aria-label="Passed" className="mt-0.5 size-4 shrink-0 text-success" />{c.text}</li>))}
             </ul>
           </CardContent></Card>
 
           {/* (d) operator tasks */}
-          <Card><CardHeader><CardTitle>4 · Tomorrow's tasks for the operator <span className="text-sm font-normal text-muted-foreground">(sent by SMS/Teams at 17:00)</span></CardTitle></CardHeader><CardContent className="space-y-4">
+          <Card><CardHeader><CardTitle>4 · Tomorrow's tasks for the operator <span className="text-sm font-normal tracking-normal text-muted-foreground">(sent by SMS/Teams at 17:00)</span></CardTitle></CardHeader><CardContent className="space-y-4">
             {!approved ? <p className="text-sm text-muted-foreground">No tasks: no plan inside the owner's rules was found, so the site runs as today.</p> : (() => {
               const steps = [...result.actions, ...result.advice].sort((a, b) => a.slot - b.slot);
               const kt = keyTasks(steps);
               const nOps = kt.filter(t => !t.schedule).length, nSch = kt.length - nOps;
+              const time = 'w-12 shrink-0 text-sm font-semibold tabular-nums text-muted-foreground';
               return (<>
                 <p className="text-sm font-medium">Tomorrow's key tasks <span className="font-normal text-muted-foreground">· {nOps} task{nOps === 1 ? '' : 's'} for the operator · {nSch} schedule{nSch === 1 ? '' : 's'} set once</span></p>
-                <ul className="space-y-1.5">
+                <ul className="divide-y rounded-xl border">
                   {kt.map((t, i) => {
                     const key = `k-${i}-${t.text}`;
                     return (
-                      <li key={key} className="flex flex-wrap items-center gap-x-3 text-sm">
-                        <label className="flex cursor-pointer items-center gap-3">
-                          <input type="checkbox" className="size-4 accent-primary" checked={!!done[key]} onChange={e => setDone(d => ({ ...d, [key]: e.target.checked }))} />
-                          <span className="w-12 font-mono tabular-nums text-muted-foreground">{t.schedule ? 'once' : t.time}</span>
-                          <span className={cn(done[key] && 'text-muted-foreground line-through')}>{t.text}</span>
+                      <li key={key} className="flex items-center gap-2 pr-2 transition-colors first:rounded-t-xl last:rounded-b-xl hover:bg-muted/40">
+                        <label className="flex flex-1 cursor-pointer items-start gap-3 py-3 pl-3 text-sm leading-5 sm:pl-4">
+                          <Checkbox checked={!!done[key]} onCheckedChange={on => setDone(d => ({ ...d, [key]: on === true }))} />
+                          <span className={time}>{t.schedule ? 'once' : t.time}</span>
+                          <span className={cn('transition-colors', done[key] && 'text-muted-foreground line-through')}>{t.text}</span>
                         </label>
-                        {t.ids.some(id => !held[id]) && steps.some(a => t.ids.includes(a.asset_id) && a.mode !== 'advice') && <button className="text-[11px] text-primary underline-offset-2 hover:underline" onClick={() => hold(t.ids)}>skip this task</button>}
+                        {t.ids.some(id => !held[id]) && steps.some(a => t.ids.includes(a.asset_id) && a.mode !== 'advice') && <Button variant="ghost" size="sm" className={skip} onClick={() => hold(t.ids)}>Skip<span className="sr-only"> this task</span></Button>}
                       </li>);
                   })}
                 </ul>
-                <details className="text-sm">
-                  <summary className="cursor-pointer text-muted-foreground hover:text-foreground">Show all {steps.length} steps</summary>
-                  <div className="mt-2">
-                    <ul className="space-y-1">
-                      {steps.map((a, i) => (
-                        <li key={`${a.time}-${a.asset_id}-${i}`} className="flex flex-wrap items-baseline gap-x-3">
-                          <span className="w-12 font-mono tabular-nums text-muted-foreground">{a.time}</span>
-                          <span>{taskText(a)}</span>
-                          {a.mode !== 'advice' && !held[a.asset_id] && <button className="text-[11px] text-primary underline-offset-2 hover:underline" onClick={() => hold(a.asset_id)}>skip this task</button>}
-                        </li>))}
-                    </ul>
-                  </div>
+                <details className="group text-sm">
+                  <summary className="flex w-fit list-none items-center gap-1 rounded-full py-1 font-medium text-primary [&::-webkit-details-marker]:hidden">
+                    <ChevronRight className="size-4 transition-transform group-open:rotate-90" />Show all {steps.length} steps
+                  </summary>
+                  <ul className="mt-2 divide-y">
+                    {steps.map((a, i) => (
+                      <li key={`${a.time}-${a.asset_id}-${i}`} className="flex items-center gap-3 py-1">
+                        <span className={time}>{a.time}</span>
+                        <span className="flex-1 py-1 leading-5">{taskText(a)}</span>
+                        {a.mode !== 'advice' && !held[a.asset_id] && <Button variant="ghost" size="sm" className={skip} onClick={() => hold(a.asset_id)}>Skip<span className="sr-only"> this task</span></Button>}
+                      </li>))}
+                  </ul>
                 </details>
               </>);
             })()}
-            <div className="flex flex-wrap gap-2 text-sm">
+            <div className="flex flex-wrap items-center gap-2 text-sm">
               <span className="text-muted-foreground">Never touch (critical, no tasks):</span>
-              {untouched.map(l => <Badge key={l.id} variant="outline">{l.name}</Badge>)}
+              {untouched.map(l => <Badge key={l.id} variant="secondary">{l.name}</Badge>)}
             </div>
-            <p className="rounded-lg border border-dashed p-3 text-sm"><b>Follow-up (next morning):</b> measured from the meter: which tasks were followed and the kr saved. Unfollowed tasks are shown, and the plan learns.</p>
+            <p className="rounded-xl bg-background p-4 text-sm leading-6 dark:bg-muted"><b className="font-semibold">Follow-up (next morning):</b> measured from the meter: which tasks were followed and the kr saved. Unfollowed tasks are shown, and the plan learns.</p>
           </CardContent></Card>
 
           {/* (e) results */}
-          <Card><CardHeader><CardTitle>5 · Saved per year (measured plan){!approved && <span className="ml-2 text-sm font-normal text-muted-foreground">(if approved)</span>}</CardTitle></CardHeader><CardContent className="space-y-4">
-            <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-              <Stat strong label="Saved per year" value={kr(m.kr_saved_yr)}
+          <Card><CardHeader><CardTitle>5 · Saved per year (measured plan){!approved && <span className="ml-2 text-sm font-normal tracking-normal text-muted-foreground">(if approved)</span>}</CardTitle></CardHeader><CardContent className="space-y-4">
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              <Figure strong label="Saved per year" value={kr(m.kr_saved_yr)}
                 sub={typeof m.peak_kr_saved_yr === 'number' ? `peak fees ${kr(m.peak_kr_saved_yr)} · energy ${kr(m.energy_kr_saved_yr)}` : `today ${kr(m.today_kr_saved)}`} />
-              <Stat label="kW cut at the billing peak" value={kw(m.kw_cut)} sub={`in grid-stress hours (06–09, 16–20): ${kw(m.kw_cut_stress_hours)}`} />
-              <Stat label={`Our fee (${Math.round(100 * (typeof m.fee_share === 'number' ? m.fee_share : 0.3))} % of measured savings)`} value={kr(m.our_fee_sek)} sub={`you keep ${kr(m.customer_keeps_sek)}`} />
-              <Stat label="Flex offered to E.ON" value={kw(m.flex_kw_offered)} sub={`≈ ${kr(m.flex_value_sek_per_winter)} per winter (estimate)`} />
+              <Figure label="kW cut at the billing peak" value={kw(m.kw_cut)} sub={`in grid-stress hours (06–09, 16–20): ${kw(m.kw_cut_stress_hours)}`} />
+              <Figure label={`Our fee (${Math.round(100 * (typeof m.fee_share === 'number' ? m.fee_share : 0.3))} % of measured savings)`} value={kr(m.our_fee_sek)} sub={`you keep ${kr(m.customer_keeps_sek)}`} />
+              <Figure label="Flex offered to E.ON" value={kw(m.flex_kw_offered)} sub={`≈ ${kr(m.flex_value_sek_per_winter)} per winter (estimate)`} />
             </div>
             {(() => {
               const b = (m.annual_breakdown ?? {}) as Record<string, number>;
               if (typeof b.subscription_saved_sek !== 'number') return null;
               return (
-                <div className="grid gap-1 rounded-lg border p-3 text-sm sm:grid-cols-3">
+                <div className="grid gap-2 rounded-xl border p-4 text-sm sm:grid-cols-3">
                   <div><span className="text-muted-foreground">Subscription (abonnerad effekt): </span><b>{kr(b.subscription_saved_sek)}</b>/yr</div>
                   <div><span className="text-muted-foreground">Power fee: </span><b>{kr(b.power_fee_saved_sek)}</b>/yr</div>
                   <div><span className="text-muted-foreground">Cheaper hours (energy, estimate): </span><b>{kr(m.energy_kr_saved_yr ?? b.energy_saved_sek)}</b>/yr</div>
@@ -343,7 +343,7 @@ export default function AutomatePanel() {
                 </div>
               );
             })()}
-            <p className="text-[11px] text-muted-foreground">Saved today: {kr(m.today_kr_saved)}. Counterfactual = the same day with the site's old routine. Annual figures assume similar days; estimate. Assumes the operator follows the plan; at 50 % follow-through, about half.</p>
+            <p className={note}>Saved today: {kr(m.today_kr_saved)}. Counterfactual = the same day with the site's old routine. Annual figures assume similar days; estimate. Assumes the operator follows the plan; at 50 % follow-through, about half.</p>
           </CardContent></Card>
         </div>
       )}
@@ -352,14 +352,15 @@ export default function AutomatePanel() {
       <RecordButton extras={extras} site={site} />
 
       {/* pooled */}
-      <Card className="py-4"><CardContent className="flex flex-wrap items-center gap-6">
-        <div className="text-sm font-semibold">Pooled across the portfolio</div>
+      <Card><CardHeader><CardTitle>Pooled across the portfolio</CardTitle></CardHeader><CardContent className="space-y-3">
         {pool?.available && pool.pool ? (<>
-          <Stat label={`${pool.pool.total.sites} sites, MW freed at peak`} value={`${num(pool.pool.total.mw_cut, 2)} MW`} sub={`${num(pool.pool.total.mw_flex, 2)} MW flex`} />
-          <Stat label="Saved per year" value={`${num(pool.pool.total.msek_saved, 2)} MSEK`} sub={`our fees ${num(pool.pool.total.msek_fees, 2)} MSEK`} />
-          {pool.skane_estimate && <Stat strong label={`Skåne, ~${pool.skane_estimate.firms} manufacturers (estimate)`} value={`${num(pool.skane_estimate.mw, 1)} MW`} sub={`${num(pool.skane_estimate.msek_per_year, 0)} MSEK/yr saved`} />}
-          <span className="max-w-md text-[11px] text-muted-foreground">{pool.label}</span>
-        </>) : <span className="text-sm text-muted-foreground">{pool?.status === 'calculating' ? 'Calculating the pool…' : 'Skåne at scale: ≈9–18 MW from ~800 manufacturers (estimate).'}</span>}
+          <div className="grid gap-3 sm:grid-cols-3">
+            <Figure label={`${pool.pool.total.sites} sites, MW freed at peak`} value={`${num(pool.pool.total.mw_cut, 2)} MW`} sub={`${num(pool.pool.total.mw_flex, 2)} MW flex`} />
+            <Figure label="Saved per year" value={`${num(pool.pool.total.msek_saved, 2)} MSEK`} sub={`our fees ${num(pool.pool.total.msek_fees, 2)} MSEK`} />
+            {pool.skane_estimate && <Figure strong label={`Skåne, ~${pool.skane_estimate.firms} manufacturers (estimate)`} value={`${num(pool.skane_estimate.mw, 1)} MW`} sub={`${num(pool.skane_estimate.msek_per_year, 0)} MSEK/yr saved`} />}
+          </div>
+          <p className={note}>{pool.label}</p>
+        </>) : <p className="text-sm text-muted-foreground">{pool?.status === 'calculating' ? 'Calculating the pool…' : 'Skåne at scale: ≈9–18 MW from ~800 manufacturers (estimate).'}</p>}
       </CardContent></Card>
     </div>
   );
