@@ -1,6 +1,6 @@
 # Problem deep dive (Team 4, 12 Dec 2026)
 
-Status: DRAFT. Branch 1 and the real load-curve check are done. Branches 2–5 are being researched (`notes/research/`), and branch 6 comes last.
+Status: DRAFT v2. Branches 1–5 merged (sources in `notes/research/`). Branch 6 (interview guide) and the Swedish dataset pull are next.
 
 ## Problem tree
 1. Bill anatomy: how much of the bill is driven by peaks?
@@ -58,10 +58,32 @@ Implication for the product: target the morning start and the lunch restart (our
 
 ---
 
-## 2–5. Pending research (merged here when ready)
-- Root causes and existing solutions → `notes/research/branch_A_rootcauses_and_alternatives.md`
-- Segments and system side → `notes/research/branch_B_segments_and_system.md`
-- EU data APIs → `notes/research/eu_data_apis.md`
+## 2. Root causes (full evidence: `notes/research/branch_A_rootcauses_and_alternatives.md`)
+- **Why firms don't fix it: time, not money.** In a Swedish study of 14 manufacturing SMEs, the top barriers were lack of time, other priorities, slim organisation and lack of expertise. Capital ranked fifth. The sample is tiny, so treat it as indicative.
+- **No visibility.** In UK data, small manufacturers monitor mainly through the bill and the site meter. Only 13% of small firms monitor both usage and efficiency. Energiforsk (Jan 2026) says customers' grasp of kW versus kWh is low.
+- **Audits and aid miss this customer.** The 2020 audit aid closed. The new aid (from Oct 2026) needs at least 2.78 GWh a year, above most of our targets.
+- **Gaps:** no measured Nordic study of start-up peaks at SMEs, and no Swedish survey of SME awareness of power tariffs. That makes our steel-plant check and a real customer meter export more valuable.
+
+## 3. Who has it (full evidence: `notes/research/branch_B_segments_and_system.md`)
+- **Sweden:** 5,684 manufacturing firms with 10–199 employees. **Skåne:** 6,294 manufacturing workplaces, 55,780 FTE. Firms with 10–249 employees are an estimated 600–700 in Skåne and about 1,100 in Skåne plus Kronoberg, Kalmar and Blekinge. That is an estimate, because SCB has no county × size table.
+- **Energy cost:** purchased energy is 1.2–2.2% of production value (3–11% of value added) in plastics, food, metal and wood, and 3.7% (12.7% of value added) in glass and ceramics. For most SMEs it is a margin problem, not a survival problem, except in energy-heavy niches.
+- **Pilot sectors:** plastics and rubber (SNI 22), food and beverage (SNI 10–11: cold stores, ovens), metal products (SNI 25: ovens, compressors).
+
+## 4. System side
+- **Power tariffs are NOT mandatory from 2027.** The government stopped the requirement (EIFS 2022:1) on 13 Mar 2026, and a new model is due 12 Apr 2027. Each grid company decides for itself until then. → Never pitch "mandatory in 2027".
+- **"Skåne is full" is only half true.** Svenska kraftnät's Skåne/Blekinge connection queue was small (about 33 MW of consumption, Sep 2025). The Dec 2026 pause on connection decisions covers only loads of 50 MW or more. → Pitch peaks as a cost and grid-fee problem, not a "no capacity left" problem.
+- **SE4 is the expensive zone:** 106.7 against 79.6 EUR/MWh for SE3 over the past year, with higher volatility.
+- **Flexibility revenue is small next to peak savings.** Minimum bids are 0.1 MW (FCR) to 1 MW (mFRR/aFRR), so SMEs need an aggregator. FCR-D is about 290 SEK/kW/yr at full availability (estimate), against about 400 SEK/kW/yr saved on peak fees. → Flexibility stays "later upside" in the pitch, not the core.
+- E.ON runs 12 local flex markets, with more than 70 MW of winter demand.
+
+## 5. What exists (branch A)
+- C&I batteries cost EUR 400–720 per kWh installed (vendor, 2026), with no independent payback figure.
+- Flexibility players serve other customers. Sympower works at MW scale. Flower and CheckWatt need a battery. Emulate sells to utilities. Ngenic, Greenely and Tibber serve households. ABB, Schneider and Siemens show no prices and aim at large sites. E.ON Switch pays for flexibility in congested areas.
+- **Gap:** nobody sells meter-data-only "when should each machine start" advice to factories with 20–200 employees.
+
+## Data sources
+- EU APIs: `notes/research/eu_data_apis.md`. The top picks are Energinet Energi Data Service, Energy-Charts, Eurostat nrg_pc_205, Svk Mimer, and HIPE (open per-machine industrial load data, useful for the twin).
+- Swedish datasets: `notes/research/swedish_datasets.md` (in progress).
 
 ## 6. Customer voice
 Comes last: hypotheses and `notes/interview_guide.md`.
