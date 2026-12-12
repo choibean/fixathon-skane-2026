@@ -65,7 +65,6 @@ Reference values:
 | All EU manufacturers: **~47 TWh** saved a year | **About 5–6 reactors'** yearly output · **~13 million EU homes**, more than all homes in Sweden, Denmark, Norway and Finland together |
 | Sweden, all manufacturers: **~1.6 TWh** saved a year | **About 1.2% of Sweden's total electricity use** · ~440,000 homes |
 | Sweden, all manufacturers: **~0.5 GW** off the peak | **Half a nuclear reactor**, or about 2% of Sweden's winter peak demand |
-| Our share at the ceiling: **~€2 bn a year** in the EU | A software company the size of a large European listed company, from 30% of measured savings |
 
 **Line:** "At full scale, factories using our software would take about twelve nuclear reactors' worth of load off Europe's peak: a fifth of France's entire nuclear fleet."
 
