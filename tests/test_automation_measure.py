@@ -72,3 +72,13 @@ def test_pool_sums_mw_across_sites():
     assert t["mw_flex"] == pytest.approx(0.2)
     assert t["msek_saved"] == pytest.approx(1.0)
     assert t["msek_fees"] == pytest.approx(0.3)
+
+
+def test_annual_splits_peak_and_energy():
+    base, smart = curves()
+    r = measure(base, smart, "kraftringen", DATE, MARKET)
+    assert r["kr_saved_yr"] == pytest.approx(r["peak_kr_saved_yr"] + r["energy_kr_saved_yr"])
+    assert r["peak_kr_saved_yr"] > 0
+    assert 0 < r["energy_scale"] <= 0.5
+    assert r["energy_kr_saved_yr_label"] == "estimate at average 2026 spreads"
+    assert r["fee_share"] == 0.3

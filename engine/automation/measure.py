@@ -8,6 +8,9 @@ Everything is SEK excluding VAT. Two entry points with the same output shape:
 """
 from __future__ import annotations
 
+from collections import defaultdict
+from functools import lru_cache
+
 import numpy as np
 import pandas as pd
 
@@ -20,6 +23,37 @@ STRESS_WINDOWS = ((6, 9), (16, 20))     # SE4 stress hours 06–09 and 16–20 (
 FEE_NOTE = f"our_fee_sek = {FEE_SHARE:.0%} of the measured annual saving; zero or negative saving means zero fee"
 FLEX_NOTE = (f"flex_value_sek_per_winter = flex_kw_offered x {FLEX_SEK_PER_KW_WINTER} kr/kW per winter "
              "(estimate, not a market price)")
+
+
+ENERGY_MAX_SCALE = 0.5                 # conservative cap: one winter day never stands for a whole year
+ENERGY_FALLBACK_FACTOR = 0.5           # used if the price file cannot be read
+ENERGY_LABEL = "estimate at average 2026 spreads"
+
+
+@lru_cache(maxsize=1)
+def average_daily_spread() -> float | None:
+    """Mean over the price file (SE4, Dec 2025 to Dec 2026) of each day's max minus min spot, SEK/kWh."""
+    try:
+        series = data_loader._series("data/raw/prices/SE-SE4.json")
+    except (OSError, ValueError, KeyError):
+        return None
+    days = defaultdict(list)
+    for (d, _), v in series.items():
+        days[d].append(v)
+    spreads = [max(v) - min(v) for v in days.values() if len(v) >= 90]
+    return float(np.mean(spreads)) if spreads else None
+
+
+def energy_scale(day_spot) -> float:
+    """Factor from one day's energy saving to an average day: average daily spread / this day's
+    spread, capped at ENERGY_MAX_SCALE (0.5). The cap keeps a December day from standing for every
+    weekday of the year (on 2026-12-09 the spread ratio alone is 1.3, i.e. no reduction)."""
+    avg = average_daily_spread()
+    spot = np.asarray(day_spot, dtype=float)
+    day = float(spot.max() - spot.min()) if spot.size else 0.0
+    if avg is None or day <= 0:
+        return ENERGY_FALLBACK_FACTOR
+    return min(ENERGY_MAX_SCALE, avg / day)
 
 
 def _tariff(tariff) -> dict:
@@ -60,6 +94,10 @@ def measure(baseline_total, smart_total, tariff, date: str, market: dict, site_m
 
     sav = savings.calculate_savings(meta, tariff, market, {"total": before}, {"total": after}, subscribed, None, date)
     annual = sav["annual"]
+    peak_yr = float(annual["power_fee_saved_sek"] + annual["subscription_saved_sek"] + annual["overuttag_saved_sek"])
+    scale = energy_scale(market["spot"])
+    energy_yr = float(annual["energy_saved_sek"]) * scale
+    total_yr = peak_yr + energy_yr
     stress_cut = stress_kw(hb) - stress_kw(ha)
     return {
         "site_id": meta.get("site_id"), "grid_company": meta.get("grid_company", tariff.get("id")),
@@ -70,16 +108,26 @@ def measure(baseline_total, smart_total, tariff, date: str, market: dict, site_m
         "peak_kw_before": float(hb.max()), "peak_kw_after": float(ha.max()),
         "kw_cut": float(hb.max() - ha.max()),
         "stress_kw_before": stress_kw(hb), "stress_kw_after": stress_kw(ha), "kw_cut_stress_hours": stress_cut,
-        "kr_saved_yr": float(annual["total_saved_sek"]),
-        "annual_breakdown": {k: float(annual[k]) for k in ("power_fee_saved_sek", "subscription_saved_sek",
-                                                            "overuttag_saved_sek", "energy_saved_sek")},
-        "annual_formula": "engine/savings.calculate_savings on this one day: " + annual["formula"],
-        **_pay(float(annual["total_saved_sek"]), stress_cut),
+        "kr_saved_yr": total_yr, "peak_kr_saved_yr": peak_yr, "energy_kr_saved_yr": energy_yr,
+        "energy_kr_saved_yr_label": ENERGY_LABEL, "energy_scale": scale,
+        "annual_breakdown": {"power_fee_saved_sek": float(annual["power_fee_saved_sek"]),
+                             "subscription_saved_sek": float(annual["subscription_saved_sek"]),
+                             "overuttag_saved_sek": float(annual["overuttag_saved_sek"]),
+                             "energy_saved_sek": energy_yr,
+                             "energy_saved_sek_unscaled": float(annual["energy_saved_sek"])},
+        "annual_formula": ("kr_saved_yr = peak_kr_saved_yr + energy_kr_saved_yr. peak part (engine/savings."
+                           "calculate_savings on this one day): power-fee difference x billed months + subscription "
+                           "(peak-following tariffs: hourly peak cut x kr/kW/yr) + overuse difference x 12. "
+                           "energy part: this day's energy saving x 250 weekdays x energy_scale, where energy_scale = "
+                           "average daily SE4 spread (Dec 2025 to Dec 2026) / this day's spread, capped at 0.5"),
+        **_pay(total_yr, stress_cut),
         "assumptions": [
             "Counterfactual is the old routine on the same day; no real meter reading after the plan yet.",
             "kW cut = highest hourly mean before minus after (the hour that sets the billing peak).",
             "Stress-hour kW = mean of the highest hour in 06–09 and in 16–20 (SE4 stress windows).",
-            "Annual kr assumes this day's peak cut repeats every billed month and the energy saving on 250 weekdays.",
+            "Annual peak kr assumes this day's peak cut repeats every billed month.",
+            f"Annual energy kr is an {ENERGY_LABEL}: this day's saving x 250 weekdays x {scale:.2f} "
+            "(average daily SE4 spread / this day's spread, capped at 0.5).",
             f"Subscribed kW for the day bill = {subscribed:.0f} kW.",
             "Today's kr counts spot energy and the grid energy fee only; peak fees are in the annual figure.",
             "Excludes VAT, energy tax, supplier margins and fixed fees.",
@@ -126,7 +174,8 @@ def measure_site_annual(site_result: dict, tariff_id: str, movable: float = 0.10
         "today_kr_saved": None,
         "peak_kw_before": float(row["before"]["peak_kw"]), "peak_kw_after": float(after["peak_kw"]),
         "kw_cut": float(after["peak_cut_kw"]), "kw_cut_stress_hours": stress_cut,
-        "kr_saved_yr": annual,
+        "kr_saved_yr": annual, "peak_kr_saved_yr": annual, "energy_kr_saved_yr": 0.0,
+        "energy_kr_saved_yr_label": "not counted (peak-related fees only)", "energy_scale": 0.0,
         "annual_breakdown": {"power_fee_saved_sek": float(after["power_saved_sek"]),
                              "subscription_saved_sek": float(after["subscription_saved_sek"]),
                              "overuttag_saved_sek": 0.0, "energy_saved_sek": 0.0},
