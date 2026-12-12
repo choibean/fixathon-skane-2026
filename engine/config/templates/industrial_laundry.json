@@ -1,0 +1,183 @@
+{
+  "id": "industrial_laundry",
+  "name": "Industrial laundry (Kristianstad)",
+  "_concept": "Core niche demo site: machine split MODELLED, total load = REAL open meter day (see the site file). Written by scripts/make_niche_sites.py.",
+  "sector": "laundry",
+  "price_zone": "SE4",
+  "shift": {
+    "start_slot": 28,
+    "end_slot": 88,
+    "label": "07:00-22:00"
+  },
+  "production_days": "weekdays",
+  "default_tariff": "kraftringen",
+  "default_subscribed_kw": 380,
+  "default_submeters": [],
+  "slot_minutes": 15,
+  "precedence": [],
+  "assets": [
+    {
+      "id": "hotwater",
+      "name": "Hot water tank (electric)",
+      "category": "utility",
+      "flex_class": "storable",
+      "rated_kw": 45,
+      "startup_kw": 45,
+      "startup_slots": 1,
+      "duty_cycle": 1.0,
+      "has_submeter": false,
+      "storable": {
+        "unit": "kWh",
+        "capacity_kwh": 675,
+        "state_min": 0.0,
+        "state_max": 675,
+        "state_init": 0.0,
+        "state_target_end": 675,
+        "charge_rate_per_slot": 11.25,
+        "loss_rate_per_slot": 0.0,
+        "ambient_sensitivity": 0.0,
+        "allowed_slots": [
+          0,
+          95
+        ],
+        "charge_direction": "heating",
+        "daily_energy_kwh": 675
+      },
+      "_why": "Wash water is made ahead in the tank: heat at night."
+    },
+    {
+      "id": "tunnel",
+      "name": "Tunnel washer",
+      "category": "production",
+      "flex_class": "shiftable",
+      "rated_kw": 70,
+      "startup_kw": 90,
+      "startup_slots": 1,
+      "duty_cycle": 1.0,
+      "has_submeter": false,
+      "shiftable": {
+        "earliest_start_slot": 20,
+        "latest_start_slot": 32,
+        "run_slots": 60,
+        "must_finish_by_slot": 92,
+        "timer_capable": true
+      },
+      "_why": "Starts when the first carts are sorted."
+    },
+    {
+      "id": "dryer1",
+      "name": "Tumble dryer 1",
+      "category": "production",
+      "flex_class": "shiftable",
+      "rated_kw": 45,
+      "startup_kw": 45,
+      "startup_slots": 2,
+      "duty_cycle": 1.0,
+      "has_submeter": false,
+      "shiftable": {
+        "earliest_start_slot": 20,
+        "latest_start_slot": 36,
+        "run_slots": 36,
+        "must_finish_by_slot": 96,
+        "timer_capable": true
+      },
+      "_why": "Dryers follow the washer by an hour or two."
+    },
+    {
+      "id": "dryer2",
+      "name": "Tumble dryer 2",
+      "category": "production",
+      "flex_class": "shiftable",
+      "rated_kw": 45,
+      "startup_kw": 45,
+      "startup_slots": 2,
+      "duty_cycle": 1.0,
+      "has_submeter": false,
+      "shiftable": {
+        "earliest_start_slot": 44,
+        "latest_start_slot": 60,
+        "run_slots": 36,
+        "must_finish_by_slot": 96,
+        "timer_capable": true
+      },
+      "_why": "As dryer 1."
+    },
+    {
+      "id": "ironer",
+      "name": "Flatwork ironer",
+      "category": "production",
+      "flex_class": "shiftable",
+      "rated_kw": 40,
+      "startup_kw": 50,
+      "startup_slots": 2,
+      "duty_cycle": 1.0,
+      "has_submeter": false,
+      "shiftable": {
+        "earliest_start_slot": 40,
+        "latest_start_slot": 52,
+        "run_slots": 40,
+        "must_finish_by_slot": 92,
+        "timer_capable": true
+      },
+      "_why": "Ironer line, heated rolls."
+    },
+    {
+      "id": "comp",
+      "name": "Compressor",
+      "category": "utility",
+      "flex_class": "fixed",
+      "rated_kw": 10,
+      "startup_kw": 10,
+      "startup_slots": 1,
+      "duty_cycle": 1.0,
+      "has_submeter": false,
+      "fixed": {
+        "active_window": [
+          28,
+          88
+        ],
+        "idle_kw": 1.0
+      }
+    },
+    {
+      "id": "lights",
+      "name": "Lighting + sorting area",
+      "category": "building",
+      "flex_class": "fixed",
+      "rated_kw": 6,
+      "startup_kw": 6,
+      "startup_slots": 1,
+      "duty_cycle": 1.0,
+      "has_submeter": false,
+      "fixed": {
+        "active_window": [
+          28,
+          92
+        ],
+        "idle_kw": 1.0
+      }
+    },
+    {
+      "id": "other",
+      "name": "Other loads (from the meter)",
+      "category": "building",
+      "flex_class": "interruptible",
+      "rated_kw": 368.0,
+      "startup_kw": 368.0,
+      "startup_slots": 1,
+      "duty_cycle": 1.0,
+      "has_submeter": false,
+      "interruptible": {
+        "active_window": [
+          0,
+          96
+        ],
+        "curtailed_kw": 368.0,
+        "max_pause_slots": 1,
+        "min_uptime_slots": 4,
+        "max_curtailments_per_day": 0
+      },
+      "_why": "Everything on the real meter that the listed machines do not explain. Never moved."
+    }
+  ]
+}

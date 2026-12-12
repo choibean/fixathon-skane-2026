@@ -55,6 +55,21 @@ def _measure(result: dict) -> dict:
 
 PRICE_DATES = ("2026-12-01", "2026-12-11")
 
+# Towns of the niche demo sites (SMHI points); the weather module's own table has Lund and Malmö.
+SITE_TOWNS = {"helsingborg": (56.05, 12.69), "kristianstad": (56.03, 14.16)}
+
+
+def site_location(site_id: str) -> str:
+    """The SMHI location for a site's weather: its own town, Lund if unknown."""
+    from . import weather
+    for town, ll in SITE_TOWNS.items():
+        weather.LOCATIONS.setdefault(town, ll)
+    try:
+        loc = load_site(site_id).site.location
+    except Exception:
+        return "lund"
+    return loc if loc in weather.LOCATIONS else "lund"
+
 
 def automate(site_id: str, date: str, tariff_id: str | None = None, overrides: dict | None = None,
              temp_c: float | None = None, cold_morning: bool = False) -> dict:
@@ -62,7 +77,7 @@ def automate(site_id: str, date: str, tariff_id: str | None = None, overrides: d
     if cold_morning and temp_c is None:
         try:
             from . import weather
-            wf = weather.demo_forecast(date, cold_morning=True)
+            wf = weather.demo_forecast(date, cold_morning=True, location=site_location(site_id))
             temp_c, ambient, weather_note = float(wf["morning_temp_c"]), list(wf["ambient"]), wf.get("note")
         except Exception:
             temp_c = -10.0

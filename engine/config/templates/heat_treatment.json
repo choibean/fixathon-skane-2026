@@ -1,0 +1,186 @@
+{
+  "id": "heat_treatment",
+  "name": "Heat treatment (Malmö)",
+  "_concept": "Core niche demo site: machine split MODELLED, total load = REAL open meter day (see the site file). Written by scripts/make_niche_sites.py.",
+  "sector": "metal",
+  "price_zone": "SE4",
+  "shift": {
+    "start_slot": 24,
+    "end_slot": 92,
+    "label": "06:00-23:00"
+  },
+  "production_days": "weekdays",
+  "default_tariff": "kraftringen",
+  "default_subscribed_kw": 900,
+  "default_submeters": [],
+  "slot_minutes": 15,
+  "precedence": [],
+  "assets": [
+    {
+      "id": "temper1",
+      "name": "Tempering furnace 1",
+      "category": "production",
+      "flex_class": "shiftable",
+      "rated_kw": 120,
+      "startup_kw": 160,
+      "startup_slots": 2,
+      "duty_cycle": 1.0,
+      "has_submeter": false,
+      "shiftable": {
+        "earliest_start_slot": 0,
+        "latest_start_slot": 60,
+        "run_slots": 32,
+        "must_finish_by_slot": 96,
+        "timer_capable": true
+      },
+      "_why": "Tempering batches can run at night."
+    },
+    {
+      "id": "temper2",
+      "name": "Tempering furnace 2",
+      "category": "production",
+      "flex_class": "shiftable",
+      "rated_kw": 120,
+      "startup_kw": 160,
+      "startup_slots": 2,
+      "duty_cycle": 1.0,
+      "has_submeter": false,
+      "shiftable": {
+        "earliest_start_slot": 0,
+        "latest_start_slot": 60,
+        "run_slots": 32,
+        "must_finish_by_slot": 96,
+        "timer_capable": true
+      },
+      "_why": "As furnace 1."
+    },
+    {
+      "id": "washer",
+      "name": "Parts washer",
+      "category": "production",
+      "flex_class": "shiftable",
+      "rated_kw": 60,
+      "startup_kw": 60,
+      "startup_slots": 1,
+      "duty_cycle": 1.0,
+      "has_submeter": false,
+      "shiftable": {
+        "earliest_start_slot": 16,
+        "latest_start_slot": 60,
+        "run_slots": 12,
+        "must_finish_by_slot": 92,
+        "timer_capable": true
+      },
+      "_why": "Washing before hardening: any time in the shift."
+    },
+    {
+      "id": "quench",
+      "name": "Quench oil heater",
+      "category": "utility",
+      "flex_class": "storable",
+      "rated_kw": 80,
+      "startup_kw": 80,
+      "startup_slots": 1,
+      "duty_cycle": 1.0,
+      "has_submeter": false,
+      "storable": {
+        "unit": "kWh",
+        "capacity_kwh": 240,
+        "state_min": 0.0,
+        "state_max": 240,
+        "state_init": 0.0,
+        "state_target_end": 240,
+        "charge_rate_per_slot": 20.0,
+        "loss_rate_per_slot": 0.0,
+        "ambient_sensitivity": 0.0,
+        "allowed_slots": [
+          0,
+          95
+        ],
+        "charge_direction": "heating",
+        "daily_energy_kwh": 240
+      },
+      "_why": "Oil holds its heat: warm it before the shift."
+    },
+    {
+      "id": "cooling",
+      "name": "Cooling tower fans",
+      "category": "utility",
+      "flex_class": "interruptible",
+      "rated_kw": 50,
+      "startup_kw": 50,
+      "startup_slots": 1,
+      "duty_cycle": 1.0,
+      "has_submeter": false,
+      "interruptible": {
+        "active_window": [
+          28,
+          92
+        ],
+        "curtailed_kw": 20,
+        "max_pause_slots": 2,
+        "min_uptime_slots": 4,
+        "max_curtailments_per_day": 3
+      },
+      "_why": "Water circuit has inertia: fans slow 30 min."
+    },
+    {
+      "id": "endo",
+      "name": "Endothermic gas generator",
+      "category": "utility",
+      "flex_class": "fixed",
+      "rated_kw": 40,
+      "startup_kw": 40,
+      "startup_slots": 1,
+      "duty_cycle": 1.0,
+      "has_submeter": false,
+      "fixed": {
+        "active_window": [
+          0,
+          96
+        ],
+        "idle_kw": 0.0
+      }
+    },
+    {
+      "id": "comp",
+      "name": "Compressors",
+      "category": "utility",
+      "flex_class": "fixed",
+      "rated_kw": 30,
+      "startup_kw": 30,
+      "startup_slots": 1,
+      "duty_cycle": 1.0,
+      "has_submeter": false,
+      "fixed": {
+        "active_window": [
+          24,
+          92
+        ],
+        "idle_kw": 5.0
+      }
+    },
+    {
+      "id": "other",
+      "name": "Other loads (from the meter)",
+      "category": "building",
+      "flex_class": "interruptible",
+      "rated_kw": 886.1,
+      "startup_kw": 886.1,
+      "startup_slots": 1,
+      "duty_cycle": 1.0,
+      "has_submeter": false,
+      "interruptible": {
+        "active_window": [
+          0,
+          96
+        ],
+        "curtailed_kw": 886.1,
+        "max_pause_slots": 1,
+        "min_uptime_slots": 4,
+        "max_curtailments_per_day": 0
+      },
+      "_why": "Everything on the real meter that the listed machines do not explain. Never moved."
+    }
+  ]
+}

@@ -11,6 +11,7 @@
 from __future__ import annotations
 
 import copy
+from functools import lru_cache
 from datetime import date as Date
 
 import numpy as np
@@ -32,7 +33,8 @@ def todays_routine(sm: SiteModel, template: dict | None = None) -> dict:
     template = template or sm.template
     base = baseline.simulate(template)
     routine = getattr(sm.site, "routine", None) or {}
-    if not routine:
+    meter = getattr(sm.site, "meter", None)
+    if not routine and not meter:
         return base
     curves = {k: list(v) for k, v in base["asset_curves"].items()}
     starts = dict(base["starts"])
@@ -52,7 +54,29 @@ def todays_routine(sm: SiteModel, template: dict | None = None) -> dict:
                 if left <= 1e-9:
                     break
             curves[aid] = c.tolist()
+    if meter and "other" in curves:
+        # The real meter day minus what the listed machines explain on a normal day = "other loads"
+        # (never moved). Weather extras (a cold morning's heating) then come on top of the real day.
+        real = real_meter_day(meter["source"], meter["site"], meter["day"])
+        normal = curves if template is sm.template else todays_routine(sm, sm.template)["asset_curves"]
+        machines = np.sum([np.asarray(c) for k, c in normal.items() if k != "other"], axis=0)
+        curves["other"] = np.clip(real - machines, 0.0, None).round(2).tolist()
     return baseline.make_schedule(template, curves, starts)
+
+
+@lru_cache(maxsize=16)
+def _real_day(source: str, site: str, day: str) -> tuple:
+    from .meter_data import get_source
+    kw = get_source(source).load(site).loc[day]["kw"]
+    hourly = np.asarray(kw.values, float)[:24]
+    if len(hourly) < 24 or np.isnan(hourly).any():
+        raise ValueError(f"Meter day {day} of {source}:{site} is incomplete")
+    return tuple(np.repeat(hourly, 4))
+
+
+def real_meter_day(source: str, site: str, day: str) -> np.ndarray:
+    """96 quarter-hour kW values of a real meter day (hourly data repeated)."""
+    return np.asarray(_real_day(source, site, day))
 
 
 # --------------------------------------------------------------------------- pinning
@@ -152,7 +176,7 @@ def plan_site(sm: SiteModel, date: str, tariff_id: str | None = None, billing_st
         fc = forecaster.forecast(template, routine, risk_state, n=200)
         forecast = {"p_new_peak": fc["p_new_monthly_peak"], "p_day": float(max(fc["p_new_monthly_peak"])),
                     "p50": fc["p50"], "p10": fc["p10"], "p90": fc["p90"], "peak_hour": fc["highest_risk_hour"],
-                    "source": "scenario forecast on today's routine (template site, synthetic)"}
+                    "source": "scenario forecast on today's routine (" + ("real meter day of a comparable factory, machine split modelled" if getattr(sm.site, "meter", None) else "template site, synthetic") + ")"}
     w = risk_weight(forecast["p_day"])
     # Never plan a higher peak than today's routine: the optimizer's overuse term becomes a
     # steep soft cap at the routine's hourly peak (planning only; bills use the real tariff).

@@ -55,7 +55,7 @@ export function Outlook({ extras }: { extras?: Extras }) {
   if (!Array.isArray(days) || !days.length) return null;
   return (
     <Card className="py-4"><CardContent className="space-y-2">
-      <div className="text-sm font-semibold">7-day outlook <span className="font-normal text-muted-foreground">· weather (SMHI, cached) and peak risk</span></div>
+      <div className="text-sm font-semibold">7-day outlook <span className="font-normal text-muted-foreground">· weather (SMHI, cached{o?.location ? `, ${String(o.location)}` : ''}) and peak risk</span></div>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-7">
         {days.slice(0, 7).map((d, i) => {
           const risk = String(d.risk ?? d.risk_level ?? '');
@@ -71,8 +71,8 @@ export function Outlook({ extras }: { extras?: Extras }) {
           );
         })}
       </div>
-      {(() => { const live = o?.live_lund as { headline?: string | null } | null | undefined;
-        return live?.headline ? <p className="text-xs"><b>Live SMHI, Lund:</b> {live.headline}</p> : null; })()}
+      {(() => { const live = (o?.live ?? o?.live_lund) as { headline?: string | null } | null | undefined;
+        return live?.headline ? <p className="text-xs"><b>Live SMHI, {String(o?.location ?? 'Lund')}:</b> {live.headline}</p> : null; })()}
       <p className="text-[11px] text-muted-foreground">{String(o?.source ?? '')}</p>
     </CardContent></Card>
   );

@@ -102,6 +102,8 @@ class Site(BaseModel):
     rules: list[Rule] = []
     approval: ApprovalPolicy = ApprovalPolicy()
     routine: dict[str, str] = {}   # today's start times without us (the counterfactual), "HH:MM"
+    location: str = "lund"          # weather (SMHI) for this site
+    meter: dict | None = None       # real meter day: {"source", "site", "day", "label"}; fills asset "other"
 
 
 class SiteModel:

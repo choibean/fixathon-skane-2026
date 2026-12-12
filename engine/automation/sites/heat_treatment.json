@@ -1,0 +1,68 @@
+{
+  "id": "heat_treatment",
+  "name": "Heat treatment (Malmö)",
+  "template_id": "heat_treatment",
+  "tariff_id": "kraftringen",
+  "location": "malmo",
+  "meter": {
+    "source": "sintef",
+    "site": "r1v0.415b7",
+    "day": "2021-12-08",
+    "label": "real meter day of a comparable factory (SINTEF/CINELDI, Norway, CC BY 4.0, Wed 8 Dec 2021)"
+  },
+  "loads": {
+    "temper1": {
+      "control": "timer",
+      "group": "process"
+    },
+    "temper2": {
+      "control": "timer",
+      "group": "process"
+    },
+    "washer": {
+      "control": "timer",
+      "group": "process"
+    },
+    "quench": {
+      "control": "bms",
+      "group": "process"
+    },
+    "cooling": {
+      "control": "bms",
+      "group": "process"
+    },
+    "endo": {
+      "control": "manual",
+      "group": "process",
+      "critical": true
+    },
+    "comp": {
+      "control": "manual",
+      "group": "process"
+    },
+    "other": {
+      "critical": true,
+      "control": "manual",
+      "group": "other",
+      "note": "The rest of the real meter: never moved"
+    }
+  },
+  "rules": [
+    {
+      "kind": "max_pause_minutes",
+      "asset_id": "cooling",
+      "minutes": 30,
+      "text": "Cooling tower fans slow at most 30 min"
+    }
+  ],
+  "routine": {
+    "temper1": "07:00",
+    "temper2": "07:00",
+    "washer": "07:00",
+    "quench": "06:00"
+  },
+  "approval": {
+    "max_shift_minutes": 480,
+    "contact": "Plant manager (SMS)"
+  }
+}

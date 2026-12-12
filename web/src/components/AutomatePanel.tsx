@@ -100,10 +100,11 @@ async function post<T>(path: string, body?: unknown): Promise<T> {
   return r.json() as Promise<T>;
 }
 
+// Core niches: total load = a real open meter day of a comparable factory; machine split modelled.
 const SITES = [
-  { id: 'plastics_factory', label: 'Plastics factory' },
-  { id: 'cold_storage', label: 'Cold storage / food' },
-  { id: 'commercial_bakery', label: 'Bakery' },
+  { id: 'injection_moulding', label: 'Injection moulding · Helsingborg' },
+  { id: 'heat_treatment', label: 'Heat treatment · Malmö' },
+  { id: 'industrial_laundry', label: 'Industrial laundry · Kristianstad' },
 ];
 const TARIFFS = [{ id: 'kraftringen', label: 'Kraftringen' }, { id: 'oresundskraft', label: 'Öresundskraft' }, { id: 'kalmar', label: 'Kalmar Energi' }];
 const DATES = Array.from({ length: 11 }, (_, i) => `2026-12-${String(i + 1).padStart(2, '0')}`);
@@ -183,7 +184,7 @@ function Stat({ label, value, sub, strong }: { label: string; value: string; sub
 
 // ---------------------------------------------------------------- panel
 export default function AutomatePanel() {
-  const [site, setSite] = useState(() => { const q = new URLSearchParams(window.location.search).get('site'); return SITES.some(s => s.id === q) ? q as string : 'plastics_factory'; });
+  const [site, setSite] = useState(() => { const q = new URLSearchParams(window.location.search).get('site'); return SITES.some(s => s.id === q) ? q as string : 'injection_moulding'; });
   const [tariff, setTariff] = useState('kraftringen');
   const [date, setDate] = useState('2026-12-09');
   const [cold, setCold] = useState(false);
@@ -233,7 +234,7 @@ export default function AutomatePanel() {
           <select className={selectCls} value={date} onChange={e => setDate(e.target.value)}>{DATES.map(d => <option key={d}>{d}</option>)}</select></label>
         <Button variant={cold ? 'default' : 'outline'} onClick={() => setCold(c => !c)} aria-pressed={cold}><Snowflake />{cold ? 'Cold morning' : 'Normal day'}</Button>
         <Button onClick={() => void run()} disabled={busy}><Zap />{busy ? 'Planning…' : 'Plan tomorrow'}</Button>
-        <span className="ml-auto text-xs text-muted-foreground">Demo sites are synthetic · real SE4 prices · <b>the operator carries out the tasks</b>; nothing is switched remotely</span>
+        <span className="ml-auto text-xs text-muted-foreground">Real meter data from a comparable factory (SINTEF, Norway); machine split modelled · real SE4 prices · <b>the operator carries out the tasks</b>; nothing is switched remotely</span>
       </CardContent></Card>
 
       <Ladder extras={extras} />
@@ -251,7 +252,7 @@ export default function AutomatePanel() {
                 {highRisk.length ? <>High risk of a new monthly peak at <b>{highRisk.map(hh).join(', ')}</b>.</> : 'No hour above 50 % risk.'}{' '}
                 Day risk {Math.round(result.forecast.p_day * 100)} %{result.temp_c != null && <> · forecast {result.temp_c} °C</>}.
               </p>
-              <p className="text-[11px] text-muted-foreground">Scenario forecast on today's routine (synthetic site). On real meters: gradient-boosting model, see "Real data".</p>
+              <p className="text-[11px] text-muted-foreground">Scenario forecast on today's routine (real meter day, machine split modelled). On a customer's full meter history: gradient-boosting model, see "Real data".</p>
             </CardContent></Card>
             {/* (b) load */}
             <Card><CardHeader className="flex-row items-baseline justify-between"><CardTitle>2 · Today's routine vs tonight's plan</CardTitle>

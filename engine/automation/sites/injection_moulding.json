@@ -1,0 +1,84 @@
+{
+  "id": "injection_moulding",
+  "name": "Injection moulding (Helsingborg)",
+  "template_id": "injection_moulding",
+  "tariff_id": "kraftringen",
+  "location": "helsingborg",
+  "meter": {
+    "source": "sintef",
+    "site": "r1v0.23b3",
+    "day": "2021-12-08",
+    "label": "real meter day of a comparable factory (SINTEF/CINELDI, Norway, CC BY 4.0, Wed 8 Dec 2021)"
+  },
+  "loads": {
+    "heat": {
+      "control": "bms",
+      "group": "process"
+    },
+    "imm1": {
+      "control": "timer",
+      "group": "process"
+    },
+    "imm2": {
+      "control": "timer",
+      "group": "process"
+    },
+    "imm3": {
+      "control": "timer",
+      "group": "process",
+      "critical": true
+    },
+    "imm4": {
+      "control": "timer",
+      "group": "process"
+    },
+    "dryer": {
+      "control": "timer",
+      "group": "process"
+    },
+    "grind": {
+      "control": "manual",
+      "group": "process"
+    },
+    "chill": {
+      "control": "bms",
+      "group": "process"
+    },
+    "comp": {
+      "control": "manual",
+      "group": "process"
+    },
+    "other": {
+      "critical": true,
+      "control": "manual",
+      "group": "other",
+      "note": "The rest of the real meter: never moved"
+    }
+  },
+  "rules": [
+    {
+      "kind": "never_touch",
+      "asset_id": "imm3",
+      "text": "Injection moulder 3 (customer order) is never touched"
+    },
+    {
+      "kind": "max_pause_minutes",
+      "asset_id": "chill",
+      "minutes": 30,
+      "text": "Process chiller pauses at most 30 min"
+    }
+  ],
+  "routine": {
+    "heat": "05:00",
+    "imm1": "06:00",
+    "imm2": "06:30",
+    "imm3": "07:00",
+    "imm4": "07:30",
+    "dryer": "10:00",
+    "grind": "13:00"
+  },
+  "approval": {
+    "max_shift_minutes": 90,
+    "contact": "Production manager (SMS)"
+  }
+}

@@ -115,16 +115,19 @@ def extras(site_id: str = "plastics_factory", tariff_id: str = "kraftringen", da
 
     def outlook():
         from . import weather as w
-        fc = w.demo_week_forecast(start=date, cold_dates=(date,) if cold_morning else ())
+        loc = service.site_location(site_id)
+        fc = w.demo_week_forecast(start=date, cold_dates=(date,) if cold_morning else (), location=loc)
         days = [d for d in w.outlook(fc, tariff_id) if not d.get("partial_day")]
         live = None
         try:
-            ld = [d for d in w.outlook(w.get_forecast("lund"), tariff_id) if not d.get("partial_day")]
+            ld = [d for d in w.outlook(w.get_forecast(loc), tariff_id) if not d.get("partial_day")]
             risky = next((d for d in ld if d.get("risk") == "high"), None)
             live = {"days": ld, "headline": risky["advice"] if risky else None}
         except Exception:
             pass
-        return {"days": days, "source": "demo week (SMHI archive pattern)", "live_lund": live}
+        town = {"malmo": "Malmö"}.get(loc, loc.capitalize())
+        return {"days": days, "source": f"demo week (SMHI archive pattern, {town})", "location": town,
+                "live_lund": live, "live": live}
 
     def billed():
         from . import timing as t

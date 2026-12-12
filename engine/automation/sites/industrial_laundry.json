@@ -1,0 +1,70 @@
+{
+  "id": "industrial_laundry",
+  "name": "Industrial laundry (Kristianstad)",
+  "template_id": "industrial_laundry",
+  "tariff_id": "kraftringen",
+  "location": "kristianstad",
+  "meter": {
+    "source": "sintef",
+    "site": "r2v0.415b3",
+    "day": "2021-12-08",
+    "label": "real meter day of a comparable factory (SINTEF/CINELDI, Norway, CC BY 4.0, Wed 8 Dec 2021)"
+  },
+  "loads": {
+    "hotwater": {
+      "control": "bms",
+      "group": "process"
+    },
+    "tunnel": {
+      "control": "timer",
+      "group": "process"
+    },
+    "dryer1": {
+      "control": "timer",
+      "group": "process"
+    },
+    "dryer2": {
+      "control": "timer",
+      "group": "process"
+    },
+    "ironer": {
+      "control": "manual",
+      "group": "process"
+    },
+    "comp": {
+      "control": "manual",
+      "group": "process"
+    },
+    "lights": {
+      "control": "manual",
+      "group": "process",
+      "critical": true
+    },
+    "other": {
+      "critical": true,
+      "control": "manual",
+      "group": "other",
+      "note": "The rest of the real meter: never moved"
+    }
+  },
+  "rules": [
+    {
+      "kind": "ready_by",
+      "asset_id": "hotwater",
+      "time": "07:00",
+      "min_state": 200,
+      "text": "At least 200 kWh of hot water ready by 07:00"
+    }
+  ],
+  "routine": {
+    "hotwater": "07:00",
+    "tunnel": "07:00",
+    "dryer1": "07:00",
+    "dryer2": "13:00",
+    "ironer": "12:00"
+  },
+  "approval": {
+    "max_shift_minutes": 120,
+    "contact": "Laundry manager (SMS)"
+  }
+}
