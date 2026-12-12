@@ -1,5 +1,9 @@
 # Fixathon Skåne 2026 – Team 4, Energy & Sustainable Industry
 
+> **Where to build:** everything new goes in `engine/`, `api/` and `web/`, following [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md).
+> Older prototypes (`sim/`, `twins/`, `twin/`) are in [`archive/`](archive/README.md): reference only.
+
+
 Load shifting for small and medium manufacturers: read a factory's power use, predict tomorrow's peaks and prices, and tell the operator when to run each machine. No battery, no investment.
 
 ## Contents
@@ -23,6 +27,6 @@ Load shifting for small and medium manufacturers: read a factory's power use, pr
 
 ## Run
 ```
-python3 sim/simulate_factory.py
+python3 archive/sim/simulate_factory.py
 ```
 Assumptions (peak fee, subscribed power, overuse penalty, exchange rate) are at the top of the script and labelled. The factory and machines are simulated; the prices are real.
