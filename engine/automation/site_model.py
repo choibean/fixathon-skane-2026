@@ -101,6 +101,7 @@ class Site(BaseModel):
     loads: dict[str, Load]
     rules: list[Rule] = []
     approval: ApprovalPolicy = ApprovalPolicy()
+    routine: dict[str, str] = {}   # today's start times without us (the counterfactual), "HH:MM"
 
 
 class SiteModel:
@@ -137,6 +138,11 @@ class SiteModel:
                     raise ValueError(f"{r.asset_id}: ready_by level {r.min_state} outside physical range")
             if isinstance(r, MaxPause) and a["flex_class"] != "interruptible":
                 raise ValueError(f"max_pause_minutes needs a pausable load, {r.asset_id} is {a['flex_class']}")
+
+        for aid, hhmm in self.site.routine.items():
+            if aid not in self.assets or self.assets[aid]["flex_class"] not in ("shiftable", "storable"):
+                raise ValueError(f"routine: {aid} must be a shiftable or storable load")
+            slot_of(hhmm)
 
     # ----- queries ----------------------------------------------------
     def untouchable(self) -> set[str]:
