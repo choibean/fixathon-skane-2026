@@ -33,3 +33,13 @@ URL: https://zenodo.org/records/3899018 (Braeuer, KIT). 15-min average kW, 20 pl
 - **When monthly billing peaks happen (288 plant-months): 70% at 09–15, 19% at 06–09, 8% at 15–21, 2% night. 88% on weekdays.** So the peak is usually mid-morning/midday, not shift start. Same pattern as CoSSMic site 3.
 - Conservative room to shave (month's top day minus its 5th-highest day): median 8 kW = 6% of peak (range 3–15%). Median plant ≈ 13k kr/yr at Kraftringen's ~1,620 kr/kW/yr. Bigger plants: 20–120 kW.
 - Caveat: this metric only counts "avoid the one bad day". It ignores flattening the peak hour inside every day (staggering, storable loads), which is what the optimizer does, so real potential is likely higher. Needs a per-plant re-schedule estimate, not done yet.
+
+## Findings, SINTEF/CINELDI Norwegian industrial customers (Zenodo 7763891, CC BY 4.0)
+URL: https://zenodo.org/records/7763891. 45 anonymised grid customers in an industrial area (Øra, Fredrikstad, Norgesnett), hourly kWh, Mar 2019 – Mar 2022 (3 years). Sectors not named. Local copy: `data/raw/open_factory/sintef_norway/`.
+- 18 of 45 in our range (50 kW–2 MW), median peak 141 kW; 15 look like day-shift workplaces (daytime load > 1.5× night).
+- **Monthly billing peaks (610 customer-months): 70% at 09–15, 20% at 15–21, only 5% at 06–09.** 94% on weekdays.
+- Conservative shave (month's top day minus 5th day): median 7 kW = 5% of peak.
+- Nordic, so climate and working hours match Sweden best of all open sets.
+
+## Cross-check: three independent real sources agree
+Germany (CoSSMic site 3, KIT 50 plants) and Norway (SINTEF 45 customers): the hour that sets the monthly bill is mostly **09:00–15:00 on weekdays**, not shift start. Pitch line: "Your bill is set by the few hours when your machines overlap."
