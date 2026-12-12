@@ -1,0 +1,209 @@
+{
+  "id": "cold_storage",
+  "name": "Cold Storage",
+  "assets": [
+    {
+      "id": "freezer",
+      "name": "Deep Freezer Hall",
+      "category": "storage",
+      "flex_class": "storable",
+      "rated_kw": 55,
+      "startup_kw": 55,
+      "startup_slots": 0,
+      "duty_cycle": 1,
+      "has_submeter": false,
+      "storable": {
+        "unit": "\u00b0C",
+        "capacity_kwh": 330,
+        "state_min": -22,
+        "state_max": -18,
+        "state_init": -20,
+        "state_target_end": -20,
+        "charge_rate_per_slot": -0.2,
+        "loss_rate_per_slot": 0.05,
+        "ambient_sensitivity": 0,
+        "allowed_slots": [
+          0,
+          95
+        ],
+        "charge_direction": "cooling",
+        "daily_energy_kwh": 330
+      }
+    },
+    {
+      "id": "chilled",
+      "name": "Chilled Produce Hall",
+      "category": "storage",
+      "flex_class": "storable",
+      "rated_kw": 35,
+      "startup_kw": 35,
+      "startup_slots": 0,
+      "duty_cycle": 1,
+      "has_submeter": false,
+      "storable": {
+        "unit": "\u00b0C",
+        "capacity_kwh": 210,
+        "state_min": 2,
+        "state_max": 4,
+        "state_init": 3,
+        "state_target_end": 3,
+        "charge_rate_per_slot": -0.2,
+        "loss_rate_per_slot": 0.05,
+        "ambient_sensitivity": 0,
+        "allowed_slots": [
+          0,
+          95
+        ],
+        "charge_direction": "cooling",
+        "daily_energy_kwh": 210
+      }
+    },
+    {
+      "id": "forklift",
+      "name": "Forklift Fleet Chargers",
+      "category": "storage",
+      "flex_class": "storable",
+      "rated_kw": 24,
+      "startup_kw": 24,
+      "startup_slots": 0,
+      "duty_cycle": 1,
+      "has_submeter": false,
+      "storable": {
+        "unit": "kWh",
+        "capacity_kwh": 120,
+        "state_min": 0,
+        "state_max": 120,
+        "state_init": 0,
+        "state_target_end": 120,
+        "charge_rate_per_slot": 6.0,
+        "loss_rate_per_slot": 0,
+        "ambient_sensitivity": 0,
+        "allowed_slots": [
+          0,
+          23
+        ],
+        "charge_direction": "energy",
+        "daily_energy_kwh": 120
+      }
+    },
+    {
+      "id": "vans",
+      "name": "EV Delivery Vans",
+      "category": "storage",
+      "flex_class": "storable",
+      "rated_kw": 22,
+      "startup_kw": 22,
+      "startup_slots": 0,
+      "duty_cycle": 1,
+      "has_submeter": false,
+      "storable": {
+        "unit": "kWh",
+        "capacity_kwh": 88,
+        "state_min": 0,
+        "state_max": 88,
+        "state_init": 0,
+        "state_target_end": 88,
+        "charge_rate_per_slot": 5.5,
+        "loss_rate_per_slot": 0,
+        "ambient_sensitivity": 0,
+        "allowed_slots": [
+          0,
+          25
+        ],
+        "charge_direction": "energy",
+        "daily_energy_kwh": 88
+      }
+    },
+    {
+      "id": "defrost_a",
+      "name": "Electric Defrost Cycle A",
+      "category": "production",
+      "flex_class": "shiftable",
+      "rated_kw": 28,
+      "startup_kw": 28,
+      "startup_slots": 0,
+      "duty_cycle": 1,
+      "has_submeter": false,
+      "shiftable": {
+        "earliest_start_slot": 0,
+        "latest_start_slot": 92,
+        "run_slots": 3,
+        "must_finish_by_slot": 96,
+        "timer_capable": true,
+        "baseline_start_slot": 32
+      }
+    },
+    {
+      "id": "defrost_b",
+      "name": "Electric Defrost Cycle B",
+      "category": "production",
+      "flex_class": "shiftable",
+      "rated_kw": 28,
+      "startup_kw": 28,
+      "startup_slots": 0,
+      "duty_cycle": 1,
+      "has_submeter": false,
+      "shiftable": {
+        "earliest_start_slot": 0,
+        "latest_start_slot": 92,
+        "run_slots": 3,
+        "must_finish_by_slot": 96,
+        "timer_capable": true,
+        "baseline_start_slot": 56
+      }
+    },
+    {
+      "id": "dock",
+      "name": "Dock Air Curtains & Condensers",
+      "category": "support",
+      "flex_class": "interruptible",
+      "rated_kw": 18,
+      "startup_kw": 18,
+      "startup_slots": 0,
+      "duty_cycle": 1,
+      "has_submeter": false,
+      "interruptible": {
+        "active_window": [
+          0,
+          96
+        ],
+        "curtailed_kw": 6,
+        "max_pause_slots": 2,
+        "min_uptime_slots": 4,
+        "max_curtailments_per_day": 3
+      }
+    },
+    {
+      "id": "controls",
+      "name": "Warehouse Controls & Lighting",
+      "category": "fixed",
+      "flex_class": "fixed",
+      "rated_kw": 12,
+      "startup_kw": 12,
+      "startup_slots": 0,
+      "duty_cycle": 1,
+      "has_submeter": false,
+      "fixed": {
+        "active_window": [
+          0,
+          96
+        ],
+        "idle_kw": 12
+      }
+    }
+  ],
+  "precedence": [
+    {
+      "predecessor_id": "defrost_a",
+      "successor_id": "defrost_b",
+      "min_lead_slots": 4,
+      "kind": "non_overlap",
+      "description": "defrost_a non_overlap defrost_b"
+    }
+  ],
+  "default_submeters": [
+    "freezer"
+  ],
+  "default_subscribed_kw": 170,
+  "baseline_start_slot": 32
+}

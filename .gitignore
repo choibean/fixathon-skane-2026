@@ -12,3 +12,10 @@ data/goldenspike/
 data/customer/
 !data/raw/grid_stress/
 !data/raw/rebase/
+
+# Local development
+.venv/
+web/node_modules/
+web/dist/
+.pytest_cache/
+web/*.tsbuildinfo

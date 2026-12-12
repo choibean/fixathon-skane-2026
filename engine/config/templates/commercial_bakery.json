@@ -1,0 +1,225 @@
+{
+  "id": "commercial_bakery",
+  "name": "Commercial Bakery",
+  "assets": [
+    {
+      "id": "oven1",
+      "name": "Deck Oven 1",
+      "category": "production",
+      "flex_class": "shiftable",
+      "rated_kw": 16,
+      "startup_kw": 32,
+      "startup_slots": 3,
+      "duty_cycle": 1,
+      "has_submeter": false,
+      "shiftable": {
+        "earliest_start_slot": 16,
+        "latest_start_slot": 17,
+        "run_slots": 40,
+        "must_finish_by_slot": 96,
+        "timer_capable": true,
+        "baseline_start_slot": 17
+      }
+    },
+    {
+      "id": "oven2",
+      "name": "Deck Oven 2",
+      "category": "production",
+      "flex_class": "shiftable",
+      "rated_kw": 16,
+      "startup_kw": 32,
+      "startup_slots": 3,
+      "duty_cycle": 1,
+      "has_submeter": false,
+      "shiftable": {
+        "earliest_start_slot": 16,
+        "latest_start_slot": 17,
+        "run_slots": 40,
+        "must_finish_by_slot": 96,
+        "timer_capable": true,
+        "baseline_start_slot": 17
+      }
+    },
+    {
+      "id": "oven3",
+      "name": "Rack Oven 3",
+      "category": "production",
+      "flex_class": "shiftable",
+      "rated_kw": 20,
+      "startup_kw": 38,
+      "startup_slots": 3,
+      "duty_cycle": 1,
+      "has_submeter": false,
+      "shiftable": {
+        "earliest_start_slot": 17,
+        "latest_start_slot": 19,
+        "run_slots": 40,
+        "must_finish_by_slot": 96,
+        "timer_capable": true,
+        "baseline_start_slot": 19
+      }
+    },
+    {
+      "id": "mixer1",
+      "name": "Spiral Mixer",
+      "category": "production",
+      "flex_class": "shiftable",
+      "rated_kw": 14,
+      "startup_kw": 14,
+      "startup_slots": 0,
+      "duty_cycle": 1,
+      "has_submeter": false,
+      "shiftable": {
+        "earliest_start_slot": 13,
+        "latest_start_slot": 16,
+        "run_slots": 8,
+        "must_finish_by_slot": 96,
+        "timer_capable": true,
+        "baseline_start_slot": 16
+      }
+    },
+    {
+      "id": "proofer",
+      "name": "Proofing Cabinet",
+      "category": "production",
+      "flex_class": "shiftable",
+      "rated_kw": 12,
+      "startup_kw": 12,
+      "startup_slots": 0,
+      "duty_cycle": 1,
+      "has_submeter": false,
+      "shiftable": {
+        "earliest_start_slot": 12,
+        "latest_start_slot": 16,
+        "run_slots": 20,
+        "must_finish_by_slot": 96,
+        "timer_capable": true,
+        "baseline_start_slot": 16
+      }
+    },
+    {
+      "id": "cold",
+      "name": "Cold Room",
+      "category": "storage",
+      "flex_class": "storable",
+      "rated_kw": 18,
+      "startup_kw": 18,
+      "startup_slots": 0,
+      "duty_cycle": 1,
+      "has_submeter": false,
+      "storable": {
+        "unit": "\u00b0C",
+        "capacity_kwh": 108,
+        "state_min": 2,
+        "state_max": 4,
+        "state_init": 3,
+        "state_target_end": 3,
+        "charge_rate_per_slot": -0.2,
+        "loss_rate_per_slot": 0.05,
+        "ambient_sensitivity": 0,
+        "allowed_slots": [
+          0,
+          95
+        ],
+        "charge_direction": "cooling",
+        "daily_energy_kwh": 108
+      }
+    },
+    {
+      "id": "water",
+      "name": "Hot Water Tank",
+      "category": "storage",
+      "flex_class": "storable",
+      "rated_kw": 15,
+      "startup_kw": 15,
+      "startup_slots": 0,
+      "duty_cycle": 1,
+      "has_submeter": false,
+      "storable": {
+        "unit": "kWh",
+        "capacity_kwh": 60,
+        "state_min": 0,
+        "state_max": 60,
+        "state_init": 0,
+        "state_target_end": 60,
+        "charge_rate_per_slot": 3.75,
+        "loss_rate_per_slot": 0,
+        "ambient_sensitivity": 0,
+        "allowed_slots": [
+          0,
+          95
+        ],
+        "charge_direction": "energy",
+        "daily_energy_kwh": 60
+      }
+    },
+    {
+      "id": "hvac",
+      "name": "Bakery Exhaust & HVAC",
+      "category": "support",
+      "flex_class": "interruptible",
+      "rated_kw": 14,
+      "startup_kw": 14,
+      "startup_slots": 0,
+      "duty_cycle": 1,
+      "has_submeter": false,
+      "interruptible": {
+        "active_window": [
+          12,
+          60
+        ],
+        "curtailed_kw": 6,
+        "max_pause_slots": 2,
+        "min_uptime_slots": 4,
+        "max_curtailments_per_day": 3
+      }
+    },
+    {
+      "id": "lights",
+      "name": "Packaging & Shop Lighting",
+      "category": "fixed",
+      "flex_class": "fixed",
+      "rated_kw": 6,
+      "startup_kw": 6,
+      "startup_slots": 0,
+      "duty_cycle": 1,
+      "has_submeter": false,
+      "fixed": {
+        "active_window": [
+          20,
+          68
+        ],
+        "idle_kw": 0
+      }
+    }
+  ],
+  "precedence": [
+    {
+      "predecessor_id": "mixer1",
+      "successor_id": "oven1",
+      "min_lead_slots": 1,
+      "kind": "lead",
+      "description": "mixer1 lead oven1"
+    },
+    {
+      "predecessor_id": "mixer1",
+      "successor_id": "oven2",
+      "min_lead_slots": 1,
+      "kind": "lead",
+      "description": "mixer1 lead oven2"
+    },
+    {
+      "predecessor_id": "proofer",
+      "successor_id": "oven1",
+      "min_lead_slots": 1,
+      "kind": "lead",
+      "description": "proofer lead oven1"
+    }
+  ],
+  "default_submeters": [
+    "oven1",
+    "cold"
+  ],
+  "default_subscribed_kw": 130,
+  "baseline_start_slot": 12
+}

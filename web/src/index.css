@@ -1,0 +1,68 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+/* Light and dark follow the system setting. Text colours meet WCAG AA on their surfaces. */
+:root {
+  color-scheme: light dark;
+  --radius: 0.5rem;
+  --background: #f5f5f7; --foreground: #1d1d1f;
+  --card: #ffffff; --card-foreground: #1d1d1f;
+  --popover: #ffffff; --popover-foreground: #1d1d1f;
+  --primary: #0066cc; --primary-foreground: #ffffff;
+  --secondary: #e8e8ed; --secondary-foreground: #1d1d1f;
+  --muted: #e8e8ed; --muted-foreground: #5c5c61;
+  --accent: #eeeef2; --accent-foreground: #1d1d1f;
+  --destructive: #c4001a; --success: #16702e; --warning: #8a4b00;
+  --border: #e2e2e7; --input: #86868b; --ring: #0071e3;
+  --teal: #00809d; --orange: #c96a00; --neutral: #86868b;
+  --series-1: #0071e3; --series-2: #34a853; --series-3: #e08600; --series-4: #8e5bd9; --series-5: #e0445a; --series-6: #00a0b0;
+  --series-7: #7a9a1e; --series-8: #d4548f; --series-9: #5856d6; --series-10: #b59a00; --series-11: #9a6b4b; --series-12: #5f8a80; --series-13: #2f5d9b; --series-14: #a23b3b;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #000000; --foreground: #f5f5f7;
+    --card: #1c1c1e; --card-foreground: #f5f5f7;
+    --popover: #2c2c2e; --popover-foreground: #f5f5f7;
+    --primary: #409cff; --primary-foreground: #001a36;
+    --secondary: #2c2c2e; --secondary-foreground: #f5f5f7;
+    --muted: #2c2c2e; --muted-foreground: #aeaeb4;
+    --accent: #3a3a3c; --accent-foreground: #f5f5f7;
+    --destructive: #ff6961; --success: #30d158; --warning: #ffb340;
+    --border: #38383a; --input: #76767c; --ring: #409cff;
+    --teal: #40c8e0; --orange: #ffa033; --neutral: #98989d;
+  }
+}
+
+@theme inline {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Inter', 'Segoe UI', Roboto, sans-serif;
+  --color-background: var(--background); --color-foreground: var(--foreground);
+  --color-card: var(--card); --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover); --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary); --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary); --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted); --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent); --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive); --color-success: var(--success); --color-warning: var(--warning);
+  --color-border: var(--border); --color-input: var(--input); --color-ring: var(--ring);
+  --color-teal: var(--teal); --color-orange: var(--orange); --color-neutral: var(--neutral);
+  --radius-sm: calc(var(--radius) - 4px); --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius); --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* Charts draw in from the left, the direction the day runs. */
+@theme { --animate-wipe: wipe 1s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+@layer base {
+  * { border-color: var(--border); }
+  body { background: var(--background); color: var(--foreground); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; min-width: 320px; }
+  h1, h2, h3 { text-wrap: balance; }
+  button:not(:disabled), [role='switch'], summary { cursor: pointer; }
+}
+
+/* Unlayered so it wins over component `outline-none` utilities. */
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; animation-delay: 0s !important; transition-delay: 0s !important; }
+}

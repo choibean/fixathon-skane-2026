@@ -217,7 +217,7 @@
         "state_init": 65.0,
         "state_target_end": 65.0,
         "charge_rate_per_slot": 1.25,
-        "loss_rate_per_slot": -0.21,
+        "loss_rate_per_slot": -0.2083,
         "ambient_sensitivity": 0.0,
         "allowed_slots": [
           0,

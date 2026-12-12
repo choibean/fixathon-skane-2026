@@ -1,0 +1,76 @@
+[
+  {
+    "id": "kraftringen",
+    "name": "Kraftringen N\u00e4t",
+    "subscription_per_kw_month": 110,
+    "power_fee": 60,
+    "window": [
+      7,
+      21
+    ],
+    "top_k": 3,
+    "winter_months": [
+      11,
+      12,
+      1,
+      2,
+      3
+    ],
+    "transfer_base": 0.07,
+    "transfer_spot": 0.05,
+    "overuse_per_kw_year": 0,
+    "subscription_model": "six_month_ratchet"
+  },
+  {
+    "id": "oresundskraft",
+    "name": "\u00d6resundskraft Eln\u00e4t",
+    "subscription_per_kw_month": 80.25,
+    "power_fee": 40.4,
+    "window": [
+      6,
+      22
+    ],
+    "top_k": 1,
+    "winter_months": [
+      11,
+      12,
+      1,
+      2,
+      3
+    ],
+    "transfer_base": 0.042,
+    "transfer_spot": 0.05,
+    "overuse_per_kw_year": 1926,
+    "winter_addon_per_kw_year": 270,
+    "subscription_model": "annual_max"
+  },
+  {
+    "id": "kalmar",
+    "name": "Kalmar Energi Eln\u00e4t",
+    "subscription_per_kw_month": 0,
+    "power_fee": 76.5,
+    "window": [
+      6,
+      20
+    ],
+    "top_k": 3,
+    "winter_months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "transfer_base": 0.0279,
+    "transfer_spot": 0.0747,
+    "overuse_per_kw_year": 0,
+    "subscription_model": "none"
+  }
+]
