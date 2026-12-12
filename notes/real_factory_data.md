@@ -98,3 +98,10 @@ Firms: 4,455 (Eurostat 2024, manufacturing 10–249) to 5,684 (SCB 2025, 10–19
 - MW: 4,455–5,684 × 11–23 kW ≈ **50–130 MW** nationally.
 - Not included: bill-check levers (subscription right-sizing, overuse, contract type, reactive power), spot-price shifting, night/weekend waste. So this is the peak-shifting part only.
 - Caveat: the 38 real companies are German/Norwegian; their size mix may not match Swedish SMEs.
+
+## Skåne total, from real-data savings (our estimate)
+Firms: ≈800 manufacturers 10–199 staff (≈597 + ≈201, SCB 2025 scaled by county share, estimate). Skåne is served by the three high-fee grid companies (Kraftringen, Öresundskraft, E.ON), so use their level: median firm ≈17k kr (10% movable) to ≈34k (20%); average firm ≈48–95k.
+- **Conservative (median firm): ≈14–27 MSEK/yr.**
+- **Average firm (incl. bigger sites): ≈38–76 MSEK/yr.**
+- **MW: ≈9–18 MW** (800 × 11–23 kW). Compare: E.ON's Skåne flex market asks for >70 MW (31 MSEK this winter) → we could cover ~13–26% of it; E.ON queue 1,000 MW.
+- Peak shifting only; bill-check levers, spot shifting and night waste not included.
