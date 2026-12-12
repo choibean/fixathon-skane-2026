@@ -95,3 +95,11 @@ Peaks + cheaper hours = from real data billed with Swedish tariffs. Full package
 | All qualified manufacturers (≥300 kW, day shift, kW tariff) | 400–700 / 8,000–15,000 | 20–50 / 400–1,050 | 40–70 MSEK / €72–255M |
 | All SME manufacturers (Eurostat 2024, 10–249 employees) | 4,455 / 311,000 | 50–130 / 3,400–7,200 | 60–420 MSEK / ~€0.4–2.6 bn |
 Skåne (~18% of Swedish manufacturers): ~2–5 MW (niches), 4–9 MW (qualified), 9–18 MW (all). At 20% adoption, EU niches ≈ 76–190 MW (Johan's analysis: 80–120 MW).
+
+### Per year: energy columns (estimate; ~10% of kWh moved, ~7% saved per site)
+| Scope | Peak lowered (all year) SE / EU | Energy moved per yr SE / EU | Energy saved per yr SE / EU |
+|---|---|---|---|
+| Three niches | 9–27 MW / 380–960 MW | 33–75 GWh / 1.5–2.7 TWh | 19–52 GWh / 0.8–1.9 TWh |
+| All qualified | 20–50 MW / 400–1,050 MW | 80–200 GWh / 1.6–3 TWh | 55–140 GWh / 1.1–2.1 TWh |
+| All SME manufacturers | 50–130 MW / 3.4–7.2 GW | 0.3–0.6 TWh / 20–40 TWh | 0.2–0.4 TWh / 14–28 TWh |
+MW = how much lower the peak is, every month. Money in the tables above is per year.
