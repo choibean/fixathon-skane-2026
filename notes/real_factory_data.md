@@ -61,3 +61,9 @@ Presses, mixers, compressors, HVAC; 15-min, 2025. Site grid import metered from 
 - **Monthly peaks Jun–Dec: all 08:00–11:00 on weekdays** (start-of-production ramp, then overlap).
 - What runs at the peak hour (share of site load, metered part = 70%): presses 39% (main + drives + cell), **compressed air 9%, air extraction 9%, utilities 5%, AHU 2%, press heating 1%**, mixing 3%.
 - Movable-type loads (compressed air with tank, extraction/AHU short pause, utilities, press pre-heat) ≈ 20–27% of peak-hour load. If about half of that can move in a given hour → **≈10–13% movable**. So the 10% case in the billing model is realistic; 20% is an upper case.
+
+## Scaling to Europe (Eurostat SBS sbs_sc_ovw, manufacturing NACE C, 2024, CC BY 4.0)
+Manufacturers with 10–249 employees: **EU27 ≈ 311,000** (147,349 + 101,839 + 61,752). Germany 61,712 · Italy 66,436 · Poland 26,283 · France 26,507 · Spain 28,711 · Netherlands 8,019 · Denmark 3,377 · Finland 3,353 · Sweden 4,455 · Norway 2,880.
+- Note: Eurostat Sweden (4,455, 10–249) ≠ SCB (≈5,700, 10–199). Different registers; pick one per slide and cite it.
+- MW, real-data cut 11–23 kW per firm (10–20% movable): **EU27 ≈ 3.4–7.2 GW**; Germany ≈ 0.7–1.4 GW; Nordics (SE+DK+FI+NO) ≈ 0.16–0.32 GW. (Our estimate.)
+- Money at Swedish (Kraftringen) tariff level, 18–36k kr per firm: EU27 ≈ 5.6–11 BSEK/yr. Illustrative only: peak charges differ by country; verify a per-country €/kW before using a euro figure.
