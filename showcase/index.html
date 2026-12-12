@@ -3,532 +3,299 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Peakshift · the product, step by step</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<title>Peakshift · one morning, one decision</title>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{
-  --night:#03060d; --deep:#07101d; --panel:#0b1626; --panel2:#0f1d31; --line:rgba(150,190,255,.13);
-  --ink:#e8eef8; --mute:rgba(232,238,248,.55); --faint:rgba(232,238,248,.32);
-  --amber:#ffb347; --peak:#ff5d4a; --cyan:#3ee6ff; --smart:#5cf2b4; --violet:#9b8cff;
-  --display:'Fraunces',Georgia,serif; --sans:'Instrument Sans',ui-sans-serif,-apple-system,'Segoe UI',sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
-  --ease:cubic-bezier(.2,.7,.2,1); --gut:clamp(16px,4.5vw,72px);
-}
-*{box-sizing:border-box} html{scroll-behavior:smooth}
-body{margin:0;background:var(--night);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-  background:radial-gradient(1200px 700px at 80% -10%,rgba(62,230,255,.09),transparent 60%),radial-gradient(900px 600px at -10% 40%,rgba(255,179,71,.06),transparent 60%)}
-a{color:inherit}
-.wrap{position:relative;z-index:1;max-width:1360px;margin:0 auto;padding:0 var(--gut)}
-.mono{font-family:var(--mono)} .mute{color:var(--mute)}
-.kicker{font:500 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--cyan)}
-h1,h2{font-family:var(--display);font-weight:300;letter-spacing:-.02em;margin:0}
-h1{font-size:clamp(44px,7vw,104px);line-height:.95}
-h2{font-size:clamp(32px,4.4vw,60px);line-height:1.02}
-h1 em,h2 em{font-style:italic;color:var(--amber)} h2 em.c{color:var(--smart)}
-nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:16px var(--gut);
-  background:linear-gradient(var(--night),rgba(3,6,13,0));font:500 13px var(--mono)}
-nav .logo{font:500 17px var(--display);letter-spacing:.01em} nav .logo b{color:var(--smart);font-weight:500}
-nav .steps{display:flex;gap:6px} nav .steps a{padding:6px 10px;border:1px solid var(--line);border-radius:20px;text-decoration:none;color:var(--mute);transition:.3s}
-nav .steps a.on{color:var(--night);background:var(--smart);border-color:var(--smart)}
-section{position:relative;padding:120px 0}
-.reveal{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease)} .reveal.in{opacity:1;transform:none}
-
-/* HERO */
-#hero{min-height:100vh;padding-top:110px}
-.hero-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:center}
-.lede{font-size:20px;color:var(--mute);max-width:520px;margin:26px 0 30px}
-.clock{font:500 64px/1 var(--mono);letter-spacing:-.03em} .clock small{font-size:14px;color:var(--mute);margin-left:10px}
-.toggle{display:inline-flex;border:1px solid var(--line);border-radius:40px;padding:4px;background:rgba(255,255,255,.02)}
-.toggle button{all:unset;cursor:pointer;padding:9px 16px;border-radius:30px;font:500 13px var(--mono);color:var(--mute);transition:.3s}
-.toggle button.on{background:var(--ink);color:var(--night)} .toggle button.on.s{background:var(--smart)}
-.meter{display:flex;gap:28px;margin-top:26px;align-items:flex-end}
-.meter .v{font:500 44px/1 var(--mono);transition:color .3s} .meter .l{font:12px var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.1em;margin-top:6px}
-.btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:30px;border:1px solid var(--line);font:500 13px var(--mono);transition:.25s}
-.btn:hover{border-color:var(--cyan);color:var(--cyan)} .btn.solid{background:var(--smart);color:var(--night);border-color:var(--smart)} .btn.solid:hover{filter:brightness(1.1);color:var(--night)}
-
-/* 3D FLOOR */
-.stage{perspective:1600px;height:520px;position:relative}
-.floor{position:absolute;left:50%;top:50%;width:620px;height:420px;margin:-210px 0 0 -310px;transform:rotateX(58deg) rotateZ(-38deg);transform-style:preserve-3d;
-  background:linear-gradient(rgba(62,230,255,.05) 1px,transparent 1px) 0 0/30px 30px,linear-gradient(90deg,rgba(62,230,255,.05) 1px,transparent 1px) 0 0/30px 30px,#060d18;
-  border:1px solid rgba(62,230,255,.25);box-shadow:0 0 120px rgba(62,230,255,.08) inset}
+:root{--night:#03060d;--panel:#0b1626;--line:rgba(150,190,255,.14);--ink:#e8eef8;--mute:rgba(232,238,248,.55);--faint:rgba(232,238,248,.3);
+--amber:#ffb347;--peak:#ff5d4a;--cyan:#3ee6ff;--smart:#5cf2b4;--violet:#9b8cff;
+--display:'Fraunces',Georgia,serif;--sans:'Instrument Sans',ui-sans-serif,-apple-system,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(1100px 700px at 75% 10%,rgba(62,230,255,.08),transparent 60%),radial-gradient(800px 600px at 0% 90%,rgba(255,179,71,.06),transparent 60%);transition:background 1.2s}
+body.alarm:before{background:radial-gradient(1100px 700px at 75% 30%,rgba(255,93,74,.16),transparent 60%)}
+body.calm:before{background:radial-gradient(1100px 700px at 75% 30%,rgba(92,242,180,.12),transparent 60%)}
+.top{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:16px 40px;background:linear-gradient(var(--night),transparent)}
+.logo{font:500 18px var(--display)} .logo b{color:var(--smart);font-weight:500}
+.lens{display:inline-flex;border:1px solid var(--line);border-radius:40px;padding:4px;background:rgba(3,6,13,.7);backdrop-filter:blur(8px)}
+.lens button{all:unset;cursor:pointer;padding:8px 14px;border-radius:30px;font:500 12px var(--mono);color:var(--mute);transition:.3s}
+.lens button.on{background:var(--ink);color:var(--night)}
+.progress{position:fixed;left:0;top:0;height:2px;background:var(--smart);z-index:40;width:0}
+.story{display:grid;grid-template-columns:minmax(360px,520px) 1fr;position:relative;z-index:1}
+.steps{padding:0 40px 0 56px}
+.step{min-height:100vh;display:flex;flex-direction:column;justify-content:center;opacity:.18;transition:opacity .6s}
+.step.on{opacity:1}
+.step .k{font:500 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);margin-bottom:14px}
+.step h2{font:300 clamp(34px,3.6vw,54px)/1.04 var(--display);letter-spacing:-.02em;margin:0 0 18px}
+.step h2 em{font-style:italic;color:var(--amber)} .step h2 em.g{color:var(--smart)}
+.step p{color:var(--mute);margin:0 0 14px;max-width:440px}
+.step p b{color:var(--ink);font-weight:500}
+.bh{display:none;margin-top:10px;padding:12px 14px;border-left:2px solid var(--violet);background:rgba(155,140,255,.06);font:12.5px/1.65 var(--mono);color:rgba(232,238,248,.75);max-width:460px}
+.bh b{color:var(--violet);font-weight:500}
+.vl{display:none;margin-top:10px;padding:12px 14px;border-left:2px solid var(--smart);background:rgba(92,242,180,.06);font:13px/1.6 var(--mono);color:var(--ink);max-width:460px}
+body.lens-behind .bh{display:block} body.lens-value .vl{display:block}
+.tag{display:inline-block;font:500 10px var(--mono);padding:2px 7px;border-radius:10px;margin-left:6px;vertical-align:1px}
+.tag.r{color:var(--smart);border:1px solid rgba(92,242,180,.4)} .tag.s{color:var(--amber);border:1px solid rgba(255,179,71,.4)}
+.stagewrap{position:sticky;top:0;height:100vh;overflow:hidden}
+.layer{position:absolute;transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.hide{opacity:0!important;pointer-events:none}
+/* floor */
+.scene{inset:0;perspective:1700px}
+.floor{position:absolute;left:50%;top:46%;width:620px;height:420px;margin:-210px 0 0 -310px;transform:rotateX(58deg) rotateZ(-38deg);transform-style:preserve-3d;transition:transform 1.4s var(--ease),opacity 1s;
+background:linear-gradient(rgba(62,230,255,.05) 1px,transparent 1px) 0 0/30px 30px,linear-gradient(90deg,rgba(62,230,255,.05) 1px,transparent 1px) 0 0/30px 30px,#060d18;border:1px solid rgba(62,230,255,.25)}
+.scene.away .floor{transform:rotateX(62deg) rotateZ(-38deg) scale(.35) translateZ(-200px);opacity:.15}
 .zone{position:absolute;font:500 10px var(--mono);letter-spacing:.14em;color:var(--faint);text-transform:uppercase}
-.mach{position:absolute;transform-style:preserve-3d;transition:transform .5s var(--ease)}
+.mach{position:absolute;transform-style:preserve-3d}
 .mach .top,.mach .s1,.mach .s2{position:absolute;inset:0;border-radius:3px}
-.mach .top{transform:translateZ(var(--h));background:var(--c);opacity:.95;box-shadow:0 0 calc(var(--glow)*1px) var(--gc);transition:background .25s,box-shadow .25s}
-.mach .s1{transform-origin:bottom;transform:rotateX(-90deg);height:var(--h);top:auto;bottom:0;background:var(--c2);transition:background .25s}
-.mach .s2{transform-origin:right;transform:rotateY(90deg);width:var(--h);left:auto;right:0;background:var(--c3);transition:background .25s}
-.mach .lab{position:absolute;left:0;top:100%;margin-top:4px;font:500 9px var(--mono);color:var(--mute);white-space:nowrap;transform:translateZ(1px)}
-.gate{position:absolute;right:-14px;bottom:-14px;width:44px;height:44px;border-radius:50%;border:2px solid var(--cyan);transform:translateZ(2px);box-shadow:0 0 30px var(--cyan)}
-.legend{display:flex;gap:16px;flex-wrap:wrap;font:12px var(--mono);color:var(--mute);margin-top:10px}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
-.curvebox{margin-top:8px}
-svg text{font-family:var(--mono)}
-
-/* STEP LAYOUT */
-.step-head{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:end;margin-bottom:40px}
-.num{font:300 120px/0.8 var(--display);color:transparent;-webkit-text-stroke:1px rgba(150,190,255,.35)}
-.tri{display:grid;grid-template-columns:1.25fr 1fr .8fr;gap:18px}
-.card{background:linear-gradient(180deg,var(--panel),var(--deep));border:1px solid var(--line);border-radius:18px;padding:22px;position:relative;overflow:hidden}
-.card h4{margin:0 0 14px;font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between;align-items:center}
-.card h4 .dot{width:8px;height:8px;border-radius:50%;background:var(--smart);box-shadow:0 0 10px var(--smart)}
-.see h4{color:var(--ink)} .behind{background:linear-gradient(180deg,#081221,#050b15)} .behind h4{color:var(--violet)} .result h4{color:var(--smart)}
-
-/* onboarding mock */
-.drop{border:1.5px dashed rgba(150,190,255,.3);border-radius:14px;padding:18px;display:flex;gap:12px;min-height:92px;align-items:center;justify-content:center;transition:.4s}
-.drop.got{border-color:var(--smart);background:rgba(92,242,180,.05)}
-.file{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font:12px var(--mono);opacity:0;transform:translateY(-30px) scale(.9);transition:.7s var(--ease)}
-.file.in{opacity:1;transform:none} .file .ic{width:26px;height:32px;border-radius:4px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;color:var(--night);font-size:9px;font-weight:600}
-.contract{margin-top:16px;display:grid;grid-template-columns:1fr auto auto;gap:8px 14px;font-size:14px;align-items:center}
-.contract .k{color:var(--mute);font:12px var(--mono)} .contract .val{font:500 15px var(--mono);min-height:20px}
-.pill{font:500 10px var(--mono);padding:3px 8px;border-radius:20px;border:1px solid;white-space:nowrap;opacity:0;transition:.4s}
-.pill.in{opacity:1} .pill.hi{color:var(--smart);border-color:rgba(92,242,180,.4)} .pill.est{color:var(--amber);border-color:rgba(255,179,71,.4)}
-.confirm{margin-top:16px;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:12px;background:rgba(92,242,180,.07);border:1px solid rgba(92,242,180,.25);opacity:0;transition:.5s}
-.confirm.in{opacity:1}
-.log{font:12px/1.75 var(--mono);color:var(--mute);min-height:250px}
-.log div{opacity:0;transform:translateX(-8px);transition:.35s} .log div.in{opacity:1;transform:none}
-.log b{color:var(--violet);font-weight:500} .log .ok{color:var(--smart)}
-.pipe{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
-.pipe span{font:500 10px var(--mono);padding:5px 8px;border-radius:6px;border:1px solid var(--line);color:var(--faint);transition:.3s}
-.pipe span.on{color:var(--night);background:var(--violet);border-color:var(--violet);box-shadow:0 0 14px rgba(155,140,255,.5)}
-.bigstat{font:500 46px/1 var(--mono);letter-spacing:-.02em} .bigstat.g{color:var(--smart)} .bigstat.a{color:var(--amber)}
-.statl{font:12px var(--mono);color:var(--mute);margin:6px 0 18px}
-.classes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.classes div{padding:10px;border-radius:10px;background:var(--panel2);font:12px var(--mono)} .classes b{display:block;font:500 22px var(--mono)}
-
-/* hook */
-.hook{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin:40px 0}
-.hook .card{padding:28px}
-.months{display:grid;grid-template-columns:repeat(12,1fr);gap:10px;margin-top:10px}
-.mo{position:relative;height:190px;border-radius:12px;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:10px 0;cursor:default;transition:.3s}
-.mo:hover{border-color:var(--cyan)}
-.mo .bar{width:46%;border-radius:6px 6px 2px 2px;background:linear-gradient(var(--peak),rgba(255,93,74,.25));transition:height 1.2s var(--ease),background .5s;height:0}
-.mo.caught .bar{background:linear-gradient(var(--smart),rgba(92,242,180,.2))} .mo.missed .bar{background:linear-gradient(#6f7d93,rgba(111,125,147,.2))}
-.mo .m{font:11px var(--mono);color:var(--mute);margin-top:8px} .mo .tag{position:absolute;top:10px;font:500 10px var(--mono);opacity:0;transition:.4s}
-.mo.caught .tag{opacity:1;color:var(--smart)} .mo.missed .tag{opacity:1;color:#8b98ad}
-.tip{position:fixed;pointer-events:none;z-index:99;background:#0d1a2c;border:1px solid var(--line);padding:10px 12px;border-radius:10px;font:12px/1.5 var(--mono);opacity:0;transition:opacity .15s;max-width:260px}
-
-/* evening */
-.timeline{display:grid;grid-template-columns:1fr 1fr 340px;gap:18px;align-items:stretch}
-.tstep{opacity:.35;transition:opacity .6s} .tstep.on{opacity:1}
-.ttime{font:500 26px var(--mono);margin-bottom:4px} .ttime span{font-size:12px;color:var(--mute);margin-left:8px}
-.phone{width:300px;height:600px;margin:0 auto;border-radius:44px;border:10px solid #111a29;background:#0a0f18;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06);position:relative;overflow:hidden;display:flex;flex-direction:column}
-.phone .notch{width:110px;height:26px;background:#111a29;border-radius:0 0 16px 16px;margin:0 auto}
-.phone .hdr{text-align:center;padding:8px 0 10px;border-bottom:1px solid rgba(255,255,255,.06);font:600 13px var(--sans)} .phone .hdr small{display:block;font:400 11px var(--sans);color:var(--mute)}
-.msgs{flex:1;padding:14px 12px;display:flex;flex-direction:column;gap:10px;overflow:auto}
-.bub{max-width:86%;padding:10px 12px;border-radius:18px;font:14px/1.4 var(--sans);opacity:0;transform:translateY(10px);transition:.4s}
-.bub.in{opacity:1;transform:none} .bub.them{background:#1c2a40;border-bottom-left-radius:6px} .bub.me{align-self:flex-end;background:var(--smart);color:#04130c;border-bottom-right-radius:6px}
-.replies{display:flex;gap:6px;padding:10px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.06)}
-.replies button{all:unset;cursor:pointer;font:500 12px var(--sans);padding:8px 12px;border-radius:16px;border:1px solid rgba(92,242,180,.4);color:var(--smart)}
-.replies button:hover{background:rgba(92,242,180,.1)}
-.typing{display:inline-flex;gap:4px} .typing i{width:6px;height:6px;border-radius:50%;background:var(--mute);animation:b 1s infinite} .typing i:nth-child(2){animation-delay:.15s} .typing i:nth-child(3){animation-delay:.3s}
-@keyframes b{0%,80%,100%{opacity:.3}40%{opacity:1}}
-
-/* planner */
-.planner{display:grid;grid-template-columns:1fr 320px;gap:18px}
-.kpis{display:flex;gap:28px;flex-wrap:wrap;margin-bottom:10px}
-.kpis div{font:12px var(--mono);color:var(--mute)} .kpis b{display:block;font:500 30px var(--mono);color:var(--ink);transition:color .3s} .kpis b.g{color:var(--smart)} .kpis b.r{color:var(--peak)}
-.gantt{position:relative;margin-top:10px;user-select:none}
-.row{display:grid;grid-template-columns:150px 1fr;align-items:center;height:26px;font:12px var(--mono);color:var(--mute)}
-.track{position:relative;height:18px;border-radius:4px;background:rgba(255,255,255,.025)}
-.seg{position:absolute;top:2px;bottom:2px;border-radius:4px;transition:left .35s var(--ease),width .35s var(--ease)}
-.seg.su{background:var(--amber);box-shadow:0 0 10px rgba(255,179,71,.6)}
-.seg.hold{background:rgba(255,179,71,.35)} .seg.run{background:rgba(62,230,255,.32)} .seg.chg{background:rgba(155,140,255,.6)} .seg.cut{background:rgba(92,242,180,.8)}
-.seg.drag{cursor:grab} .seg.drag:active{cursor:grabbing}
-.row.shiftable .lbl{color:var(--ink)}
-.ruler{position:relative;margin-left:150px;height:18px;font:10px var(--mono);color:var(--faint)}
-.ruler span{position:absolute;transform:translateX(-50%)}
-.rulebox{display:flex;gap:8px;margin-top:16px}
-.rulebox input{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink);font:14px var(--mono);outline:none}
-.rulebox input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(62,230,255,.12)}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.chips button{all:unset;cursor:pointer;font:11px var(--mono);padding:6px 10px;border-radius:14px;border:1px solid var(--line);color:var(--mute)} .chips button:hover{color:var(--cyan);border-color:var(--cyan)}
-.rules{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap}
-.rules span{font:11px var(--mono);padding:6px 10px;border-radius:14px;background:rgba(62,230,255,.1);color:var(--cyan);border:1px solid rgba(62,230,255,.3)}
-.warn{color:var(--amber);font:12px var(--mono);margin-top:8px;min-height:18px}
-.blog{font:12px/1.7 var(--mono);color:var(--mute);max-height:420px;overflow:auto}
-.blog div{border-left:2px solid var(--violet);padding-left:10px;margin-bottom:10px} .blog b{color:var(--ink);font-weight:500}
-
-/* report */
-.report{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
-.ring{width:170px;height:170px} .weeks{display:flex;gap:10px;align-items:flex-end;height:200px;margin-top:20px}
-.wk{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;font:11px var(--mono);color:var(--mute)}
-.wk .pair{display:flex;gap:4px;align-items:flex-end;height:160px} .wk .pair i{width:14px;border-radius:4px 4px 1px 1px;transition:height 1.2s var(--ease);height:0}
-.auto{margin-top:16px} .auto div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px} .auto b{color:var(--smart);font:500 14px var(--mono)}
-
-footer{padding:80px 0 120px;border-top:1px solid var(--line)}
-.truth{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px} .truth span{font:12px var(--mono);padding:8px 12px;border-radius:20px;border:1px solid var(--line)}
+.mach .top{transform:translateZ(var(--h));background:var(--c);box-shadow:0 0 calc(var(--glow)*1px) var(--gc);transition:transform .25s,background .25s,box-shadow .25s}
+.mach .s1{transform-origin:bottom;transform:rotateX(-90deg);height:var(--h);top:auto;bottom:0;background:var(--c2);transition:height .25s,background .25s}
+.mach .s2{transform-origin:right;transform:rotateY(90deg);width:var(--h);left:auto;right:0;background:var(--c3);transition:width .25s,background .25s}
+.mach .lab{position:absolute;left:0;top:100%;margin-top:4px;font:500 9px var(--mono);color:var(--mute);white-space:nowrap}
+.mach .st{position:absolute;left:0;top:-16px;font:500 10px var(--mono);color:var(--smart);opacity:0;transition:opacity .4s;transform:translateZ(80px)}
+.scene.showstarts .mach .st{opacity:1}
+.gate{position:absolute;right:-16px;bottom:-16px;width:48px;height:48px;border-radius:50%;border:2px solid var(--cyan);box-shadow:0 0 30px var(--cyan);transition:.4s}
+.gate.red{border-color:var(--peak);box-shadow:0 0 50px var(--peak)} .gate.green{border-color:var(--smart);box-shadow:0 0 40px var(--smart)}
+/* hud */
+.hud{left:6%;top:12%;display:flex;gap:34px}
+.hud div{font:12px var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.08em} .hud b{display:block;font:500 40px/1.1 var(--mono);color:var(--ink);letter-spacing:-.02em;text-transform:none;transition:color .3s}
+.curve{left:6%;right:6%;bottom:5%;height:150px}
+/* forecast fan */
+.fan{left:8%;right:8%;top:10%;height:260px}
+.fan .lbl{position:absolute;font:500 13px var(--mono);color:var(--peak)}
+/* contract + files */
+.files{right:7%;top:16%;width:330px;display:flex;flex-direction:column;gap:10px}
+.fcard{display:flex;gap:10px;align-items:center;padding:12px;border-radius:12px;background:rgba(11,22,38,.9);border:1px solid var(--line);font:12px var(--mono);opacity:0;transform:translateX(40px);transition:.7s var(--ease)}
+.fcard.in{opacity:1;transform:none} .fcard .ic{width:28px;height:34px;border-radius:5px;display:grid;place-items:center;font-size:9px;font-weight:600;color:var(--night);background:linear-gradient(135deg,var(--cyan),var(--violet))}
+.ctr{padding:14px;border-radius:12px;background:rgba(11,22,38,.92);border:1px solid rgba(92,242,180,.3);font:13px/1.9 var(--mono);opacity:0;transition:.6s}
+.ctr.in{opacity:1} .ctr span{color:var(--mute)}
+.qmarks{font:300 120px var(--display);color:rgba(255,179,71,.2);right:12%;top:20%}
+/* phone */
+.phone{right:6%;top:50%;margin-top:-290px;width:280px;height:580px;border-radius:42px;border:10px solid #121b2b;background:#0a0f18;box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:hidden;display:flex;flex-direction:column;transform:translateY(40px)}
+.phone:not(.hide){transform:none}
+.phone .hdr{text-align:center;padding:30px 0 10px;border-bottom:1px solid rgba(255,255,255,.06);font:600 13px var(--sans)} .phone .hdr small{display:block;font:400 11px var(--sans);color:var(--mute)}
+.msgs{flex:1;padding:12px;display:flex;flex-direction:column;gap:9px;overflow:hidden}
+.bub{max-width:88%;padding:10px 12px;border-radius:18px;font:13.5px/1.42 var(--sans);animation:pop .45s var(--ease)}
+.bub.them{background:#1c2a40;border-bottom-left-radius:6px} .bub.me{align-self:flex-end;background:var(--smart);color:#04130c;border-bottom-right-radius:6px}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+/* months */
+.months{left:8%;right:8%;top:50%;margin-top:-120px;display:grid;grid-template-columns:repeat(12,1fr);gap:10px;height:240px;align-items:end}
+.mo{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font:11px var(--mono);color:var(--mute)}
+.mo i{width:60%;border-radius:6px 6px 2px 2px;background:linear-gradient(var(--peak),rgba(255,93,74,.2));height:0;transition:height 1s var(--ease),background .5s}
+.mo.c i{background:linear-gradient(var(--smart),rgba(92,242,180,.2))} .mo.x i{background:linear-gradient(#6f7d93,rgba(111,125,147,.2))}
+.mo em{font-style:normal;height:18px;font-size:10px} .mo.c em{color:var(--smart)}
+.bignum{left:8%;top:14%;font:500 64px/1 var(--mono);letter-spacing:-.03em}
+.bignum small{display:block;font:13px var(--mono);color:var(--mute);letter-spacing:0;margin-top:8px}
+/* map */
+.map{inset:0}
+.maplbl{position:absolute;left:8%;top:14%;font:500 64px/1 var(--mono)} .maplbl small{display:block;font:13px var(--mono);color:var(--mute);margin-top:8px}
+.ruleui{right:6%;bottom:8%;width:420px;display:flex;flex-direction:column;gap:8px}
+.ruleui input{background:rgba(11,22,38,.95);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink);font:13px var(--mono);outline:none}
+.ruleui input:focus{border-color:var(--cyan)}
+.ruleui .chips{display:flex;gap:6px;flex-wrap:wrap} .ruleui button{all:unset;cursor:pointer;font:11px var(--mono);padding:6px 10px;border-radius:14px;border:1px solid var(--line);color:var(--mute)} .ruleui button:hover{color:var(--cyan);border-color:var(--cyan)}
+.ruleui .out{font:12px var(--mono);color:var(--cyan);min-height:18px}
+.end{min-height:80vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 40px;position:relative;z-index:1}
+.end h2{font:300 clamp(40px,5vw,72px)/1.05 var(--display);margin:0} .end h2 em{font-style:italic;color:var(--smart)}
+.truth{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:24px} .truth span{font:12px var(--mono);padding:8px 12px;border-radius:20px;border:1px solid var(--line)}
 .truth .r{color:var(--smart);border-color:rgba(92,242,180,.35)} .truth .s{color:var(--amber);border-color:rgba(255,179,71,.35)}
-@media (max-width:1100px){.hero-grid,.tri,.timeline,.planner,.report,.hook{grid-template-columns:1fr}.months{grid-template-columns:repeat(6,1fr)}nav .steps{display:none}}
+@media(max-width:1000px){.story{grid-template-columns:1fr}.stagewrap{position:fixed;inset:0;opacity:.35;z-index:-1}}
 </style>
 </head>
-<body>
-<nav><div class="logo">peak<b>shift</b> <span class="mute mono" style="font-size:11px;margin-left:8px">prototype · Fixathon Skåne 2026</span></div>
-  <div class="steps"><a href="#hero">00 Problem</a><a href="#s1">01 Onboard</a><a href="#s2">02 Proof</a><a href="#s3">03 Tonight</a><a href="#s4">04 Planner</a><a href="#s5">05 Report</a></div></nav>
+<body class="lens-see">
+<div class="progress" id="prog"></div>
+<div class="top"><div class="logo">peak<b>shift</b></div>
+  <div class="lens" id="lens"><button data-l="see" class="on">What the customer sees</button><button data-l="behind">Behind the scenes</button><button data-l="value">Value created</button></div></div>
 
-<!-- 00 HERO: the digital twin floor -->
-<section id="hero"><div class="wrap hero-grid">
-  <div>
-    <div class="kicker reveal">A small factory in Skåne · 9 December 2026</div>
-    <h1 class="reveal" style="margin-top:18px">One hour sets<br>the <em>whole month's</em><br>power bill.</h1>
-    <p class="lede reveal">At 06:00 every machine switches on at once. The grid company bills the factory's worst hour for the entire month. Nobody inside the factory knows it happened.</p>
-    <div class="reveal" style="display:flex;gap:22px;align-items:center;flex-wrap:wrap">
-      <div class="clock" id="clock">04:00<small>local time</small></div>
-      <div class="toggle"><button id="tBase" class="on">Today</button><button id="tSmart" class="s">With our plan</button></div>
-    </div>
-    <div class="meter reveal">
-      <div><div class="v" id="mNow">0</div><div class="l">kW right now</div></div>
-      <div><div class="v" id="mPeak">0</div><div class="l">worst hour so far</div></div>
-      <div><div class="v" id="mKr" style="color:var(--amber)">0</div><div class="l">kr/month it costs</div></div>
-    </div>
-    <div class="reveal" style="margin-top:26px;display:flex;gap:10px"><button class="btn" id="play">▶ Replay the morning</button><a class="btn" href="#s1">See the product ↓</a></div>
-  </div>
-  <div class="reveal">
-    <div class="stage"><div class="floor" id="floor"></div></div>
-    <div class="legend"><span><i style="background:#1c2b44"></i>off</span><span><i style="background:var(--cyan)"></i>running</span><span><i style="background:var(--amber)"></i>starting up</span><span><i style="background:var(--smart)"></i>shifted by our plan</span></div>
-    <div class="curvebox"><svg id="heroCurve" viewBox="0 0 640 150" width="100%"></svg></div>
-  </div>
-</div></section>
+<div class="story">
+<div class="steps">
+  <div class="step" data-s="0"><div class="k">A small factory in Skåne</div><h2>30 people.<br>14 machines.<br><em>One bad hour.</em></h2>
+    <p>Plastic parts, two shifts, a grid connection like thousands of others. It's 04:00 and the factory is dark.</p>
+    <div class="bh"><b>The stage:</b> this factory is a simulation we use to present the product <span class="tag s">simulated</span>. Its 14 machines come from one template file. Prices and grid data are real.</div></div>
 
-<!-- 01 ONBOARDING -->
-<section id="s1"><div class="wrap">
-  <div class="step-head reveal"><div class="num">01</div><div><div class="kicker">Onboarding · the owner · 5 minutes, once</div><h2>Drop two files. <em class="c">We find the rest.</em></h2></div></div>
-  <div class="tri reveal" id="onb">
-    <div class="card see"><h4>What you see <span class="dot"></span></h4>
-      <div class="drop" id="drop"><div class="file" id="f1"><div class="ic">CSV</div><div>meter_2026.csv<br><span class="mute">Mina sidor · 8,760 rows</span></div></div><div class="file" id="f2"><div class="ic">PDF</div><div>invoice_nov.pdf<br><span class="mute">grid invoice</span></div></div></div>
-      <div class="contract" id="contract"></div>
-      <div class="confirm" id="confirm"><span>Is this your contract?</span><button class="btn solid" style="padding:8px 14px">Yes, correct</button></div>
-    </div>
-    <div class="card behind"><h4>Behind the scenes <span class="mono" style="font-size:10px">live</span></h4>
-      <div class="pipe" id="pipe1"><span>parse meter</span><span>read invoice (AI)</span><span>match grid co.</span><span>load tariff</span><span>build twin</span></div>
-      <div class="log" id="log1"></div>
-    </div>
-    <div class="card result"><h4>Result</h4>
-      <div class="bigstat g" id="r1a">0</div><div class="statl">machines in the factory's digital twin</div>
-      <div class="classes" id="r1b"></div>
-      <div class="statl" style="margin-top:16px">Contract found from the invoice. Customer confirms it in one click: no one had to know it.</div>
-    </div>
-  </div>
-  <div style="margin-top:14px"><button class="btn" id="replay1">↻ Replay onboarding</button></div>
-</div></section>
+  <div class="step" data-s="1"><div class="k">06:00 · every morning</div><h2>Everything switches on <em>at once.</em></h2>
+    <p>Moulders heat up, compressors fill, ventilation starts. For one hour the factory draws <b id="t_bpeak">285 kW</b>, far over its 220 kW contract.</p>
+    <p>The grid company bills that single worst hour for the whole month: <b id="t_bfee">44,000 kr</b>.</p>
+    <div class="bh"><b>Billing engine:</b> hourly averages of 15-min load, Kraftringen 2026: 110 kr/kW on the month's max + 60 kr/kW on weekday 07–21 peaks <span class="tag r">real tariff</span>.</div>
+    <div class="vl">This hour alone costs more than a month of the factory's electricity spot price.</div></div>
 
-<!-- 02 PROOF -->
-<section id="s2"><div class="wrap">
-  <div class="step-head reveal"><div class="num">02</div><div><div class="kicker">Proof before purchase · replay of the last 12 months</div><h2>12 hours set last year's bill.<br><em class="c">We'd have caught <span id="caughtN">9</span>.</em></h2></div></div>
-  <div class="hook reveal">
-    <div class="card"><div class="bigstat a" id="h1">0 kr</div><div class="statl">peak fees paid in 2026 (12 billing peaks)</div></div>
-    <div class="card"><div class="bigstat" id="h2">0 / 12</div><div class="statl">peaks flagged the evening before, using only data available then</div></div>
-    <div class="card"><div class="bigstat g" id="h3">0 kr</div><div class="statl">saved if the plan had been followed on those days</div></div>
-  </div>
-  <div class="months reveal" id="months"></div>
-  <div class="tri reveal" style="margin-top:22px;grid-template-columns:1fr 1fr">
-    <div class="card behind"><h4>Behind the scenes</h4><div class="blog">
-      <div><b>Billing engine</b> finds each month's single worst hour and what it cost under the customer's tariff (Kraftringen 2026: 110 kr/kW on the monthly max + 60 kr/kW winter weekday 07–21).</div>
-      <div><b>Backtest</b> re-runs the forecaster as it would have run the evening before each peak day: no future data. A peak counts as <i>caught</i> if that hour was flagged high-risk (≥35%).</div>
-      <div><b>Optimizer</b> re-plans each caught day under the factory's constraints → kW shaved → kronor.</div></div></div>
-    <div class="card result"><h4>Result</h4><div class="blog">
-      <div><b>Missed peaks are shown, never hidden.</b> Grey months have a reason: overtime, a restart after a power cut, a new machine.</div>
-      <div><b>The customer sees the value before paying.</b> Fixed-price pilot, nothing installed, success criteria agreed up front.</div>
-      <div class="mute">Customer is FAKE (Exempel Plast AB). Backtest is simulated on the twin.</div></div></div>
-  </div>
-</div></section>
+  <div class="step" data-s="2"><div class="k">The real problem</div><h2>Nobody knows<br>it <em>happened.</em></h2>
+    <p>No energy manager. Nobody knows the power contract. The data exists, in the meter, the machines, the production plan, but nobody puts it together.</p>
+    <p><b>The technology exists. What's missing is execution.</b></p></div>
 
-<!-- 03 TONIGHT -->
-<section id="s3"><div class="wrap">
-  <div class="step-head reveal"><div class="num">03</div><div><div class="kicker">Every evening · the operator · 30 seconds</div><h2>One message. <em class="c">One decision</em> for tomorrow.</h2></div></div>
-  <div class="timeline reveal" id="tl">
-    <div class="card tstep" id="t14"><div class="ttime">14:00<span>tomorrow's prices arrive</span></div>
-      <svg id="priceSvg" viewBox="0 0 420 200" width="100%"></svg>
-      <div class="blog" style="margin-top:8px"><div><b>Real SE4 data</b> via the Rebase Grid API: day-ahead price (line) and grid stress from up-regulation prices (red). 08:00 hit <span id="upMax"></span> €/MWh.</div></div></div>
-    <div class="card tstep" id="t17"><div class="ttime">17:00<span>200 versions of tomorrow</span></div>
-      <canvas id="fan" width="840" height="400" style="width:100%;height:200px"></canvas>
-      <div class="blog" style="margin-top:8px"><div><b>Forecaster</b> simulates tomorrow 200 times (late starts, cold morning, extra load). <span style="color:var(--peak)">07–08: <span id="risk">81</span>% chance</span> of a new billing peak. Optimizer then plans around it.</div></div></div>
-    <div class="tstep" id="t18"><div class="ttime" style="text-align:center">18:00<span>sent to the shift lead</span></div>
-      <div class="phone"><div class="notch"></div><div class="hdr">Peakshift<small>to: Anders, shift lead</small></div><div class="msgs" id="msgs"></div>
-        <div class="replies" id="replies"><button data-r="ok">👍 OK</button><button data-r="no">Can't, delivery at 06:00</button></div></div></div>
-  </div>
-</div></section>
+  <div class="step" data-s="3"><div class="k">Step 1 · Onboarding · 5 minutes</div><h2>Two files in.<br><em class="g">We find the rest.</em></h2>
+    <p>The owner drops the meter export from the grid company's website and a photo of an invoice. We read the contract, find the grid company and load its tariff.</p>
+    <p>"You're on Kraftringen, ~220 kW. Correct?" <b>Yes.</b></p>
+    <div class="bh"><b>Parse</b> 8,760 hourly rows · <b>AI reads the invoice</b> (grid co., tariff, fuse, subscribed kW) · missing fields inferred from the meter, flagged "estimated" · <b>tariff</b> loaded from our library <span class="tag s">FAKE customer</span></div></div>
 
-<!-- 04 PLANNER -->
-<section id="s4"><div class="wrap">
-  <div class="step-head reveal"><div class="num">04</div><div><div class="kicker">The planner · try it yourself</div><h2>Drag a machine. Or <em class="c">just tell it.</em></h2></div></div>
-  <div class="planner reveal">
-    <div class="card see">
-      <div class="kpis"><div>worst hour<b id="kPeak">–</b></div><div>vs today<b id="kCut" class="g">–</b></div><div>peak fees / month<b id="kFee">–</b></div><div>saved / month<b id="kSave" class="g">–</b></div></div>
-      <svg id="planCurve" viewBox="0 0 900 170" width="100%"></svg>
-      <div class="ruler" id="ruler"></div>
-      <div class="gantt" id="gantt"></div>
-      <div class="rulebox"><input id="ruleIn" placeholder='Type a rule, e.g. "compressor 2 must run before 06:30" or "moulder 5 at 06:00"'><button class="btn solid" id="ruleGo">Apply</button></div>
-      <div class="chips" id="chips"></div>
-      <div class="rules" id="rules"></div><div class="warn" id="warn"></div>
-      <div style="display:flex;gap:8px;margin-top:10px"><button class="btn solid" id="optBtn">⚡ Optimize</button><button class="btn" id="baseBtn">Show today's schedule</button><button class="btn" id="resetBtn">Reset rules</button></div>
-    </div>
-    <div class="card behind"><h4>Behind the scenes</h4><div class="blog" id="blog4"></div></div>
-  </div>
-</div></section>
+  <div class="step" data-s="4"><div class="k">Step 2 · Every afternoon · forecast</div><h2>We see <em>tomorrow's</em><br>bad hour coming.</h2>
+    <p>Tomorrow's prices arrive at 14:00. We run tomorrow 200 times: late starts, a cold morning, an extra machine. <b>06:00–07:00: 81% risk</b> of setting a new monthly peak.</p>
+    <div class="bh"><b>Forecaster:</b> 200 scenarios of tomorrow's load (start jitter ±15 min, load ±8%), compared with this month's peak so far → P(new billing peak) per hour. Prices: SE4 day-ahead via <b>Rebase Grid API</b> <span class="tag r">real</span>. Grid stress: eSett up-regulation price, <span id="t_up"></span> €/MWh at 08:00 on 9 Dec <span class="tag r">real</span>.</div></div>
 
-<!-- 05 REPORT -->
-<section id="s5"><div class="wrap">
-  <div class="step-head reveal"><div class="num">05</div><div><div class="kicker">Monthly report · the owner</div><h2>Measured. <em class="c">Not promised.</em></h2></div></div>
-  <div class="report reveal">
-    <div class="card see"><h4>What you see · December</h4>
-      <div style="display:flex;gap:30px;align-items:center;flex-wrap:wrap">
-        <div><div class="bigstat g" id="rSave">0 kr</div><div class="statl">saved in peak fees this month</div>
-          <div class="bigstat" id="rPeak" style="font-size:30px">–</div><div class="statl">worst hour, vs what your old routine would have given</div></div>
-        <svg class="ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="10"/><circle id="ringArc" cx="60" cy="60" r="50" fill="none" stroke="var(--smart)" stroke-width="10" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314" transform="rotate(-90 60 60)" style="transition:stroke-dashoffset 1.6s var(--ease)"/><text x="60" y="58" text-anchor="middle" fill="#e8eef8" font-size="24">78%</text><text x="60" y="76" text-anchor="middle" fill="rgba(232,238,248,.5)" font-size="8">plans followed</text></svg>
-      </div>
-      <div class="weeks" id="weeks"></div>
-      <div class="legend"><span><i style="background:#6f7d93"></i>old routine (counterfactual)</span><span><i style="background:var(--smart)"></i>actual, with plans</span></div>
-    </div>
-    <div class="card result"><h4>Next: automate what gets skipped</h4>
-      <div class="statl">Plans the shift skips most often are the ones worth putting on a timer or a controller (ABB drives included).</div>
-      <div class="auto"><div><span>Moulder 5 & 6 barrel heaters → timer</span><b>+1,200 kr/mo</b></div><div><span>Compressor 1 → controller pre-fill</span><b>+700 kr/mo</b></div><div><span>Dryer → night schedule</span><b>+400 kr/mo</b></div></div>
-      <div class="blog" style="margin-top:18px"><div><b>Behind the scenes:</b> real meter data vs the same days simulated with the old routine (same weather, same production). Follow-through is tracked per instruction.</div></div>
-    </div>
-  </div>
-</div></section>
+  <div class="step" data-s="5"><div class="k">Step 3 · optimized schedule</div><h2>We move <em class="g">time</em>,<br>not machines.</h2>
+    <p>The optimizer finds new start times inside every rule of the factory: heaters on a timer from 05:15, the dryer and hot water overnight. Production starts at 06:00 as always.</p>
+    <p>Worst hour: <b id="t_speak">182 kW</b>. Under the contract.</p>
+    <div class="bh"><b>Optimizer:</b> 14 machines × 96 quarter-hours, 4 flexibility classes (can start later / can store heat or air / can pause / must run), start-order rules (compressor before moulders). Objective: peak fees + energy cost. Solved in <span id="t_ms"></span> ms in this browser.</div></div>
 
-<footer><div class="wrap">
-  <h2 style="font-size:40px">The technology exists. <em class="c">We bring the execution.</em></h2>
-  <p class="mute" style="max-width:760px">Software only. We never control a machine: the operator decides. No sensors, no installation, no batteries.</p>
-  <div class="truth"><span class="r">✔ Real: SE4 day-ahead prices (Rebase Grid API)</span><span class="r">✔ Real: SE4 grid stress & load (Rebase / eSett / ENTSO-E)</span><span class="r">✔ Real: Kraftringen 2026 tariff</span><span class="s">◌ Simulated: the factory, its machines, the customer (FAKE)</span><span class="s">◌ Illustrative: 12-month backtest, monthly report</span></div>
-  <p class="mute mono" style="font-size:11px;margin-top:18px" id="src"></p>
-</div></footer>
-<div class="tip" id="tip"></div>
+  <div class="step" data-s="6"><div class="k">Step 4 · 18:00 · the operator</div><h2>One message.<br><em class="g">One decision.</em></h2>
+    <p>The shift lead gets a text the evening before. He can say no. The plan adapts. <b>We never touch a machine: the operator decides.</b></p>
+    <div class="bh"><b>Plan generator:</b> diff of plan vs normal day, max 3–4 lines, biggest saving first. A reply like "delivery at 06:00" is turned into a rule by AI and the optimizer re-plans around it.</div></div>
+
+  <div class="step" data-s="7"><div class="k">Try it · type a rule</div><h2>Tell it what<br><em>can't</em> move.</h2>
+    <p>Type a rule in plain English or Swedish. Watch the schedule re-plan around it, live.</p>
+    <div class="bh"><b>Text → rule:</b> machine + time + before/after/at → a constraint → optimizer re-runs. In the product an LLM does the parsing; here a small parser stands in.</div></div>
+
+  <div class="step" data-s="8"><div class="k">The next morning</div><h2>Same production.<br><em class="g">Calm meter.</em></h2>
+    <p>The heaters warmed up one by one before the shift. At 06:00 production starts as usual, and the meter never crosses the line.</p>
+    <p><b id="t_save">13,500 kr</b> less in peak fees this month. No battery. No installation.</p>
+    <div class="vl" id="t_year"></div></div>
+
+  <div class="step" data-s="9"><div class="k">Proof before purchase</div><h2>12 hours set last year's bill.<br><em class="g">We'd have caught 9.</em></h2>
+    <p>Before they pay anything, we replay their last 12 months with only the data available the evening before each peak.</p>
+    <div class="bh"><b>Backtest:</b> each month's billing hour; caught = flagged ≥35% risk the evening before; savings = optimizer's plan on that day. Missed peaks are shown with the reason <span class="tag s">illustrative, FAKE customer</span></div>
+    <div class="vl" id="t_back"></div></div>
+
+  <div class="step" data-s="10"><div class="k">Zoom out · Skåne</div><h2>800 factories.<br><em class="g">20–50 MW</em> back to the grid.</h2>
+    <p>E.ON has requests for 1,000 MW more in Skåne. New grid takes 7–15 years. Shifting a start time takes one evening.</p>
+    <div class="vl">Sweden: ~5,700 small and mid-sized manufacturers · ~230–410 MSEK/year in avoidable peak fees · reinforcement costs 330–451 kr/kW → 20–50 MW ≈ 7–23 MSEK of grid not built.</div>
+    <div class="bh"><b>Sources:</b> SCB firm counts; E.ON queue and 7–15 years (Länsstyrelsen Skåne, Ei report); 330–451 kr/kW (Energiforsk / Power Circle). 20–50 MW = 800 firms × 24–66 kW (our estimate). See notes/grid_capacity_without_new_grid.md</div></div>
+</div>
+
+<div class="stagewrap" id="stage">
+  <div class="layer scene" id="scene"><div class="floor" id="floor"></div></div>
+  <div class="layer hud" id="hud"><div>time<b id="hClock">04:00</b></div><div>right now<b id="hNow">0 kW</b></div><div>worst hour<b id="hPeak">0 kW</b></div></div>
+  <svg class="layer curve" id="curve" viewBox="0 0 900 150" preserveAspectRatio="none"></svg>
+  <div class="layer qmarks hide" id="qm">? ? ?</div>
+  <div class="layer files hide" id="files"><div class="fcard" id="fa"><div class="ic">CSV</div><div>meter_2026.csv<br><span style="color:var(--mute)">grid co. export · 8,760 rows</span></div></div>
+    <div class="fcard" id="fb"><div class="ic">PDF</div><div>invoice_nov.pdf<br><span style="color:var(--mute)">grid invoice</span></div></div>
+    <div class="ctr" id="ctr"><span>grid co.</span> Kraftringen Nät<br><span>tariff</span> Effektabonnemang<br><span>fuse</span> 400 A<br><span>subscribed</span> ≈ 220 kW <span style="color:var(--amber)">(est.)</span></div></div>
+  <div class="layer fan hide" id="fanL"><canvas id="fan" width="1400" height="520" style="width:100%;height:100%"></canvas></div>
+  <div class="layer phone hide" id="phone"><div class="hdr">Peakshift<small>to: Anders, shift lead</small></div><div class="msgs" id="msgs"></div></div>
+  <div class="layer ruleui hide" id="ruleui"><input id="ruleIn" placeholder='e.g. "compressor 2 must run before 06:30"'><div class="chips" id="chips"></div><div class="out" id="ruleOut"></div></div>
+  <div class="layer bignum hide" id="bn"></div>
+  <div class="layer months hide" id="months"></div>
+  <svg class="layer map hide" id="map" viewBox="0 0 1000 800"></svg>
+</div>
+</div>
+
+<div class="end"><h2>The technology exists.<br><em>We bring the execution.</em></h2>
+  <p style="color:var(--mute);max-width:640px">Forecast tomorrow's peak. Create the optimized schedule. One message to the operator. Measured savings.</p>
+  <div class="truth"><span class="r">✔ Real: SE4 prices, grid stress, load (Rebase Grid API)</span><span class="r">✔ Real: Kraftringen 2026 tariff</span><span class="s">◌ Simulated: the factory (presentation stage), the customer (FAKE)</span><span class="s">◌ Illustrative: 12-month backtest</span></div>
+  <p style="font:11px var(--mono);color:var(--faint);margin-top:20px;max-width:900px" id="src"></p></div>
 
 <script src="data.js"></script>
 <script src="engine.js"></script>
 <script>
 const D = window.SHOWCASE, E = TwinEngine.make(D.template), hhmm = TwinEngine.hhmm, price = D.price_sek_kwh;
-const $ = id => document.getElementById(id), fmt = n => Math.round(n).toLocaleString('sv-SE');
-const BASE = E.baseline(), SMART = E.optimize(price);
-const eB = E.evaluate(BASE, price), eS = E.evaluate(SMART, price);
-$('src').textContent = D.sources;
-const sleep = ms => new Promise(r => setTimeout(r, ms));
-const count = (el, to, suf = '', dur = 1400) => { const t0 = performance.now(); const f = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(to * e) + suf; if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
+const $ = id => document.getElementById(id), fmt = n => Math.round(n).toLocaleString('sv-SE'), sleep = ms => new Promise(r => setTimeout(r, ms));
+const BASE = E.baseline(); let t0 = performance.now(); const SMART = E.optimize(price); const OPT_MS = (performance.now() - t0).toFixed(1);
+const eB = E.evaluate(BASE, price), eS = E.evaluate(SMART, price), SAVE = eB.fees - eS.fees;
+$('src').textContent = D.sources; $('t_bpeak').textContent = fmt(eB.peak) + ' kW'; $('t_bfee').textContent = fmt(eB.fees) + ' kr'; $('t_speak').textContent = fmt(eS.peak) + ' kW';
+$('t_save').textContent = fmt(SAVE) + ' kr'; $('t_ms').textContent = OPT_MS; $('t_up').textContent = fmt(Math.max(...D.upreg_eur_mwh));
+const cut = eB.peak - eS.peak, yr = E.KR.fixed * cut * 12 + E.KR.power * cut * 5;
+$('t_year').textContent = `This factory: −${fmt(cut)} kW · ≈ ${fmt(yr)} kr/year (fixed fee all 12 months, power fee Nov–Mar). Price ≈ 20–25k kr/year → customer keeps most of it.`;
 
-// ---------- reveal + nav ----------
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); e.target.dispatchEvent(new Event('seen')); } }), { threshold: .2 });
-document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-const secs = ['hero','s1','s2','s3','s4','s5'];
-addEventListener('scroll', () => { const y = scrollY + innerHeight * .4; let cur = 0; secs.forEach((s, i) => { if ($(s).offsetTop <= y) cur = i; });
-  document.querySelectorAll('nav .steps a').forEach((a, i) => a.classList.toggle('on', i === cur)); });
-const once = (el, fn) => { let done = false; el.addEventListener('seen', () => { if (!done) { done = true; fn(); } }); };
+// lens
+$('lens').onclick = e => { const l = e.target.dataset.l; if (!l) return; document.body.className = document.body.className.replace(/lens-\w+/, 'lens-' + l); [...$('lens').children].forEach(b => b.classList.toggle('on', b === e.target)); };
 
-// ---------- 00 HERO: 3D floor ----------
-const LAYOUT = { imm1:[40,40], imm2:[120,40], imm3:[200,40], imm4:[280,40], imm5:[360,40], imm6:[440,40], comp1:[40,190], comp2:[120,190], chill:[220,190], dryer:[360,190], grind:[460,190], hotw:[40,310], vent:[180,310], light:[320,310] };
-const SIZE = { imm:[62,92], comp:[64,64], chill:[80,70], dryer:[70,60], grind:[56,56], hotw:[60,60], vent:[110,46], light:[120,30] };
-const floor = $('floor');
-floor.insertAdjacentHTML('beforeend', `<div class="zone" style="left:40px;top:14px">Moulding hall</div><div class="zone" style="left:40px;top:164px">Utilities</div><div class="zone" style="left:40px;top:284px">Building</div><div class="gate" title="Grid meter"></div>`);
-const machEls = {};
-for (const a of E.A) {
-  const [x, y] = LAYOUT[a.id] || [0, 0], [w, d] = SIZE[a.id.replace(/\d+$/, '')] || [50, 50];
-  floor.insertAdjacentHTML('beforeend', `<div class="mach" id="m_${a.id}" style="left:${x}px;top:${y}px;width:${w}px;height:${d}px;--h:6px;--c:#1c2b44;--c2:#142035;--c3:#0f192a;--glow:0;--gc:transparent"><div class="s1"></div><div class="s2"></div><div class="top"></div><div class="lab">${a.name.replace('Injection ','')}</div></div>`);
-  machEls[a.id] = $('m_' + a.id);
+// floor
+const LAY = { imm1:[40,40], imm2:[120,40], imm3:[200,40], imm4:[280,40], imm5:[360,40], imm6:[440,40], comp1:[40,190], comp2:[120,190], chill:[220,190], dryer:[360,190], grind:[460,190], hotw:[40,310], vent:[180,310], light:[320,310] };
+const SZ = { imm:[62,92], comp:[64,64], chill:[80,70], dryer:[70,60], grind:[56,56], hotw:[60,60], vent:[110,46], light:[120,30] };
+$('floor').innerHTML = `<div class="zone" style="left:40px;top:14px">Moulding hall</div><div class="zone" style="left:40px;top:164px">Utilities</div><div class="zone" style="left:40px;top:284px">Building</div><div class="gate" id="gate"></div>`;
+const M = {};
+for (const a of E.A) { const [x, y] = LAY[a.id], [w, d] = SZ[a.id.replace(/\d+$/, '')];
+  $('floor').insertAdjacentHTML('beforeend', `<div class="mach" id="m_${a.id}" style="left:${x}px;top:${y}px;width:${w}px;height:${d}px;--h:6px;--c:#1c2b44;--c2:#142035;--c3:#0f192a;--glow:0;--gc:transparent"><div class="s1"></div><div class="s2"></div><div class="top"></div><div class="st" id="st_${a.id}"></div><div class="lab">${a.name.replace('Injection ', '')}</div></div>`); M[a.id] = $('m_' + a.id); }
+let mode = 'base', anim = null;
+const cur = () => mode === 'base' ? [BASE, eB] : [SMART_NOW, eNOW];
+let SMART_NOW = SMART, eNOW = eS;
+function paint(q) {
+  const [plan, ev] = cur(), shifted = new Set(mode === 'base' ? [] : E.diff(BASE, plan).map(d => d.id));
+  for (const a of E.A) { const kw = ev.curves[a.id][q], su = a.flex_class === 'shiftable' && q >= plan[a.id].start && q < plan[a.id].start + a.startup_slots;
+    const c = kw < .1 ? ['#1c2b44','#142035','#0f192a','transparent',0] : su ? ['#ffb347','#c9822a','#9a601b','rgba(255,179,71,.9)',40] : shifted.has(a.id) ? ['#5cf2b4','#36b585','#25875f','rgba(92,242,180,.8)',24] : ['#3ee6ff','#22a7bd','#177988','rgba(62,230,255,.7)',16];
+    M[a.id].style.cssText += `;--h:${6 + Math.min(70, kw * 1.6)}px;--c:${c[0]};--c2:${c[1]};--c3:${c[2]};--gc:${c[3]};--glow:${c[4]}`; }
+  const now = ev.total[q], pk = Math.max(...ev.hourly.slice(0, Math.floor(q / 4) + 1));
+  $('hClock').textContent = hhmm(q); $('hNow').textContent = fmt(now) + ' kW'; $('hNow').style.color = now > 220 ? 'var(--peak)' : 'var(--ink)';
+  $('hPeak').textContent = fmt(pk) + ' kW'; $('hPeak').style.color = pk > 220 ? 'var(--peak)' : pk > 0 ? 'var(--smart)' : 'var(--ink)';
+  $('gate').className = 'gate ' + (now > 220 ? 'red' : now > 0 && mode !== 'base' ? 'green' : '');
+  drawCurve(q);
 }
-let heroPlan = 'base', heroQ = 16, heroTimer = null;
-function paintFloor(q) {
-  const plan = heroPlan === 'base' ? BASE : SMART, ev = heroPlan === 'base' ? eB : eS;
-  for (const a of E.A) {
-    const kw = ev.curves[a.id][q], el = machEls[a.id], starting = a.flex_class === 'shiftable' && q >= plan[a.id].start && q < plan[a.id].start + a.startup_slots;
-    const shifted = heroPlan === 'smart' && E.diff(BASE, SMART).some(d => d.id === a.id) && kw > 0;
-    const h = 6 + Math.min(70, kw * 1.6);
-    const col = kw <= 0.1 ? ['#1c2b44','#142035','#0f192a','transparent',0] : starting ? ['#ffb347','#c9822a','#9a601b','rgba(255,179,71,.9)',40] : shifted ? ['#5cf2b4','#36b585','#25875f','rgba(92,242,180,.8)',26] : ['#3ee6ff','#22a7bd','#177988','rgba(62,230,255,.7)',18];
-    el.style.cssText += `;--h:${h}px;--c:${col[0]};--c2:${col[1]};--c3:${col[2]};--gc:${col[3]};--glow:${col[4]}`;
-  }
-  const tot = ev.total[q], peakSoFar = Math.max(...ev.hourly.slice(0, Math.floor(q / 4) + 1));
-  $('clock').innerHTML = hhmm(q) + '<small>local time</small>';
-  $('mNow').textContent = fmt(tot); $('mNow').style.color = tot > 220 ? 'var(--peak)' : 'var(--ink)';
-  $('mPeak').textContent = fmt(peakSoFar); $('mKr').textContent = fmt(E.KR.fixed * peakSoFar + E.KR.power * peakSoFar);
-  drawHeroCurve(q);
+const path = (arr, W, H, max, n = arr.length) => arr.slice(0, n).map((v, i) => `${i ? 'L' : 'M'}${(i / (arr.length - 1) * W).toFixed(1)},${(H - v / max * H).toFixed(1)}`).join('');
+function drawCurve(q, ghost = mode !== 'base') {
+  const W = 900, H = 130, q0 = 12, q1 = 52, max = 400, n = Math.max(1, Math.min(q1, q) - q0 + 1), [, ev] = cur(), y = v => H - v / max * H;
+  let s = `<line x1="0" x2="${W}" y1="${y(220)}" y2="${y(220)}" stroke="rgba(255,93,74,.6)" stroke-dasharray="5 5"/><text x="${W - 4}" y="${y(220) - 6}" fill="rgba(255,93,74,.85)" font-size="12" text-anchor="end" font-family="JetBrains Mono">contract 220 kW</text>`;
+  if (ghost) s += `<path d="${path(eB.total.slice(q0, q1 + 1), W, H, max)}" fill="none" stroke="rgba(255,93,74,.35)" stroke-width="2" stroke-dasharray="4 4"/>`;
+  const c = mode === 'base' ? 'var(--amber)' : 'var(--smart)', p = path(ev.total.slice(q0, q1 + 1), W, H, max, n);
+  s += `<path d="${p}L${(n - 1) / (q1 - q0) * W},${H}L0,${H}Z" fill="${mode === 'base' ? 'rgba(255,179,71,.12)' : 'rgba(92,242,180,.12)'}"/><path d="${p}" fill="none" stroke="${c}" stroke-width="3"/>`;
+  [0, 12, 24, 36].forEach(i => s += `<text x="${i / (q1 - q0) * W}" y="${H + 16}" fill="rgba(232,238,248,.4)" font-size="12" font-family="JetBrains Mono">${hhmm(q0 + i)}</text>`);
+  $('curve').innerHTML = s;
 }
-function curvePath(arr, W, H, max, n = arr.length) { return arr.slice(0, n).map((v, i) => `${i ? 'L' : 'M'}${(i / (arr.length - 1) * W).toFixed(1)},${(H - v / max * H).toFixed(1)}`).join(''); }
-function drawHeroCurve(q) {
-  const W = 640, H = 130, q0 = 12, q1 = 48, max = 400, sl = a => a.slice(q0, q1 + 1), n = Math.max(1, q - q0 + 1);
-  const b = sl(eB.total), s = sl(eS.total), cur = heroPlan === 'base' ? b : s;
-  const x = i => i / (q1 - q0) * W;
-  let svg = `<line x1="0" x2="${W}" y1="${H - 220 / max * H}" y2="${H - 220 / max * H}" stroke="rgba(255,93,74,.5)" stroke-dasharray="4 4"/><text x="${W - 4}" y="${H - 220 / max * H - 5}" fill="rgba(255,93,74,.8)" font-size="10" text-anchor="end">subscribed 220 kW</text>`;
-  if (heroPlan === 'smart') svg += `<path d="${curvePath(b, W, H, max)}" fill="none" stroke="rgba(255,93,74,.35)" stroke-width="1.5" stroke-dasharray="3 3"/>`;
-  svg += `<path d="${curvePath(cur, W, H, max, n)}L${x(n - 1)},${H}L0,${H}Z" fill="${heroPlan === 'base' ? 'rgba(255,179,71,.12)' : 'rgba(92,242,180,.12)'}"/>`;
-  svg += `<path d="${curvePath(cur, W, H, max, n)}" fill="none" stroke="${heroPlan === 'base' ? 'var(--amber)' : 'var(--smart)'}" stroke-width="2.5"/>`;
-  [0, 8, 16, 24, 32].forEach(i => svg += `<text x="${x(i)}" y="${H + 16}" fill="rgba(232,238,248,.4)" font-size="10" text-anchor="${i ? 'middle' : 'start'}">${hhmm(q0 + i)}</text>`);
-  $('heroCurve').setAttribute('viewBox', `0 0 ${W} ${H + 20}`); $('heroCurve').innerHTML = svg;
-}
-function playHero() { clearInterval(heroTimer); heroQ = 12; heroTimer = setInterval(() => { paintFloor(heroQ); if (++heroQ > 36) { clearInterval(heroTimer); } }, 170); }
-$('play').onclick = playHero;
-$('tBase').onclick = () => { heroPlan = 'base'; $('tBase').classList.add('on'); $('tSmart').classList.remove('on'); playHero(); };
-$('tSmart').onclick = () => { heroPlan = 'smart'; $('tSmart').classList.add('on'); $('tBase').classList.remove('on'); playHero(); };
-setTimeout(playHero, 600);
+function play(m, from = 14, to = 34, speed = 150) { mode = m; clearInterval(anim); let q = from; paint(q); anim = setInterval(() => { paint(q); if (++q > to) clearInterval(anim); }, speed); }
+function startLabels(on) { $('scene').classList.toggle('showstarts', on); for (const a of E.A) { const d = E.diff(BASE, SMART_NOW).find(x => x.id === a.id); $('st_' + a.id).textContent = d ? (d.from !== undefined ? hhmm(d.from) + ' → ' : 'now ') + hhmm(d.to) : ''; } }
 
-// ---------- 01 ONBOARDING ----------
-const CONTRACT = [['Grid company', 'Kraftringen Nät', 'hi', '97%'], ['Tariff', 'Effektabonnemang LSP', 'hi', '94%'], ['Fuse', '400 A', 'hi', '91%'], ['Subscribed power', '≈ 220 kW', 'est', 'estimated from meter']];
-async function runOnboarding() {
-  ['f1', 'f2'].forEach(f => $(f).classList.remove('in')); $('drop').classList.remove('got'); $('confirm').classList.remove('in'); $('contract').innerHTML = ''; $('log1').innerHTML = ''; $('r1a').textContent = '0'; $('r1b').innerHTML = '';
-  document.querySelectorAll('#pipe1 span').forEach(s => s.classList.remove('on'));
-  const L = (t, cls = '') => { const d = document.createElement('div'); d.innerHTML = t; if (cls) d.className = cls; $('log1').append(d); requestAnimationFrame(() => d.classList.add('in')); };
-  const P = i => document.querySelectorAll('#pipe1 span').forEach((s, j) => s.classList.toggle('on', j === i));
-  await sleep(300); $('f1').classList.add('in'); await sleep(350); $('f2').classList.add('in'); $('drop').classList.add('got');
-  P(0); L('<b>parse</b> meter_2026.csv → 8,760 hourly rows'); await sleep(500); L('<b>clean</b> 3 gaps filled · DST handled · kWh → kW'); await sleep(500);
-  P(1); L('<b>llm</b> invoice_nov.pdf → OCR + field extraction'); await sleep(600);
-  L('&nbsp;&nbsp;"Nätägare: Kraftringen Nät AB" · "Säkring 400 A"'); await sleep(400);
-  P(2); L('<b>match</b> address Lund → Kraftringen (1 of 170 DSOs)'); await sleep(500);
-  P(3); L('<b>tariff</b> kraftringen_2026: 110 kr/kW max + 60 kr/kW winter 07–21'); await sleep(500);
-  L('<b>infer</b> subscribed kW: monthly peaks cluster under 220 kW'); await sleep(400);
-  for (const [k, v, c, conf] of CONTRACT) {
-    $('contract').insertAdjacentHTML('beforeend', `<div class="k">${k}</div><div class="val"></div><span class="pill ${c}">${conf}</span>`);
-    const el = $('contract').querySelectorAll('.val'), vEl = el[el.length - 1], pills = $('contract').querySelectorAll('.pill');
-    for (let i = 1; i <= v.length; i++) { vEl.textContent = v.slice(0, i); await sleep(22); }
-    pills[pills.length - 1].classList.add('in'); await sleep(150);
-  }
-  $('confirm').classList.add('in');
-  P(4); L(`<b>twin</b> ${E.A.length} machines mapped to 4 flexibility classes`); await sleep(300); L('✔ ready: plastics_factory template', 'ok');
-  count($('r1a'), E.A.length, '', 900);
-  const cls = { shiftable: 'can start later', storable: 'can store heat/air', interruptible: 'can pause briefly', fixed: 'must run' };
-  $('r1b').innerHTML = Object.entries(cls).map(([k, l]) => `<div><b>${E.A.filter(a => a.flex_class === k).length}</b>${l}</div>`).join('');
+// forecast fan
+function drawFan(k) {
+  const c = $('fan'), g = c.getContext('2d'), W = c.width, H = c.height - 40, max = 340; g.clearRect(0, 0, c.width, c.height);
+  const r = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(7), n = Math.round(200 * k);
+  g.fillStyle = `rgba(255,93,74,${.22 * k})`; g.fillRect(6 / 23 * W - W / 46, 0, W / 23, H);
+  for (let i = 0; i < n; i++) { const j = Math.floor(r() * 3) - 1, sc = .9 + r() * .2; g.beginPath();
+    for (let h = 0; h < 24; h++) { const v = eB.hourly[Math.min(23, Math.max(0, h + (h >= 5 && h <= 7 ? j : 0)))] * sc; h ? g.lineTo(h / 23 * W, H - v / max * H) : g.moveTo(0, H - v / max * H); }
+    g.strokeStyle = 'rgba(155,140,255,.07)'; g.lineWidth = 3; g.stroke(); }
+  g.setLineDash([10, 10]); g.strokeStyle = 'rgba(255,93,74,.7)'; g.lineWidth = 2; g.beginPath(); g.moveTo(0, H - 220 / max * H); g.lineTo(W, H - 220 / max * H); g.stroke(); g.setLineDash([]);
+  g.font = '500 30px JetBrains Mono'; g.fillStyle = `rgba(255,93,74,${k})`; g.fillText('06–07 · 81% risk of a new monthly peak', 6 / 23 * W + 30, 40);
+  g.fillStyle = 'rgba(232,238,248,.45)'; g.font = '24px JetBrains Mono'; [0, 6, 12, 18, 23].forEach(h => g.fillText(String(h).padStart(2, '0') + ':00', h / 23 * W - (h ? 70 : 0), H + 34));
 }
-once($('onb'), runOnboarding); $('replay1').onclick = runOnboarding;
+// phone
+function sms(plan) { const d = E.diff(BASE, plan).filter(x => x.cls === 'shiftable').sort((a, b) => a.to - b.to), g = {};
+  d.forEach(x => (g[x.to] = g[x.to] || []).push(x.name.replace('Injection Moulder', 'moulder').replace('Compressor', 'compressor')));
+  const lines = Object.entries(g).slice(0, 3).map(([q, n]) => `• ${hhmm(+q)} start ${n.length > 2 ? 'moulders ' + n.map(s => s.split(' ').pop()).join(', ') : n.join(' & ')}`);
+  return `Tomorrow 06–07 is high risk (81%).<br>${lines.join('<br>')}<br>• Dryer + hot water run tonight<br>Saves ≈ ${fmt((eB.fees - E.evaluate(plan, price).fees) / 20)} kr tomorrow. Everything else as usual.`; }
+let phoneRun = 0;
+async function phoneScript() { const id = ++phoneRun; $('msgs').innerHTML = ''; const add = (h, w = 'them') => { if (id !== phoneRun) return; $('msgs').insertAdjacentHTML('beforeend', `<div class="bub ${w}">${h}</div>`); };
+  await sleep(500); add(sms(SMART)); await sleep(2200); add("Can't. Delivery at 06:00, compressor 2 can't start before 06:00.", 'me'); await sleep(1200);
+  const r = E.parseRule('compressor 2 not before 06:00'); SMART_NOW = E.optimize(price, { [r.id]: r.rule }); eNOW = E.evaluate(SMART_NOW, price);
+  add(`Got it: <b>${r.text}</b>. New plan, still ${fmt(eNOW.peak)} kW worst hour.`); await sleep(1500); add('👍 OK', 'me'); }
+// rule ui
+$('chips').innerHTML = ['compressor 2 must run before 06:30', 'moulder 5 at 06:00', 'Kompressor 1 inte före 05:45', 'moulder 1 at 04:30'].map(t => `<button>${t}</button>`).join('');
+let rules = {};
+function applyRule(t) { const r = E.parseRule(t); if (!r) { $('ruleOut').textContent = "Couldn't find a machine and a time in that."; return; }
+  rules[r.id] = r.rule; SMART_NOW = E.optimize(price, rules); eNOW = E.evaluate(SMART_NOW, price);
+  $('ruleOut').innerHTML = `${r.text} → re-planned · worst hour <b>${fmt(eNOW.peak)} kW</b> (today ${fmt(eB.peak)})`; startLabels(true); play('smart', 14, 34, 60); }
+$('chips').onclick = e => e.target.tagName === 'BUTTON' && applyRule(e.target.textContent);
+$('ruleIn').onkeydown = e => e.key === 'Enter' && applyRule(e.target.value);
+// months + map
+const MON = 'JFMAMJJASOND'.split(''), seas = [1.05,1.02,.98,.93,.9,.86,.7,.82,.92,.96,1,1.04], miss = { 5: 1, 7: 1, 9: 1 }, WIN = [0,1,2,10,11];
+const mo = seas.map((s, i) => ({ pk: eB.peak * s, cost: eB.peak * s * (E.KR.fixed + (WIN.includes(i) ? E.KR.power : 0)), c: !miss[i], sv: miss[i] ? 0 : cut * s * (E.KR.fixed + (WIN.includes(i) ? E.KR.power : 0)) }));
+$('months').innerHTML = mo.map((x, i) => `<div class="mo"><em>${x.c ? '✓' : '—'}</em><i data-h="${x.pk / (eB.peak * 1.1) * 200}"></i>${MON[i]}</div>`).join('');
+$('t_back').textContent = `Peak fees paid: ${fmt(mo.reduce((s, x) => s + x.cost, 0))} kr · caught 9/12 · would have saved ${fmt(mo.reduce((s, x) => s + x.sv, 0))} kr`;
+(function map() { const r = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(3); let s = '';
+  const inS = (x, y) => { const dx = (x - 520) / 330, dy = (y - 420) / 250; return dx * dx + dy * dy < 1 && !(x > 760 && y < 300) && !(x < 260 && y > 560); };
+  s += `<path d="M230,330 C260,200 420,150 560,170 C700,170 840,230 860,330 C880,450 800,600 640,650 C500,690 330,650 260,560 C210,490 200,410 230,330Z" fill="rgba(62,230,255,.04)" stroke="rgba(62,230,255,.25)"/>`;
+  for (let i = 0; i < 800; i++) { let x, y; do { x = 200 + r() * 660; y = 160 + r() * 500; } while (!inS(x, y)); s += `<circle class="dot" cx="${x}" cy="${y}" r="3" fill="#ffb347" style="transition:fill .6s ${(i % 80) * 12}ms"/>`; }
+  s += `<text x="620" y="720" fill="rgba(232,238,248,.4)" font-size="16" font-family="JetBrains Mono">Skåne · ~800 small and mid-sized manufacturers (SCB)</text>`; $('map').innerHTML = s; })();
+const mapLbl = document.createElement('div'); mapLbl.className = 'layer maplbl hide'; mapLbl.id = 'maplbl'; mapLbl.innerHTML = '20–50 MW<small>freed in Skåne, without building new grid</small>'; $('stage').append(mapLbl);
 
-// ---------- 02 PROOF (backtest, FAKE customer) ----------
-const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], WINTER = [0, 1, 2, 10, 11];
-const season = [1.05, 1.02, .98, .93, .9, .86, .7, .82, .92, .96, 1.0, 1.04];
-const MISS = { 5: 'Missed: unplanned Saturday overtime', 7: 'Missed: restart after a power cut', 9: 'Missed: new machine being commissioned' };
-const mo = MONTHS.map((m, i) => { const pk = eB.peak * season[i], fee = E.KR.fixed + (WINTER.includes(i) ? E.KR.power : 0), caught = !MISS[i];
-  const cut = caught ? (eB.peak - eS.peak) * season[i] : 0; return { m, pk, cost: pk * fee, caught, saved: cut * fee, cut, why: MISS[i] }; });
-const tot = mo.reduce((s, x) => s + x.cost, 0), sav = mo.reduce((s, x) => s + x.saved, 0), nC = mo.filter(x => x.caught).length;
-$('caughtN').textContent = nC;
-$('months').innerHTML = mo.map((x, i) => `<div class="mo" data-i="${i}"><div class="tag">${x.caught ? '✓ caught' : '— missed'}</div><div class="bar" data-h="${x.pk / (eB.peak * 1.1) * 150}"></div><div class="m">${x.m}</div></div>`).join('');
-once($('months'), async () => {
-  count($('h1'), tot, ' kr'); setTimeout(() => count($('h3'), sav, ' kr'), 900);
-  const bars = document.querySelectorAll('.mo'); bars.forEach(b => b.querySelector('.bar').style.height = b.querySelector('.bar').dataset.h + 'px');
-  await sleep(900); for (let i = 0; i < 12; i++) { bars[i].classList.add(mo[i].caught ? 'caught' : 'missed'); $('h2').textContent = `${mo.slice(0, i + 1).filter(x => x.caught).length} / 12`; await sleep(140); }
-});
-const tip = $('tip');
-document.querySelectorAll('.mo').forEach(el => { el.onmousemove = e => { const x = mo[el.dataset.i]; tip.style.opacity = 1; tip.style.left = e.clientX + 14 + 'px'; tip.style.top = e.clientY + 14 + 'px';
-  tip.innerHTML = `<b>${x.m} 2026</b><br>billing peak ${fmt(x.pk)} kW<br>cost ${fmt(x.cost)} kr<br>${x.caught ? `<span style="color:var(--smart)">caught: −${fmt(x.cut)} kW, ${fmt(x.saved)} kr saved</span>` : `<span style="color:#8b98ad">${x.why}</span>`}`; };
-  el.onmouseleave = () => tip.style.opacity = 0; });
-
-// ---------- 03 TONIGHT ----------
-const upMax = Math.max(...D.upreg_eur_mwh); $('upMax').textContent = fmt(upMax);
-function drawPrice(progress) {
-  const W = 420, H = 170, pm = Math.max(...price) * 1.1, x = i => i / 95 * W, n = Math.max(2, Math.round(96 * progress));
-  let svg = '';
-  D.upreg_eur_mwh.forEach((u, i) => { if (u >= 500 && i < n) svg += `<rect x="${x(i)}" y="0" width="${W / 96 + .5}" height="${H}" fill="rgba(255,93,74,${Math.min(.5, u / 4000)})"/>`; });
-  svg += `<path d="${curvePath(price, W, H, pm, n)}" fill="none" stroke="var(--cyan)" stroke-width="2"/>`;
-  [0, 24, 48, 72, 95].forEach(i => svg += `<text x="${x(i)}" y="${H + 18}" fill="rgba(232,238,248,.4)" font-size="11" text-anchor="middle">${hhmm(i)}</text>`);
-  svg += `<text x="4" y="12" fill="rgba(232,238,248,.5)" font-size="11">${price.slice(0,96).reduce((a,b)=>Math.max(a,b)).toFixed(2)} kr/kWh max</text>`;
-  $('priceSvg').innerHTML = svg;
-}
-function drawFan(progress) {
-  const c = $('fan'), g = c.getContext('2d'), W = c.width, H = c.height, max = 360; g.clearRect(0, 0, W, H);
-  const rng = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(42), n = Math.round(200 * progress);
-  g.fillStyle = 'rgba(255,93,74,.08)'; g.fillRect(7 / 24 * W, 0, W / 24, H);
-  for (let k = 0; k < n; k++) {
-    const jit = Math.floor(rng() * 3) - 1, sc = 0.9 + rng() * 0.2; g.beginPath();
-    for (let h = 0; h < 24; h++) { const v = eB.hourly[Math.min(23, Math.max(0, h + (h >= 5 && h <= 7 ? jit : 0)))] * sc; const X = h / 23 * W, Y = H - v / max * H; h ? g.lineTo(X, Y) : g.moveTo(X, Y); }
-    g.strokeStyle = 'rgba(155,140,255,.08)'; g.lineWidth = 2; g.stroke();
-  }
-  g.beginPath(); eS.hourly.forEach((v, h) => { const X = h / 23 * W, Y = H - v / max * H; h ? g.lineTo(X, Y) : g.moveTo(X, Y); }); g.strokeStyle = 'rgba(92,242,180,' + progress + ')'; g.lineWidth = 4; g.stroke();
-  g.fillStyle = 'rgba(232,238,248,.45)'; g.font = '22px JetBrains Mono'; ['00', '06', '12', '18', '23'].forEach((t, i) => g.fillText(t + ':00', [0, 6, 12, 18, 23][i] / 23 * W - (i ? 40 : 0), H - 8));
-}
-function smsLines(plan, base) {
-  const d = E.diff(base, plan).filter(x => x.cls === 'shiftable').sort((a, b) => a.to - b.to);
-  const ev = E.evaluate(plan, price), saved = (eB.fees - ev.fees);
-  const groups = {}; d.forEach(x => (groups[x.to] = groups[x.to] || []).push(x.name.replace('Injection Moulder', 'moulder').replace('Compressor', 'compressor')));
-  const lines = Object.entries(groups).slice(0, 3).map(([q, n]) => `• ${hhmm(+q)} start ${n.length > 2 ? n.length + ' machines (' + n.map(s => s.split(' ').pop()).join(', ') + ')' : n.join(' & ')}`);
-  return `Tomorrow 06–07 is high risk (81%). ${lines.length ? 'Plan:<br>' + lines.join('<br>') : ''}<br>Dryer + hot water run tonight.<br>Saves ≈ ${fmt(saved / 20)} kr tomorrow · ${fmt(saved)} kr/month. Everything else as usual.`;
-}
-async function bubble(html, who = 'them') {
-  const m = $('msgs'); const t = document.createElement('div'); t.className = 'bub them in'; t.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>';
-  if (who === 'them') { m.append(t); await sleep(900); t.remove(); }
-  const b = document.createElement('div'); b.className = 'bub ' + who; b.innerHTML = html; m.append(b); requestAnimationFrame(() => b.classList.add('in')); m.scrollTop = 1e4;
-}
-once($('tl'), async () => {
-  $('t14').classList.add('on'); for (let k = 0; k <= 30; k++) { drawPrice(k / 30); await sleep(30); }
-  await sleep(300); $('t17').classList.add('on'); for (let k = 0; k <= 40; k++) { drawFan(k / 40); await sleep(30); }
-  await sleep(300); $('t18').classList.add('on'); await bubble(smsLines(SMART, BASE));
-});
-$('replies').onclick = async e => {
-  const r = e.target.dataset.r; if (!r) return;
-  if (r === 'ok') { await bubble('OK 👍', 'me'); await bubble('Great. Timers set for 05:15. Good night!'); }
-  else { await bubble("Can't, delivery at 06:00. Compressor 2 can't start before 06:00.", 'me');
-    const rule = E.parseRule("compressor 2 not before 06:00"); const p = E.optimize(price, { [rule.id]: rule.rule });
-    await bubble(`Got it: <b>${rule.text}</b>. Re-planned around it:<br>` + smsLines(p, BASE).split('<br>').slice(1).join('<br>')); }
-};
-drawPrice(0); drawFan(0);
-
-// ---------- 04 PLANNER ----------
-let plan = JSON.parse(JSON.stringify(SMART)), rules = {}, pins = {}, showing = 'smart';
-const Q0 = 16, Q1 = 92, span = Q1 - Q0;   // 04:00-23:00
-const pct = q => (q - Q0) / span * 100;
-$('ruler').innerHTML = [16, 24, 32, 40, 48, 56, 64, 72, 80, 88].map(q => `<span style="left:${pct(q)}%">${hhmm(q)}</span>`).join('');
-function segs(a, pa) {
-  const out = [];
-  if (a.flex_class === 'shiftable') { const s = pa.start; out.push(['su', s, s + a.startup_slots]); if (s + a.startup_slots < E.SH0) out.push(['hold', s + a.startup_slots, E.SH0]); out.push(['run', Math.max(E.SH0, s + a.startup_slots), E.SH1]); }
-  else if (a.flex_class === 'storable') { let st = null; pa.charge.forEach((q, i) => { if (st === null) st = q; if (pa.charge[i + 1] !== q + 1) { out.push(['chg', st, q + 1]); st = null; } }); }
-  else if (a.flex_class === 'interruptible') { const [w0, w1] = a.interruptible.active_window; out.push(['run', w0, w1]); (pa.curtail || []).forEach(q => out.push(['cut', q, q + 1])); }
-  else { const [w0, w1] = a.fixed.active_window; out.push(['run', w0, w1]); }
-  return out.map(([c, a0, b0]) => [c, Math.max(Q0, a0), Math.min(Q1, b0)]).filter(s => s[2] > s[1]);
-}
-function renderPlanner(log) {
-  const ev = E.evaluate(plan, price);
-  $('gantt').innerHTML = E.A.map(a => `<div class="row ${a.flex_class}"><div class="lbl">${a.name.replace('Injection ', '')}</div><div class="track" data-id="${a.id}">${segs(a, plan[a.id]).map(([c, s, e]) =>
-    `<div class="seg ${c} ${a.flex_class === 'shiftable' && c === 'su' ? 'drag' : ''}" data-id="${a.id}" style="left:${pct(s)}%;width:${pct(e) - pct(s)}%"></div>`).join('')}</div></div>`).join('');
-  // curve
-  const W = 900, H = 140, max = 400, xs = q => (q - Q0) / span * W, sl = arr => arr.slice(Q0, Q1 + 1);
-  const hb = sl(eB.total), hs = sl(ev.total);
-  let svg = `<rect x="${xs(28)}" y="0" width="${xs(84) - xs(28)}" height="${H}" fill="rgba(255,255,255,.025)"/><text x="${xs(28) + 6}" y="14" fill="rgba(232,238,248,.35)" font-size="10">weekday power-fee window 07–21</text>`;
-  svg += `<path d="${curvePath(hb, W, H, max)}" fill="none" stroke="rgba(255,93,74,.55)" stroke-width="1.5" stroke-dasharray="4 4"/>`;
-  svg += `<path d="${curvePath(hs, W, H, max)}L${W},${H}L0,${H}Z" fill="rgba(92,242,180,.1)"/><path d="${curvePath(hs, W, H, max)}" fill="none" stroke="var(--smart)" stroke-width="2.4"/>`;
-  const ph = ev.peakHour, px = xs(ph * 4 + 2), py = H - ev.peak / max * H;
-  svg += `<line x1="${xs(ph * 4)}" x2="${xs(ph * 4 + 4)}" y1="${py}" y2="${py}" stroke="var(--amber)" stroke-width="3"/><text x="${Math.min(px, W - 150)}" y="${py - 8}" fill="var(--amber)" font-size="12">worst hour ${hhmm(ph * 4)} · ${fmt(ev.peak)} kW</text>`;
-  const bpy = H - eB.peak / max * H; svg += `<text x="${xs(eB.peakHour * 4 + 4) + 6}" y="${bpy + 4}" fill="rgba(255,93,74,.8)" font-size="11">today ${fmt(eB.peak)} kW</text>`;
-  $('planCurve').setAttribute('viewBox', `0 0 ${W} ${H + 6}`); $('planCurve').innerHTML = svg;
-  $('kPeak').textContent = fmt(ev.peak) + ' kW'; const cut = eB.peak - ev.peak; $('kCut').textContent = (cut >= 0 ? '−' : '+') + fmt(Math.abs(cut)) + ' kW'; $('kCut').className = cut > 0 ? 'g' : 'r';
-  $('kFee').textContent = fmt(ev.fees) + ' kr'; const s = eB.fees - ev.fees; $('kSave').textContent = fmt(s) + ' kr'; $('kSave').className = s > 0 ? 'g' : 'r';
-  $('warn').textContent = E.violations(plan).map(v => '⚠ ' + v).join('   ');
-  $('rules').innerHTML = Object.values(rules).map(r => `<span>${r.text}</span>`).join('') + Object.entries(pins).map(([id, q]) => `<span>pinned: ${E.byId[id].name} ${hhmm(q)}</span>`).join('');
-  if (log) { const d = document.createElement('div'); d.innerHTML = log; $('blog4').prepend(d); }
-  bindDrag();
-}
-function bindDrag() {
-  document.querySelectorAll('.seg.drag').forEach(seg => seg.onpointerdown = e => {
-    const id = seg.dataset.id, a = E.byId[id], track = seg.parentElement, rect = track.getBoundingClientRect(); seg.setPointerCapture(e.pointerId);
-    const move = ev => { let q = Math.round(Q0 + (ev.clientX - rect.left) / rect.width * span); q = Math.max(a.shiftable.earliest_start_slot - 8, Math.min(a.shiftable.latest_start_slot + 8, q));
-      if (plan[id].start !== q) { plan[id] = { start: q }; pins[id] = q; renderPlanner(); } };
-    const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); const ev = E.evaluate(plan, price);
-      renderPlanner(`<b>drag</b> ${a.name} → ${hhmm(plan[id].start)}<br>evaluate-overrides: worst hour ${fmt(ev.peak)} kW, ${fmt(ev.fees)} kr/month (no re-optimization)`); };
-    addEventListener('pointermove', move); addEventListener('pointerup', up);
-  });
-}
-function optimizeNow(why) {
-  const t0 = performance.now(); plan = E.optimize(price, rules, pins); const ms = (performance.now() - t0).toFixed(1); const ev = E.evaluate(plan, price);
-  renderPlanner(`<b>optimize</b> ${why || ''}<br>${E.A.length} machines · 96 slots · ${Object.keys(rules).length} rule(s) · ${Object.keys(pins).length} pinned<br>solved in ${ms} ms → worst hour ${fmt(ev.peak)} kW, saves ${fmt(eB.fees - ev.fees)} kr/month`);
-}
-function applyRule(text) {
-  const r = E.parseRule(text);
-  if (!r) { renderPlanner(`<b>parse</b> "${text}" → <span style="color:var(--amber)">couldn't find a machine and a time</span>`); return; }
-  rules[r.id] = { ...r.rule, text: r.text }; delete pins[r.id];
-  renderPlanner(`<b>llm → constraint</b> "${text}"<br>→ <span style="color:var(--cyan)">${JSON.stringify({ asset: r.id, ...r.rule })}</span>`);
-  optimizeNow('around the new rule');
-}
-$('chips').innerHTML = ['compressor 2 must run before 06:30', 'moulder 5 at 06:00', 'Kompressor 1 inte före 05:30', 'moulder 1 at 04:30'].map(t => `<button>${t}</button>`).join('');
-$('chips').onclick = e => { if (e.target.tagName === 'BUTTON') { $('ruleIn').value = e.target.textContent; applyRule(e.target.textContent); } };
-$('ruleGo').onclick = () => $('ruleIn').value && applyRule($('ruleIn').value);
-$('ruleIn').onkeydown = e => e.key === 'Enter' && $('ruleGo').onclick();
-$('optBtn').onclick = () => { pins = {}; optimizeNow('(pins cleared)'); };
-$('baseBtn').onclick = () => { plan = JSON.parse(JSON.stringify(BASE)); pins = {}; renderPlanner(`<b>today's schedule</b>: everything starts at 06:00 → worst hour ${fmt(eB.peak)} kW`); };
-$('resetBtn').onclick = () => { rules = {}; pins = {}; optimizeNow('(rules reset)'); };
-renderPlanner(`<b>loaded</b> template plastics_factory · real SE4 prices ${D.day}<br>baseline worst hour ${fmt(eB.peak)} kW → optimized ${fmt(eS.peak)} kW`);
-
-// ---------- 05 REPORT ----------
-const weeks = [0, 1, 2, 3].map(i => ({ b: eB.peak * (0.97 + i * 0.015), a: i < 1 ? eB.peak * 0.96 : eS.peak * (1.08 - i * 0.02) }));
-$('weeks').innerHTML = weeks.map((w, i) => `<div class="wk"><div class="pair"><i style="background:#6f7d93" data-h="${w.b / 320 * 160}"></i><i style="background:var(--smart)" data-h="${w.a / 320 * 160}"></i></div>w${49 + i}</div>`).join('');
-once($('weeks'), () => {
-  document.querySelectorAll('.wk i').forEach(i => i.style.height = i.dataset.h + 'px');
-  const best = Math.min(...weeks.map(w => w.a)), worstB = Math.max(...weeks.map(w => w.b)), worstA = Math.max(...weeks.map(w => w.a));
-  count($('rSave'), (worstB - worstA) * (E.KR.fixed + E.KR.power), ' kr'); $('rPeak').textContent = `${fmt(worstA)} kW vs ${fmt(worstB)} kW`;
-  $('ringArc').style.strokeDashoffset = 314 * (1 - 0.78);
-});
+// scenes
+const L = ['hud', 'curve', 'qm', 'files', 'fanL', 'phone', 'ruleui', 'bn', 'months', 'map', 'maplbl'];
+const show = (...ids) => L.forEach(id => $(id).classList.toggle('hide', !ids.includes(id)));
+let current = -1;
+const SCENES = [
+  () => { show('hud', 'curve'); $('scene').classList.remove('away'); startLabels(false); mode = 'base'; paint(16); document.body.classList.remove('alarm', 'calm'); },
+  () => { show('hud', 'curve'); $('scene').classList.remove('away'); startLabels(false); play('base', 16, 30, 160); document.body.classList.add('alarm'); document.body.classList.remove('calm'); },
+  () => { show('qm', 'curve'); $('scene').classList.remove('away'); document.body.classList.add('alarm'); mode = 'base'; paint(30); },
+  async () => { show('files', 'curve'); document.body.classList.remove('alarm'); ['fa', 'fb', 'ctr'].forEach(i => $(i).classList.remove('in')); await sleep(200); $('fa').classList.add('in'); await sleep(500); $('fb').classList.add('in'); await sleep(900); $('ctr').classList.add('in'); },
+  async () => { show('fanL'); $('scene').classList.add('away'); for (let k = 0; k <= 40; k++) { if (current !== 4) return; drawFan(k / 40); await sleep(35); } },
+  () => { show('hud', 'curve'); $('scene').classList.remove('away'); SMART_NOW = SMART; eNOW = eS; startLabels(true); play('smart', 14, 30, 130); document.body.classList.add('calm'); },
+  () => { show('phone', 'curve'); $('scene').classList.remove('away'); phoneScript(); },
+  () => { show('ruleui', 'hud', 'curve'); $('scene').classList.remove('away'); startLabels(true); play('smart', 14, 30, 60); },
+  () => { show('hud', 'curve'); $('scene').classList.remove('away'); startLabels(false); play('smart', 14, 40, 120); document.body.classList.add('calm'); },
+  async () => { show('months', 'bn'); $('scene').classList.add('away'); $('bn').innerHTML = `9 / 12<small>billing peaks caught the evening before (illustrative)</small>`;
+    document.querySelectorAll('.mo').forEach(m => { m.className = 'mo'; m.querySelector('i').style.height = 0; }); await sleep(100);
+    document.querySelectorAll('.mo').forEach(m => m.querySelector('i').style.height = m.querySelector('i').dataset.h + 'px'); await sleep(900);
+    for (const [i, m] of [...document.querySelectorAll('.mo')].entries()) { if (current !== 9) return; m.classList.add(mo[i].c ? 'c' : 'x'); await sleep(110); } },
+  async () => { show('map', 'maplbl'); $('scene').classList.add('away'); document.body.classList.add('calm'); document.querySelectorAll('.dot').forEach(d => d.style.fill = '#ffb347'); await sleep(400); document.querySelectorAll('.dot').forEach(d => d.style.fill = '#5cf2b4'); },
+];
+const steps = [...document.querySelectorAll('.step')];
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const i = +e.target.dataset.s; steps.forEach(s => s.classList.toggle('on', s === e.target)); if (i !== current) { current = i; SCENES[i](); } } }), { rootMargin: '-45% 0px -45% 0px' });
+steps.forEach(s => io.observe(s));
+addEventListener('scroll', () => $('prog').style.width = (scrollY / (document.body.scrollHeight - innerHeight) * 100) + '%');
+SCENES[0]();
 </script>
 </body>
 </html>
