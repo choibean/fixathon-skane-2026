@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
-import { FullValue, Ladder, Outlook, RecordButton, billedMask, useExtras } from '@/components/Extras';
+import { FullValue, Outlook, RecordButton, billedMask, useExtras } from '@/components/Extras';
 import { COLORS, Stack } from '@/components/OnboardPanel';
 
 // ---------------------------------------------------------------- types (subset of /api/automate)
@@ -253,7 +253,6 @@ export default function AutomatePanel() {
         <span className="ml-auto text-xs text-muted-foreground">{result?.site.meter?.label ? <>Load: {result.site.meter.label}</> : 'Real meter of an anonymous factory; machine split modelled'} · real SE4 prices · <b>the operator carries out the tasks</b>; nothing is switched remotely</span>
       </CardContent></Card>
 
-      <Ladder extras={extras} />
       <Outlook extras={extras} />
       {error && <Alert variant="destructive"><CircleAlert /><AlertTitle>Could not plan this day</AlertTitle><AlertDescription>{error}</AlertDescription></Alert>}
       {!result && busy && <div className="space-y-4"><Skeleton className="h-40 rounded-xl" /><Skeleton className="h-72 rounded-xl" /></div>}
