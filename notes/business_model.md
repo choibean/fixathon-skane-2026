@@ -103,3 +103,15 @@ Skåne (~18% of Swedish manufacturers): ~2–5 MW (niches), 4–9 MW (qualified)
 | All qualified | 20–50 MW / 400–1,050 MW | 80–200 GWh / 1.6–3 TWh | 55–140 GWh / 1.1–2.1 TWh |
 | All SME manufacturers | 50–130 MW / 3.4–7.2 GW | 0.3–0.6 TWh / 20–40 TWh | 0.2–0.4 TWh / 14–28 TWh |
 MW = how much lower the peak is, every month. Money in the tables above is per year.
+
+### Energy per year by niche, full penetration (estimate: ~7% of kWh saved, ~10% moved)
+| Niche | Saved per yr SE / EU | Moved per yr SE / EU | Peak lowered SE / EU |
+|---|---|---|---|
+| Injection moulding | 9–42 GWh / 0.6–1.7 TWh | 13–60 GWh / 0.8–2.4 TWh | 4.5–21 / 300–840 MW |
+| Heat treatment | ~7 GWh / ~0.1 TWh | ~10 GWh / ~0.15 TWh | 3–4 / 42–60 MW |
+| Industrial laundries | ~3 GWh / ~0.08 TWh | ~4.5 GWh / ~0.12 TWh | 1.4–2.3 / 36–60 MW |
+| **Total** | **19–52 GWh / 0.8–1.9 TWh** | **27–75 GWh / 1.1–2.7 TWh** | **9–27 / 380–960 MW** |
+MW is capacity (held all year); GWh/TWh is energy per year. Only "saved" replaces generation; "moved" compares to peak capacity.
+
+### Power plant comparison (working estimates, being verified)
+Producing 0.8–1.9 TWh/yr: gas CCGT ~200–450 MW, build €0.2–0.5bn, run €70–160M/yr; onshore wind ~300–720 MW, €0.4–1.1bn, €12–30M/yr; solar ~0.8–1.8 GW, €0.4–1.3bn, €10–25M/yr. Covering 380–960 MW of peak with gas peakers: ~€0.6–0.9M/MW → €0.2–0.9bn. Pitch: "as much electricity as a mid-sized power plant, and nearly 1 GW of peak, with software and the factory's own staff."
