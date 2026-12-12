@@ -1,0 +1,68 @@
+{
+  "about": "Modelled figures from a multi-model AI analysis (Grok 4.7, GPT-6.2 Sol Pro, Claude Opus 5.5 partial), 12 Dec 2026. Models, not customer results. Region: Sweden SE4 (Skane) unless noted.",
+  "currency": "SEK",
+  "fx_sek_per_eur": 11.25,
+  "our_fee_per_site_per_year": { "sek": 45000, "eur": 4000 },
+  "energy_is_moved_not_reduced": true,
+  "price_assumptions": {
+    "spot_2025_ore_per_kwh": { "SE3": 51.2, "SE4": 67.0 },
+    "capacity_tariffs": [
+      { "grid_company": "Skanska Energi", "voltage": "LV >200 A", "year": 2026, "subscribed_sek_per_kw_month": 72, "monthly_peak_sek_per_kw_month": 44, "source_model": "Grok" },
+      { "grid_company": "E.ON (southern local grid)", "voltage": "400 V", "period": "Q4 2026", "demand_sek_per_kw_month": 120.8, "source_model": "GPT" },
+      { "grid_company": "Kraftringen", "voltage": "HV", "year": 2026, "effective_sek_per_kw_month": 71, "source_model": "Grok" }
+    ],
+    "eu_industrial_price_eur_per_mwh": { "value": 180, "band": "500-2,000 MWh/yr", "source": "Eurostat" }
+  },
+  "niches": [
+    {
+      "rank": 1,
+      "niche": "Batch heat treatment",
+      "fit": "best saving per site",
+      "examples": [
+        { "model": "GPT-6.2 Sol Pro", "mwh_per_month": 150, "peak_kw": 600, "peak_cut_kw": 100, "energy_moved_mwh_per_month": 15, "bill_per_month": 259471, "saving_per_month": 16021, "saving_pct": 6.2, "payback_months": 2.8 },
+        { "model": "Grok 4.7", "mwh_per_month": 208, "peak_kw": 700, "bill_per_month": 248000, "saving_per_month": 17200 },
+        { "model": "Claude Opus 5.5", "mwh_per_month": 333, "peak_kw": 1200, "saving_per_month": 17200, "saving_pct": 5, "payback_months": 2.6, "payback_months_conservative": 5 }
+      ]
+    },
+    {
+      "rank": 2,
+      "niche": "Plastic injection moulding",
+      "fit": "best balance of saving, flexibility and number of sites",
+      "examples": [
+        { "model": "Grok 4.7", "mwh_per_month": 167, "peak_kw": 600, "peak_cut_kw": 72, "energy_moved_mwh_per_month": 13.3, "bill_per_month": 203350, "saving_per_month": 11020, "saving_pct": 5.4, "payback_months": 4.1, "half_compliance_saving_per_month": 5500, "half_compliance_payback_months": 8.2 },
+        { "model": "GPT-6.2 Sol Pro", "mwh_per_month": 120, "peak_kw": 450, "peak_cut_kw": 65, "energy_moved_mwh_per_month": 9, "saving_per_month": 10220, "saving_pct": 5.0 }
+      ]
+    },
+    {
+      "rank": 3,
+      "niche": "Metal job shops (CNC, sheet metal, stamping)",
+      "fit": "largest pool of sites; only shops above ~300 kW on a real kW tariff",
+      "examples": [
+        { "model": "GPT-6.2 Sol Pro", "mwh_per_month": 80, "peak_kw": 360, "peak_cut_kw": 60, "energy_moved_mwh_per_month": 5, "saving_per_month": 8560, "saving_pct": 6.0 },
+        { "model": "Grok 4.7", "mwh_per_month": 100, "peak_kw": 400, "bill_per_month": 126000, "saving_per_month": 6800, "saving_pct": 5 }
+      ]
+    },
+    {
+      "rank": "wildcard",
+      "niche": "Industrial laundries",
+      "fit": "sharp morning peaks, great demo story",
+      "examples": [
+        { "model": "Grok 4.7", "mwh_per_month": 83, "peak_kw": 300, "saving_per_month": 8300, "payback_months": 5.5 },
+        { "model": "GPT-6.2 Sol Pro", "mwh_per_month": 80, "peak_kw": 330, "peak_cut_kw": 50, "energy_moved_mwh_per_month": 6, "saving_per_month": 7620 }
+      ]
+    }
+  ],
+  "poor_fits": ["container and flat glass", "pulp and paper", "primary steel", "continuous chemicals", "24/7 dairies and slaughter lines", "most foundries", "bakeries", "electroplating", "sites without a kW charge"],
+  "market": {
+    "qualified_sites": { "sweden": { "grok": 400, "gpt": 600 }, "eu27": { "grok": 8000, "gpt": 15000, "opus": 15000 } },
+    "customer_savings_eur_per_year": {
+      "adoption_5pct": { "grok": 4000000, "gpt": 4500000, "opus": 14000000 },
+      "adoption_20pct": { "grok": 16000000, "gpt": 18000000, "opus": 58000000 }
+    },
+    "peak_reduced_mw_at_20pct": { "grok": 80, "gpt": 120 },
+    "energy_moved_gwh_per_year_at_20pct": { "grok": 160, "gpt": 180 },
+    "realistic_first_years": { "grok": { "sites": 25, "arr_sek": 1100000 }, "gpt": { "sites": 30, "arr_sek": 1350000 } },
+    "co2_claim_sweden": "do not claim"
+  },
+  "sales_rule": { "min_modelled_gross_saving_sek_per_year": 90000, "fee_break_even_peak_cut_kw_on_eon_lv": 31 }
+}

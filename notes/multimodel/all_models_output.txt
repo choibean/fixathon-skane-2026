@@ -1,0 +1,992 @@
+Question
+ROLE You are a senior energy-market analyst and startup strategist (Swedish and EU industrial electricity, grid capacity tariffs, demand-side flexibility). We pitch at a "Business idea hackathon x AI prompting – Energy Fixathon" in Sweden; the jury includes ABB, Tech Forward, Lund University (LU Innovation) and Norrsken. Use web search. Cite a source for every number. Where data is missing, make a clearly labelled estimate and show the calculation. Be honest: say where our idea fits badly. OUR IDEA Thousands of European factories overpay for electricity peaks they could avoid. Our AI needs only data they already have – the last 12 months of interval meter data from their grid company plus a list of their machines with technical specs. Each evening it tells the operator which machines to start when tomorrow, to cut peak/capacity charges and energy cost. No sensors, no hardware, no control of machines (advice only). Pilot: we replay the customer's last 12 months at a fixed price to show what they would have saved. Price idea: about 45,000 SEK (about 4,000 EUR) per site per year. What saves money with our approach: (1) lower monthly capacity/peak charges by staggering machine starts and shifting flexible loads; (2) lower energy cost by moving flexible loads to cheaper hours (spot price); (3) avoiding a higher subscribed capacity or a costly grid upgrade. Continuous 24/7 processes with no flexibility benefit little – say so. TASK 1 – BEST NICHES IN SWEDEN AND EUROPE (main task, most detail here) Evaluate at least these segments, and add others you think fit better: glass making (container, flat, specialty), discrete metal parts (machining, stamping, sheet metal, forging, die-casting), heat treatment, foundries, electroplating/surface treatment, plastics injection moulding, food processing and bakeries, cold storage, industrial laundries, sawmills and wood drying kilns, concrete/precast, printing and packaging. a) Main table, one row per segment: Segment | No. of sites Sweden | No. of sites EU-27 | Typical electricity use per site (MWh/year) | Typical peak demand (kW) | Typical monthly electricity bill per site in EUR and SEK, split into energy cost and grid/capacity (peak) charges | Main flexible loads | Realistic saving with our solution (% and EUR/SEK per month per site) | Fit score 1–5 | Confidence (high/medium/low) and source. Use current reference prices: Swedish spot prices for SE3 and SE4 (2025–2026), Swedish industrial capacity tariffs (for example E.ON in Skåne, SEK per kW per month), and EU average industrial electricity prices (Eurostat). State which prices you used. b) Rank the TOP 5 niches by: savings per site per month, share of the bill that is peak/capacity charges, load flexibility, number of sites, and speed of decision. For each of the top 5, explain in 3 bullets why it is a crystal-clear use case and which machines create the peaks. c) Worked example for the No. 1 niche: one typical Swedish site in Skåne (SE4). Show the monthly bill today, the monthly bill with our solution, and the payback time on our 45,000 SEK yearly fee, with each step of the calculation. d) Name 10 real companies or sites in Sweden (preferably Skåne and southern Sweden) in the top niches that would be ideal first pilots, with reason and source. Mark which ones are known ABB customers, if any. TASK 2 – MARKET SIZE AND TOTAL SAVINGS a) TAM / SAM / SOM for Sweden and for EU-27: number of target sites × our yearly price. Show the formula and every assumption. b) Total yearly savings for customers in EUR if we reach 1%, 5% and 20% of target sites in Sweden and in EU-27. Also give the peak demand reduced (MW), the energy shifted (GWh/year) and, where reasonable, CO2 avoided (tonnes/year). c) One sentence with the single most defensible "Europe-wide savings" number we can say on stage, and its main caveat. TASK 3 – COMPETITION (short) Table of the 10 most relevant competitors: Company | Country | What they do | Target customer | Pricing model | Overlap with us (high/medium/low) | Our clearest difference. Include Nordic startups, global energy-management platforms (ABB, Siemens, Schneider), utility energy services, flexibility aggregators and battery providers, and energy consultants. Then: why has nobody solved this well for small and mid-sized factories, and which 3 competitors will the jury most likely mention? TASK 4 – QUICK FACT-CHECK OF OUR PITCH CLAIMS (table: Claim | Verified / Partly / Unverified / False | Correct figure | Source) a) Swedish grid companies must provide interval data (hourly or 15-minute) to customers. b) From April 2027, about 800 Swedish industrial companies must map their energy use (EU Energy Efficiency Directive recast / Swedish law). Give the thresholds. c) Swedish factories lose 0.6–1.4 billion SEK per year on waste and peaks. d) A light-industry site saves 180–430k SEK per year; is 45k SEK per year credible? e) Grid capacity shortage in Skåne (E.ON) and Svenska kraftnät pausing large new connections. f) ABB's 2026 survey of Swedish industry: "the problem is execution, not technology"; 31% cite downtime risk. TASK 5 – PITCH NUMBERS a) A one-sentence pitch, max 25 words, using our best niche. b) The 3 numbers we should say on stage (monthly saving per site in the best niche, number of target sites, total European savings), each with its source or calculation. FORMAT English. Start with an executive summary of max 8 lines: the best niche, the typical monthly saving per site, total European savings per year, the biggest risk. Then the tasks in order, with headings and tables. Keep text short; put the effort into the numbers. List all sources at the end.
+I will ground the niche ranking, tariffs, and pitch claims in current Swedish and EU sources before estimating savings.Tariff and regulation figures are in; next I need site counts, industrial peak charges, and the specific pitch claims.Best niche is multi-machine injection moulding in southern Sweden, not glass, foundries or 24/7 process plants. A modelled 600 kW Skåne plastics site saves about 11,000 SEK a month (about 980 EUR) once a lower peak has reset the capacity fee — roughly 2.9× a 45,000 SEK fee, and only if operators follow the advice. Europe-wide, 5% of an estimated 8,000 target sites is about 4 million EUR a year in customer savings. That figure is a model, not a measured result. Biggest risk: one missed morning peak wipes the annual capacity saving, and after 2026 many smaller Swedish connections do not pay a high monthly kW fee at all.
+Prices used throughout: SE4 spot 2025 full year 67.0 öre/kWh excl. VAT; SE3 51.2 öre/kWh. SE4 2026 to 12 Dec was 121.8 öre/kWh — an outlier, not the base case. FX 11.27 SEK/EUR on 12 Dec 2026. Manufacturing process tax effectively 0.6 öre/kWh after refund (standard rate 36.0). Capacity reference for the worked example: Skånska Energi low-voltage above 200 A, from 1 Jan 2026, 72 SEK/kW/month on subscribed power plus 44 SEK/kW/month on the monthly peak, ex VAT. Eurostat H2 2025, band 500–2,000 MWh, all taxes: EU 18.37 cent/kWh, Sweden 9.70.
+TASK 1 – NICHES
+Site counts are enterprises, not plants. Sweden had 45,810 manufacturing enterprises and 65,084 local units in 2024, about 1.4 sites per enterprise. “Sites” below means enterprises with 20 or more persons employed unless marked ESTIMATE. Sub-segments Eurostat does not split (injection vs all plastics, laundries, cold stores, bakeries, plating, precast, heat treatment) are estimates. Every saving is a model, not a customer result.
+Bill formula, SE4, manufacturing, ex VAT: energy = annual MWh × 800 SEK/MWh / 12. The 800 is 67.0 spot + 2 öre supplier markup (ESTIMATE) + 10.4 öre grid energy (Skånska formula 7.0 + 0.05 × 67) + 0.6 öre tax. Capacity = peak kW × 116 SEK/kW/month (72 subscribed + 44 monthly). Saving = peak cut × 116, plus shifted MWh × 200 SEK/MWh (20 öre/kWh day-ahead spread, ESTIMATE). Steady state, after the subscribed power has reset. Year 1 is lower, because the 72 SEK component uses the six highest months.
+Segment
+Sites SE
+Sites EU-27
+MWh/yr
+Peak kW
+Monthly bill, energy / capacity
+Flexible loads
+Modelled saving
+Fit
+Confidence
+Glass (container, flat, specialty)
+<10 melting sites ESTIMATE. Only Nordic container plant is Ardagh Limmared; float at Halmstad; auto glass at Eslöv
+Low hundreds ESTIMATE
+30,000
+4,000
+2.0m / 0.46m SEK (177k / 41k EUR). Furnace is flat
+Compressors, lehrs only. Furnace cannot move
+~9,000 SEK (0.4%). Not a sale
+1
+Sites low; process high. Bad fit
+Discrete metal, machining
+C25 20+: 587. Job-shop subset ~200 ESTIMATE
+C25 20+: 32,235. Job-shop subset ~6,000 ESTIMATE
+1,200
+400
+80k / 46k SEK (7.1k / 4.1k EUR). Capacity ~37%
+CNC starts, compressors, washers, tool heat
+~6,800 SEK / 600 EUR (5%). ~81k SEK/yr
+4
+Count high for C25; subset medium
+Stamping, sheet, forging
+Inside C25; no clean split. Tens of larger lines ESTIMATE
+Inside C25
+2,000
+700
+133k / 81k SEK
+Presses once running are not flexible
+~5,100 SEK. Fee barely clears
+2
+Low
+Heat treatment
+~40 standalone ESTIMATE; many sit inside C25
+~600 ESTIMATE
+2,500
+700
+167k / 81k SEK (15k / 7.2k EUR). Capacity ~33%
+Furnace cycles, if not the bottleneck
+~17,200 SEK / 1,530 EUR. Highest per site
+4
+Saving medium; site count low
+Foundries
+~100 active
+~2,000 ESTIMATE
+4,000
+1,200
+267k / 139k SEK
+Holding furnaces sometimes; melt often is not
+~8,200 SEK on paper. Do not bank it
+2
+Count high (SE); flexibility low
+Electroplating
+~80 ESTIMATE
+~1,500 ESTIMATE
+800
+250
+53k / 29k SEK
+Bath heat, some rectifiers
+~4,000 SEK. Below the fee
+3
+Low
+Plastics injection moulding
+C22 20+: 142. Injection subset ~90 ESTIMATE
+C22 20+: 11,817. Injection subset ~6,000 ESTIMATE
+2,000
+600
+133k / 70k SEK (11.8k / 6.2k EUR). Capacity 34%
+Machine starts, barrel heat, dryers, chillers, compressors
+~11,000 SEK / 980 EUR (7%). ~132k SEK/yr
+5
+Best balance. Count medium
+Food processing
+C10 20+: 312. Batch+cold subset ~80 ESTIMATE
+C10 20+: 28,293. Flexible subset ~4,000 ESTIMATE
+1,800
+450
+120k / 52k SEK
+Refrigeration, CIP, batch cookers. Not 24/7 lines
+~7,200 SEK
+3
+Count high; fit mixed
+Bakeries
+~40 industrial ESTIMATE, inside C10
+Low thousands ESTIMATE
+600
+200
+40k / 23k SEK
+Mixer and which oven starts. Oven cycle itself does not move
+~1,800 SEK. Fee does not pay
+2
+Low
+Cold storage
+~60 large ESTIMATE (often NACE 52, not manufacturing)
+~2,500 ESTIMATE
+2,500
+450
+167k / 52k SEK. Capacity only 24%
+Compressors, thermal mass
+~10,600 SEK / 940 EUR, mostly price shift
+4
+Saving medium; competition high
+Industrial laundries
+~45 ESTIMATE
+~1,200 ESTIMATE
+1,000
+300
+67k / 35k SEK. Capacity 34%
+Washers, dryers, ironers. Sharp morning peaks
+~8,300 SEK / 730 EUR. ~99k SEK/yr
+5
+Ops high; counts low
+Sawmills and kilns
+C16 20+: 172, of which sawmills with kilns ~80 ESTIMATE
+C16 20+: ~6,900
+1,500 electricity. Heat ~3–4× electricity
+350
+Electricity 100k / 41k SEK. Heat is the real bill
+Kiln fans somewhat. Biomass heat is outside this product
+~3,400 SEK on the power bill
+2
+Electricity share high (source); product fit low
+Concrete / precast
+Inside C23 20+: 85. Precast ~40 ESTIMATE
+Inside C23 20+: ~7,300
+700
+250
+47k / 29k SEK
+Morning batch mixer
+~3,900 SEK. Seasonal
+3
+Low
+Printing and packaging
+C18 20+: 54
+C18 20+: ~4,000 (EU total is an Eurostat estimate)
+1,200
+350
+80k / 41k SEK
+Little. Presses dislike stops
+~2,600 SEK
+2
+Count high; flexibility low
+Eurostat 2024 enterprise counts: Sweden C10 3,724 (20+: 312), C16 4,068 (172), C18 2,209 (54), C22 1,043 (142), C23 1,831 (85), C24 282 (80), C25 8,467 (587). EU-27: C10 273,223 (20+: 28,293), C16 162,614, C18 ~100,000 (estimate flag), C22 55,124 (20+: 11,817), C23 93,301, C24 17,208, C25 412,787 (20+: 32,235). Sawmill electricity about 71 kWh per m³, of which drying about 43; heat about 243 kWh per m³, so this product misses most of the bill. Foundries: about 100 active, about 300,000 tonnes a year.
+Where the idea fits badly, say it on stage: container and flat glass, pulp and paper, primary steel, continuous chemicals, 24/7 dairies and slaughter lines, and any foundry whose melt is the constraint. A furnace that must stay hot does not have a start time to optimise. Sites on a pure energy tariff, including many smaller connections after the 2026 pause of mandatory effect fees, will not clear 45,000 SEK. Germany, the Netherlands and Belgium have stronger capacity prices than Sweden. Sweden is the right pilot market for data access, not the best economic market.
+1b. Top 5
+Ranked on saving per site, capacity share of the bill, real flexibility, number of sites, and how fast a plant manager can say yes.
+	•	Injection moulding
+	•	The peak is a coincidence, not a process need: 10–30 machines, dryers and chillers often start in the same hour.
+	•	The plant manager owns the start list. No group energy desk required. Decision in weeks, not a capex committee.
+	•	Capacity is about a third of a modelled SE4 bill, so a 10–15% peak cut is visible on the invoice.
+	•	Industrial laundries
+	•	Washers, tumblers and ironers are batch machines with a hard morning spike and slack later in the shift.
+	•	Operators already sequence loads. The product changes the sequence, it does not invent a new behaviour.
+	•	Fewer sites, but the use case is obvious in one meeting. Payback on 45,000 SEK is about 5–6 months in the model.
+	•	Machining job shops
+	•	Most sites of any niche. C25 is the largest manufacturing division in the EU, 412,787 enterprises.
+	•	Peaks come from coincident CNC starts, compressors and washers, not from the cutting itself.
+	•	Saving is thinner (~6,800 SEK/month). Only chase shops on a real kW tariff with 300 kW or more. Below that, 45,000 SEK does not pay.
+	•	Cold storage
+	•	Thermal mass lets compressors move hours without touching the product, if temperature limits are coded in.
+	•	Saving is mostly spot shift, not peak. Capacity is only about a quarter of the bill in the model.
+	•	Worse fit than it looks: aggregators and existing refrigeration controls already sit here. Advice-only loses to a controller.
+	•	Heat treatment
+	•	Highest modelled saving, about 17,000 SEK/month, because a furnace cycle can move to night if it is not the bottleneck.
+	•	The peak is the furnace bank and the quench/compressor load starting together.
+	•	Slower decision, and production will veto any slot that risks a late delivery. Sell only where furnaces already wait on the plan.
+1c. Worked example — injection moulding, Skåne, SE4
+Modelled site, not a named customer. 2,000 MWh/year, 600 kW peak, two shifts, about 15 machines. Tariff: Skånska Energi LV above 200 A, 2026. Energy price: 2025 SE4 spot.
+Today, average month
+	•	Energy: 2,000 / 12 × 800 SEK/MWh = 133,250 SEK
+	•	Subscribed power: 600 × 72 = 43,200 SEK
+	•	Monthly peak: 600 × 44 = 26,400 SEK
+	•	Fixed: 500 SEK
+	•	Total: 203,350 SEK (18,040 EUR). Capacity share 34%
+With the product, steady state, 12% lower peak (528 kW) and 8% of kWh moved at a 20 öre/kWh spread
+	•	Capacity: 528 × 116 = 61,248 SEK, save 8,352
+	•	Energy: 0.08 × 166.7 MWh × 200 SEK = 2,667 SEK
+	•	New bill: 192,330 SEK
+	•	Gross saving: 11,020 SEK/month = 132,200 SEK/year = 11,730 EUR/year
+Payback on 45,000 SEK
+	•	45,000 / 132,200 = 0.34 year = 4.1 months
+	•	Net of the fee: 87,200 SEK/year, 2.9×
+Two checks the jury will ask for
+	•	Operators follow half the advice (6% peak, 4% shift): saving 5,500 SEK/month = 66,000 SEK/year. Payback 8.2 months. Still positive, no longer an easy yes.
+	•	Same site on Kraftringen high-voltage 2026 (252 + 603 SEK/kW/year = 71 SEK/kW/month): capacity saving falls to about 5,100 SEK/month. Total about 7,800 SEK/month, 94,000 SEK/year, payback 5.8 months. Still works. A site with no kW charge does not.
+The 72 SEK subscribed component is the average of the six highest months. A good January does not cut it until those months roll off. And one uncontrolled morning can reset the annual subscription. The product has to be right on the expensive hours, not on the average hour.
+1d. First calls, southern Sweden
+Ideal means a multi-machine batch plant, not a logo.
+	•	Nolato Polymer, Torekov — injection moulding and assembly, Skåne. Clearest named pilot.
+	•	Nolato Polymer, Ängelholm — second site, same company. Run the replay on one site first.
+	•	Nolato MediTor, Torekov — medical moulding, about 120 people, three-shift. Weaker: less idle time to move. Do not lead with this site.
+	•	KB Components, Örkelljunga — injection, Skåne. Large group; ask for one plant, not corporate energy.
+	•	Rosti, Malmö — injection group. Same caveat. One Swedish plant, not the HQ.
+	•	Polykemi, Ystad — plastics, but compounding and extrusion are more continuous. Partial fit only.
+	•	Lyckeby Stärkelsen, Kristianstad — food, utilities plus batch starch. Known ABB customer (System 800xA). Partial fit. Useful if ABB is in the room; not the purest pilot.
+	•	Foodhills, Bjuv — food processing, pea factory, refrigeration and seasonal peaks. Partial fit.
+	•	Gislaved / Gnosjö plastics and metal shops — highest concentration of plastics manufacturers headquartered in Sweden is Gislaved. This is the SME hunting ground. Pull SNI 22.2 and 25.6 with 20–100 employees before naming more firms. Do not invent names on stage.
+	•	Ljunghäll, Södra Vi (Småland, not Skåne) — die-casting, 92 ABB robots on record. Known ABB customer. Medium-poor fit: the melt is the peak. Use it to show you will not force a bad niche onto an ABB logo.
+Do not call as pilots: Ardagh Limmared and Saint-Gobain Sekurit Eslöv (glass, furnace or continuous forming), Pågen’s ovens, pulp mills, SSAB. No other named site above was confirmed as an ABB customer in these sources except Lyckeby and Ljunghäll.
+TASK 2 – MARKET SIZE
+Definitions. TAM is loose: enterprises with 20+ people in the evaluated divisions, including bad fits. SAM is the filter: batch or multi-machine flexibility, a real capacity charge, and modelled saving high enough that 45,000 SEK pays back inside about eight months. SOM is what a new team can actually sign.
+Sweden
+	•	TAM: C10+C16+C18+C22+C23+C24+C25 enterprises 20+ = 312+172+54+142+85+80+587 = 1,432 × 45,000 SEK = 64 million SEK (5.7 million EUR). Includes sawmills, glass-related minerals and continuous metal. Not a sales target.
+	•	SAM: 90 injection + 150 machining job shops + 45 laundries + 40 cold stores + 40 heat treatment + 35 batch-food = 400 sites ESTIMATE × 45,000 = 18 million SEK/year (1.6 million EUR).
+	•	SOM, 24 months: 25 sites (about 6% of Swedish SAM) × 45,000 = 1.1 million SEK ARR. That is the honest hackathon number.
+EU-27
+	•	TAM: enterprises 50+ in C10, C16, C18, C22, C23, C24, C25 ≈ 38,000 × 4,000 EUR ≈ 150 million EUR. Loose.
+	•	SAM: 8,000 sites ESTIMATE (about half of flexible 50+ plastics and a thin slice of metal, food, laundries, cold stores and heat treatment, after dropping sites with no capacity charge or an existing controller) × 4,000 EUR = 32 million EUR/year.
+	•	SOM, year 5, if Nordics plus DACH works: 200 sites × 4,000 EUR = 0.8 million EUR ARR. Twenty percent of SAM is not a plan.
+Customer savings if the model holds. Blended gross saving 100,000 SEK/year in Sweden (8,900 EUR) and 10,000 EUR/year in the EU SAM (higher German and Dutch capacity prices, offset by weaker sites). Peak cut blended 50 kW. Energy shifted 100 MWh/site/year.
+Reach
+Sweden sites
+Sweden customer saving
+EU sites
+EU customer saving
+Peak cut
+Energy shifted
+1% of SAM
+4
+0.4 million SEK
+80
+0.8 million EUR
+4 MW
+8 GWh/yr
+5%
+20
+2.0 million SEK
+400
+4.0 million EUR
+20 MW
+40 GWh/yr
+20%
+80
+8.0 million SEK
+1,600
+16 million EUR
+80 MW
+160 GWh/yr
+CO2: do not claim it for Sweden. Production intensity was about 36 g/kWh in 2025; the system is about 99% low-carbon. Shifting a Swedish hour does not avoid meaningful CO2. Residual mix 2025 was 208.6 g/kWh, which is an accounting residual, not the effect of moving a dryer. For the EU 5% case, if half the shifted energy is in fossil-marginal hours at roughly 350 g/kWh (ESTIMATE, not a Swedish figure), the order of magnitude is 5–10 thousand tonnes a year. Say that only with the caveat, or leave CO2 off the slide.
+Stage line, the only Europe-wide number that survives a question: five percent of an estimated 8,000 European batch factories would save about 4 million euro a year — a model, and it excludes every plant that cannot move a machine.
+TASK 3 – COMPETITION
+Company
+Country
+What they do
+Target
+Pricing
+Overlap
+Our difference
+encentive (flexOn)
+Germany
+AI schedules and controls industrial loads, peak shaving, spot
+Industry, often >5 GWh
+Project / software; also trades
+High
+They control assets and want large sites. We advise from data the site already has
+ABB Ability OPTIMAX / Energy Manager
+Switzerland / Sweden
+Forecasting, monitoring, procurement, optimisation
+Large industry
+Project + service
+Medium
+Needs a project and usually hardware. Not a 45,000 SEK SME product
+Siemens Energy Manager / SIMATIC
+Germany
+EMS inside the automation stack
+Large plants already on Siemens
+Licence + integration
+Medium
+Same. Sells to the automation budget, not the plant manager’s peak bill
+Schneider EcoStruxure Power
+France
+Metering, power monitoring
+C&I with Schneider gear
+Hardware + software
+Low–medium
+Hardware-first. We install nothing
+Sympower
+Netherlands, active in Sweden
+Aggregates industrial flexibility into FCR and other reserves
+Sites with MW they can turn down
+Share of market revenue
+Medium
+They need controllable MW and a market bid. A 70 kW stagger is not their product. Uddeholm is 13 MW of furnaces
+CheckWatt
+Sweden
+VPP, batteries, small assets
+Batteries, property
+Share of flexibility revenue
+Low
+Different asset
+NODES (Sthlmflex, Effekthandel Väst)
+Norway / Sweden
+Local flexibility market platform
+DSOs and flexible customers
+Market fees
+Low
+A market, not a morning start list
+Certified energy auditors (EKL)
+Sweden
+Four-yearly audit and action plan
+Firms above the energy threshold
+~150,000 SEK consultant cost inside a ~300,000 SEK audit
+Medium
+A report, not a daily instruction. We are cheaper than one audit and useless without compliance
+Battery peak-shave (Polarium, Emaldo, local installers)
+Sweden / global
+Cut the kW peak with storage
+Anyone with a high kW fee
+Capex, sometimes service
+Medium
+A worked Swedish workshop saved about 58,000 SEK/year of power charges with a battery. We sell no steel. We also cannot guarantee the peak if the operator ignores us
+E.ON / Vattenfall energy services
+Sweden / Germany
+Own the tariff, the meter file, and often an efficiency offer
+Their grid and supply customers
+Bundled or project
+Medium, strategic
+They already hold the 12-month file. A utility product is the real threat, not ABB
+Nobody has productised this for small and mid-sized factories because the saving is 70,000–150,000 SEK, which will not pay an ABB project team; because advice that is ignored saves nothing and the vendor still gets blamed; because every DSO calculates the peak differently; and because production will not risk a late order for an energy line item. ABB’s own Swedish cut says the barrier is cost (43%), downtime risk (31%) and digital skill (28%). Aggregators want megawatts. Battery firms want capex. The gap is real. It is also a gap because the money is small and the compliance risk is high.
+The jury will name ABB, Siemens or Schneider, and either Sympower or “why not a battery”. Have the one-line difference ready: they sell hardware, control or megawatts; we sell a replay of last year and a start list, and we walk away if the site cannot move a machine.
+TASK 4 – FACT-CHECK
+Claim
+Verdict
+Correct figure
+Source
+a. Grid companies must provide interval data
+Verified, with a nuance
+The grid company must measure quantity and how it is spread over time. From 1 Nov 2023 a customer can demand quarterly measurement. From 5 Jan 2025, EU access rules require meter values to be made available, including to a third party the customer authorises. A clean 12-month file is not automatic on day one; the right to it is real
+Ei, measurement of electricity
+b. From April 2027, about 800 industrial companies must map energy use
+Partly
+Thresholds: average annual energy, all carriers, over three years, above 10 TJ (2.78 GWh) → audit; above 85 TJ (23.6 GWh) → energy management system. Proposition: law planned for 1 April 2027. About 800 industrial companies and about 3,100 in other sectors fall under the audit rule. Energimyndigheten draft: about 4,800 companies in total, about 850 needing a management system. First audit for those in scope at entry is generally 1 April 2028, not April 2027. Not electricity-only, and not “must map from April 2027”
+Government proposition 2026/27:20; Energimyndigheten; Sveriges Allmännytta
+c. Swedish factories lose 0.6–1.4 billion SEK a year on waste and peaks
+Unverified
+No official figure found. Do not say it. Swedish industry used 44.4 TWh of electricity in 2024. That does not imply a waste number
+Energimyndigheten, industrial energy use 2024
+d. A light-industry site saves 180–430k SEK/year; 45k is credible
+Partly. The range is the top end, not the typical site
+Our SE4 model: a 600 kW plastics plant saves about 132k SEK/year if advice is followed, about 66k if it is half-followed. 180–430k needs roughly a 1–1.5 MW peak, a high kW tariff and high compliance, or an avoided connection. 45k is credible against a 130k gross saving (payback ~4 months) and marginal below ~70k. It is not credible for bakeries, plating shops or flat loads
+This model; Emaldo workshop example saved 57,540 SEK/year of power charges on a 60 kW cut, a useful floor
+e. Capacity shortage in Skåne and Svenska kraftnät pausing new connections
+Partly. Overstated for factories
+From 3 Dec 2026 to 30 June 2027, Svenska kraftnät gives no new connection decisions for withdrawals of 50 MW or more, nationwide, driven by data centres. Skåne’s transmission consumption queue is about 50 MW. E.ON’s Skåne plan: transfer need from 2,250 MW to 2,660 MW by 2036, +410 MW. Real tightness, not a freeze on a 1 MW factory. E.ON has also said western Skåne gained large amounts of capacity after earlier transmission builds. Do not tell the jury factories cannot connect
+Svenska kraftnät; E.ON network-development reporting
+f. ABB 2026 survey: execution, not technology; 31% cite downtime
+Partly
+31% of Swedish respondents cite downtime and disruption risk. Also 43% cost and 28% lack of digital skill. 64% have invested in efficiency, 34% plan to within 12 months. Survey of 2,700 decision-makers in 15 countries. Per Nyberg’s point is that the challenge is turning intent into implementation that works in practice. The sentence “the problem is execution, not technology” is a fair paraphrase, not a published quote. Do not put it in quotation marks
+ABB news, 10 March 2026
+TASK 5 – PITCH NUMBERS
+a. We tell injection-moulding plants which machines to start tomorrow, and cut the peak charge.
+b. Three numbers, and only these:
+	•	About 11,000 SEK a month at a typical 600 kW Skåne plastics plant. Model: 2025 SE4 spot, Skånska Energi 2026 tariff, 12% peak cut, 8% of kWh shifted. Payback on 45,000 SEK is about four months if the operator complies.
+	•	About 400 Swedish target sites. Eurostat 2024 enterprises with 20+ people, then a flexibility filter. Not 45,810 manufacturers.
+	•	About 4 million euro a year if 5% of an estimated 8,000 European batch factories adopt. Model. Excludes 24/7 process industry. Not a CO2 claim.
+Say the downside in the same breath: if they ignore half the start list, payback slips toward eight months, and if the site has no kW charge, there is no sale.
+Sources
+	•	Spot, SE3/SE4 2025 and 2026: elspotpriser.se, el price history; Spotwatts, Sweden price history.
+	•	FX: exchange-rates.org, 1 EUR = 11.27 SEK, 12 Dec 2026.
+	•	Skånska Energi LV and HV tariffs, 1 Jan 2026: skanska-energi.se.
+	•	Kraftringen HV 2026: kraftringen.se price list, 252 SEK/kW/year subscription, 603 SEK/kW/year power charge.
+	•	Eurostat industrial prices H2 2025: Eurostat news, non-household electricity, band 500–2,000 MWh, nrg_pc_205.
+	•	Industrial tax: Riksrevisionen, reduced rate 0.6 öre/kWh vs 36 öre; Vattenfall, 2026 refund rules.
+	•	Effect-fee pause 2026: government stopped the universal requirement 13 March 2026; Ei repealed the rules in June 2026. E.ON and Vattenfall paused introduction for smaller connections. Larger effect subscriptions remain.
+	•	Enterprise counts 2024: Eurostat Structural Business Statistics (sbs_ovw_act, sbs_sc_ovw), extracted by Demand Range, 27 Oct 2026. Sweden local units 65,084 vs 45,810 enterprises.
+	•	Foundries: Svenska Gjuteriföreningen, about 100 active foundries, 2024.
+	•	Sawmill energy split: Andersson et al., Energy, 2019, Swedish wood industry.
+	•	Metering rights: Energimarknadsinspektionen, mätning av el.
+	•	EED / Swedish law: Energimyndigheten; proposition 2026/27:20; Sveriges Allmännytta on dates.
+	•	Svenska kraftnät pause: svk.se, 3 Dec 2026. Queue by county: svk.se, reviewed 8 Dec 2026. E.ON Skåne +410 MW: E.ON / Energinyheter, 1 Oct 2026.
+	•	ABB survey: new.abb.com, 10 March 2026, Swedish release.
+	•	Industrial electricity 2024: Energimyndigheten, 44.4 TWh.
+	•	CO2: Global Grid / Ember-type production intensity, Sweden 2025, about 36 g/kWh; Ei residual mix 2025, 208.6 g/kWh.
+	•	Companies: nolato.com (Torekov, Ängelholm, MediTor); RevenueBase (Rosti Malmö, KB Components Örkelljunga, Polykemi Ystad, Gislaved concentration); ABB (Lyckeby 800xA; Ljunghäll robots); Foodhills Bjuv, Sydsvenskan reporting 2026; Ardagh, only Nordic container glass, Limmared.
+	•	Competitors: encentive.de; Sympower Uddeholm case (13 MW FCR-D); Emaldo peak-shave example, 57,540 SEK/year.
+	•	IKEM: about 1,050 rubber and plastics companies in Sweden, mostly SMEs.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+GPT SOL PRO OUTPUT
+
+Executive summary
+Start with contract heat treaters in southern Sweden that run electric batch furnaces. Sell to plants with overlapping furnace ramps, not to anything simply labelled “heat treatment.” Modelled saving: SEK 16,000 (€1,420) per month for a qualified Skåne site, before the software fee. This is a worked example, not a customer result. (eon.se) EU-27 scenario: €18 million a year in gross customer savings if 3,000 qualified sites each save €6,000. This is an adoption scenario, not a measured market total. Biggest risk: the grid meter shows when the peak happened, not which batch can move. Keep “no new hardware”; drop “meter data and machine specs are all we need.”
+Task 1 — Best niches in Sweden and Europe
+1a. Prices, assumptions and segment economics
+Price references, as of December 12, 2026. All currency conversions use SEK 11.25/€, the planning rate implied by your proposed SEK 45,000 = €4,000 price, not a live FX quote.
+Reference
+What the model uses
+Nord Pool day-ahead spot
+2025 full year: SE3 SEK 512/MWh, SE4 SEK 670/MWh. January 1–October 22, 2026, the verified exchange snapshot: SE3 SEK 774/MWh, SE4 SEK 1,000/MWh. Use rounded SEK 1,000/MWh for the SE4 screening case, plus an assumed SEK 50/MWh supplier adder. This is not a full-year 2026 average or a plant’s load-weighted price. (data.nordpoolgroup.com)
+E.ON southern local grid, October 1–December 31, 2026
+400 V: SEK 120.80/kW/month, 721/month fixed and 134.80/MWh + 5.1% of spot for transfer. 10–20 kV: 92/kW/month, 3,374/month fixed and 88.40/MWh + 5.1% of spot. E.ON’s low-voltage demand charge uses the highest hourly average of the month; the spot-linked transfer component is calculated by interval. Its published 2027 low-voltage demand rate is SEK 123.70/kW/month, but other components change too. (eon.se)
+Tax and EU benchmark
+Exclude VAT. Assume SEK 6/MWh net electricity tax for eligible manufacturing-process load, SEK 360/MWh for standalone cold storage and laundry unless eligibility is confirmed. Eurostat’s H1 2026 EU non-household benchmark was €180/MWh for 500 to <2,000 MWh/year, excluding VAT and other recoverable taxes and levies. It is an all-in benchmark, not a spot price or an EU demand tariff. At that benchmark, the worked site’s 150 MWh/month × €180 = €27,000/month; the Swedish model below is €23,100/month. Don’t add E.ON fees to the Eurostat price. (www4.skatteverket.se)
+How to read the table. Loads and savings are engineering scenarios for plausible sales prospects, not measured sector medians. P → ΔP / S means baseline billed peak in kW → assumed reduction in billed kW / MWh shifted per month. Monthly volume Q = annual MWh ÷ 12. Supply cost = Q × 1,050; other grid and tax = fixed fee + Q × (transfer rate + tax); demand cost = P × demand rate. Savings = ΔP × demand rate + S × 250 × 1.051, using an assumed realised spot spread of SEK 250/MWh and unchanged total MWh. The percentage is of the full modelled bill. All money cells are kSEK / k€ per month. HV uses the high-voltage price illustration; actual connection terms, reactive-power charges and tax eligibility must be checked. (eon.se)
+Segment
+Swedish sites est.
+EU-27 sites est.
+MWh/yr
+P → ΔP / S
+Supply
+Other grid + tax
+Peak charge
+Main flexible loads or constraint
+Gross saving: %; kSEK / k€
+Fit /5; confidence / count basis
+Container glass, primary melt (HV)
+1 identified
+~145
+24,000
+4,000 → 20 / 10
+2,100 / 186.67
+294.2 / 26.15
+368 / 32.71
+Batch-house drives and compressors; leave the melt alone
+0.16%; 4.47 / 0.40
+1; Low, G
+Flat glass, primary float (HV)
+0 identified
+~45
+48,000
+7,000 → 0 / 0
+4,200 / 373.33
+585.0 / 52.00
+644 / 57.24
+Continuous furnace, float bath and annealing; not a start-time product
+0%; 0 / 0
+1; Medium on poor fit, low on economics, G
+Specialty glass
+~10
+~400
+3,600
+800 → 15 / 4
+315 / 28.00
+58.3 / 5.18
+96.6 / 8.59
+Batch annealing or finishing only; recipe-dependent
+0.61%; 2.86 / 0.25
+2; Low, G
+Discrete metal parts: CNC, stamping, sheet metal
+~750
+~30,000
+960
+360 → 60 / 5
+84 / 7.47
+16.1 / 1.43
+43.5 / 3.87
+Presses, laser cells, compressors, washers; stagger job windows
+5.96%; 8.56 / 0.76
+4; Low, M
+Forging
+~25
+~1,000
+2,400
+700 → 45 / 8
+210 / 18.67
+39.1 / 3.47
+84.6 / 7.52
+Induction billet heaters and presses; move whole production lots
+2.26%; 7.54 / 0.67
+3; Low, M
+Die-casting
+~15
+~700
+3,600
+850 → 60 / 10
+315 / 28.00
+58.3 / 5.18
+102.7 / 9.13
+Cell preheat, trim presses, cooling; tightly coupled to melt/hold
+2.07%; 9.88 / 0.88
+3; Low, F
+Contract batch heat treatment
+~25
+~1,000
+1,800
+600 → 100 / 15
+157.5 / 14.00
+29.5 / 2.62
+72.5 / 6.44
+Electric vacuum, batch-hardening and tempering furnace ramps
+6.17%; 16.02 / 1.42
+5; Low on economics/count, M
+Foundries, excluding die-casting (HV)
+~63
+~3,000
+6,000
+1,600 → 75 / 20
+525 / 46.67
+76.1 / 6.76
+147.2 / 13.08
+Induction melts and sand lines; holding losses and pour deadlines constrain shifts
+1.62%; 12.16 / 1.08
+2; Low, F
+Electroplating / surface treatment
+~125
+~5,000
+1,200
+350 → 30 / 6
+105 / 9.33
+19.9 / 1.77
+42.3 / 3.76
+Tank warm-up, rectifier batches, drying ovens; keep bath limits
+3.11%; 5.20 / 0.46
+3; Low, M
+Plastics injection moulding
+~300
+~12,000
+1,440
+450 → 65 / 9
+126 / 11.20
+23.7 / 2.11
+54.4 / 4.83
+Barrel heaters, resin dryers, chillers and mould-change restarts
+5.01%; 10.22 / 0.91
+4; Low, P
+Food processing / industrial bakeries
+~375
+~15,000
+2,160
+600 → 55 / 14
+189 / 16.80
+35.2 / 3.13
+72.5 / 6.44
+Oven preheat, proofers, blast freezers and cleaning windows
+3.48%; 10.32 / 0.92
+4; Low, B
+Standalone cold storage
+~50
+~2,000
+2,400
+500 → 45 / 24
+210 / 18.67
+109.9 / 9.77
+60.4 / 5.37
+Defrost, precooling and charging schedules; temperature limits and rebound
+3.09%; 11.74 / 1.04
+4 with existing temperature controls; low, C
+Industrial laundries
+~50
+~2,000
+960
+330 → 50 / 6
+84 / 7.47
+44.4 / 3.95
+39.9 / 3.54
+Tunnel washers, extractors and electric dryers/ironers; weak if heat is gas or steam
+4.53%; 7.62 / 0.68
+3; Low, L
+Sawmills / wood-drying kilns
+~130
+~3,200
+2,400
+750 → 40 / 12
+210 / 18.67
+39.1 / 3.47
+90.6 / 8.05
+Kiln fans, planer and saw line; kiln heat may not be electric
+2.35%; 7.99 / 0.71
+3; Low economics, stronger Swedish count, W
+Concrete / precast, focusing on precast
+~150
+~6,000
+720
+280 → 35 / 4
+63 / 5.60
+12.2 / 1.09
+33.8 / 3.01
+Mixers, vibrators, curing and compressors; weak at small ready-mix plants
+4.84%; 5.28 / 0.47
+3; Low, K
+Printing / packaging conversion
+~200
+~8,000
+960
+300 → 35 / 5
+84 / 7.47
+16.1 / 1.43
+36.2 / 3.22
+Press/dryer warm-ups, compressors and die-cutters; exclude small print shops
+4.07%; 5.54 / 0.49
+3; Low, R
+Additional niche: grain/feed milling
+~75
+~3,000
+1,200
+400 → 45 / 8
+105 / 9.33
+19.9 / 1.77
+48.3 / 4.30
+Grinders, pellet mills and fans; a bin buffer can separate milling from dispatch
+4.35%; 7.54 / 0.67
+3; Low, B
+Count calculations. These are rounded candidate-site proxies, not establishment counts or proof that the sites have the loads in the table. Except where noted, the Swedish column uses an assumed 2.5% of the EU proxy; that shortcut is a material uncertainty. Where the anchor counts enterprises, the model assumes one candidate plant per selected enterprise. Replace this with SCB workplace records and Eurostat local units; deduplicate by physical site and meter, and classify by primary process. An in-house heat-treatment line at a machining plant is not another customer. The Swedish Energy Agency also flags gaps in unit- and process-level industrial energy data. (scb.se)
+Basis
+Calculation behind the site proxy
+G — Glass
+Container: FEVE’s 162 European plants × assumed 90% EU ≈ 145; Ardagh Limmared is the Swedish site identified. Float: ~50 EU float lines × assumed 0.9 plants/line ≈ 45; Pilkington’s Halmstad production closed in January 2013, and no active Swedish primary float plant was identified. Specialty: assumed 400 EU; no clean plant census found. (feve.org)
+M — Metal
+Eurostat’s 412,708 EU fabricated-metal enterprises × assumed, non-overlapping shares: 7.27% for sizeable CNC/stamping/sheet shops, 0.24% each for dedicated batch heat treatment and forging, 1.21% for surface treatment. Rounded to the table figures; these are screening assumptions, not observed shares. (ec.europa.eu)
+F — Casting
+EFF reports 4,116 European foundries, including 78 in Sweden. Assume 90% EU, then allocate roughly one fifth of that EU proxy to die-casting, with the rest in foundries; assume 15 Swedish die-casters and assign the residual 63 to foundries. (eff-eu.org)
+P / B — Plastics and food
+Plastics: 48,000 European converters × assumed 25% representing EU injection-moulding prospects ≈ 12,000. Food: 272,977 EU food manufacturing enterprises × assumed 5.5% ≈ 15,000. Grain/feed is a separate sensitivity niche, 272,977 × assumed 1.1% ≈ 3,000, excluded from the primary food row and market roll-up. (plasticsconverters.eu)
+C / L — Cold storage and laundry
+Cold: GCCA’s European member capacity of >25 million m³ ÷ assumed 25,000 m³ per site × assumed 2 for net coverage/geography adjustment ≈ 2,000; not a census. Laundry: 2,000 EU is a planning placeholder; the Swedish 50 can be checked against trade directories, with Elis alone reporting 24 Swedish facilities, not all necessarily qualifying plants. (gcca.org)
+W / K / R — Wood, precast and print
+Wood: 32,000 EU sawmills × assumed 10% sizeable/drying prospects; Swedish ~130 industrial softwood mills from Svenskt Trä. Precast: 8,000 European plants × assumed 75% EU/in-scope. Print: 100,000 European printers × assumed 8% EU industrial conversion prospects; exclude small printers and plastics moulders. (eos-oes.eu)
+1b. Top five, ranked for the advice-only product
+Ranking method: analyst scores from 1–5, weighted 30% monthly saving, 15% peak share, 25% usable flexibility, 10% site pool, 20% decision speed. Score tuples below are in that order. Peak share is the demand line divided by the full bill in Task 1a. Savings and decision speed apply to the screened subtype, not the whole sector.
+Rank
+Niche
+Gross saving/month
+Peak share
+EU candidate sites
+Score tuple → weighted
+1
+Electric batch heat treatment
+SEK 16.0k / €1.42k
+28%
+~1,000
+5/4/5/1/4 → 4.25
+2
+Discrete metal job shops
+SEK 8.6k / €0.76k
+30%
+~30,000
+1/5/4/5/5 → 3.55
+3
+Injection moulding
+SEK 10.2k / €0.91k
+27%
+~12,000
+2/3/4/3/4 → 3.15
+4
+Batch food / industrial bakeries
+SEK 10.3k / €0.92k
+24%
+~15,000
+3/2/3/4/3 → 2.95
+5
+Cold storage
+SEK 11.7k / €1.04k
+16%
+~2,000
+4/1/3/2/2 → 2.70
+	•	Heat treatment: (1) Overlapping furnace heat-up ramps can create sustained peaks. (2) A planner can move the start of a recipe without changing its temperature, dwell or quench. (3) An independent job shop can approve a trial locally; exclude continuous belt furnaces and fully booked batch lines. (bodycote.com)
+	•	Discrete metal: (1) Presses, laser cells, wash equipment and compressors can overlap at shift start. (2) Independent jobs can be sequenced within dispatch deadlines. (3) A shop manager can test a start order quickly; a brief motor surge alone is not a billable hourly peak. (hapab.com)
+	•	Injection moulding: (1) Barrel heating, resin drying and chiller loads can coincide after changeovers. (2) Stagger planned restarts rather than interrupt stable runs. (3) Start with a flexible job moulder; cleanroom or round-the-clock plants are harder to change. (holmgrensplast.se)
+	•	Food/bakeries: (1) Oven preheat and blast freezing are the first loads to investigate. (2) Buffered production or frozen inventory can give a planner room to move batches. (3) Prove the schedule respects food-safety limits, proofing and dispatch; a continuously loaded line or gas-fired oven is a poor target. (lantmannenunibake.se)
+	•	Cold storage: (1) Defrost and compressor recovery can overlap. (2) Existing temperature controls and thermal headroom can permit rescheduling. (3) Only advise within approved settings; without access to temperature constraints, or where controls already optimise effectively, skip it. (frigoscandia.com)
+Why not foundries first? The model shows a larger absolute saving than some finalists, but melt/hold/pour dependencies and the cost of a bad recommendation make them a worse advice-only pilot. Primary glass, inflexible continuous plants, small shops without a material bill, and plants already optimised by their controls are poor fits. (glassforeurope.com)
+1c. Worked example: Skåne electric batch heat treater
+Model, not a real site. Assume 1,800 MWh/year = 600 kW × 3,000 equivalent full-load hours, or 150 MWh/month. For example, two 180 kW furnace ramps plus 240 kW of other concurrent load give 600 kW. The schedule must remove at least 100 kW of hourly average from every interval that would otherwise set a peak above 500 kW, without creating a new one. Shift 15 MWh/month, or 10% of consumption, at an assumed SEK 250/MWh spread. Rate inputs are E.ON’s current SE4 low-voltage tariff and the eligible manufacturing tax assumption above. (eon.se)
+Monthly line
+Baseline, SEK
+With advice, SEK
+Supply
+150 × 1,050 = 157,500
+157,500 − 15 × 250 = 153,750
+Transfer
+150 × (134.80 + 5.1% × 1,000) = 27,870
+27,870 − 5.1% × 15 × 250 = 27,678.75
+Fixed grid fee
+721
+721
+Net eligible electricity tax
+150 × 6 = 900
+900
+Billed peak
+600 × 120.80 = 72,480
+500 × 120.80 = 60,400
+Total, before software
+259,471 (€23,064)
+243,450 (€21,640)
+	•	Gross: SEK 16,021/month or SEK 192,255/year if repeated. Net of the proposed fee: SEK 147,255/year, before operator time or other operating costs. Payback on the prepaid annual fee: 45,000 ÷ 16,021 = 2.8 months.
+	•	Downside: On a flat retail contract, the SEK 3,750/month supply saving disappears; the E.ON spot-linked transfer term can still move. With only 40 kW of peak reduction and no timing value, gross is 40 × 120.80 × 12 = SEK 57,984/year, just SEK 12,984 above the fee before labour. Tariff choice matters: Skånska Energi, for example, publishes SEK 44/kW/month for its specified low-voltage class, under a different billing rule. (eon.se)
+	•	Pilot at a fixed fee, not a flat electricity price. First reproduce actual bills from the last 12 months of meter data, invoices and contract terms. Add operator-confirmed run profiles, job/shift calendars, feasible start windows and hard process constraints. Replay against historical day-ahead prices using only information known at scheduling time; show a flat-price sensitivity separately. Follow with a live operator-approved trial at matched production volume and mix. The replay is a counterfactual estimate, not proof. Subscribed-capacity or upgrade avoidance stays outside recurring savings until the grid operator confirms the limit, acceptable operating plan and avoided cost in writing. (eon.se)
+1d. Ten Swedish pilot leads
+These are outreach leads, not verified savings opportunities. Confirm the actual tariff, electric loads, spare scheduling windows and the person who can approve a trial. “Not verified” means no public ABB relationship was established for this shortlist, not that there is none.
+Company / site
+Pilot hypothesis
+Known ABB customer?
+Bodycote, Malmö
+Best Skåne heat-treatment lead: screen induction, hardening and annealing loads for independently movable starts. (bodycote.com)
+Not verified
+Härdservice Norden, Halmstad
+Vacuum hardening and batch furnaces make it a strong candidate; model the actual Halmstad tariff rather than importing E.ON’s Skåne rule. (hardservice.se)
+Not verified
+Bodycote, Angered
+Useful replication site under the same group after Malmö; confirm furnace fleet and available windows before pitching the same savings. (bodycote.com)
+Not verified
+Herman Anderssons Plåt, Skåne
+Laser, waterjet and bending work make a sensible job-sequencing screen; check whether sustained peaks are large enough to justify the fee. (hapab.com)
+Not verified
+Holmgrens Plast, Gnosjö
+Injection-moulding plant; test heater and dryer sequencing around planned mould changes. (holmgrensplast.se)
+Not verified
+Nolato MediTech, Hörby
+Real moulding load, but continuous cleanroom production makes this a narrow pilot: approved restarts and ancillary loads only. (nolato.com)
+Not verified
+Frigoscandia, Hyllinge
+Freezer and chilled zones make a defrost/precooling trial plausible; account for onsite solar when reproducing import peaks. (frigoscandia.com)
+Not verified
+Seafrigo Nordic, Helsingborg
+Multiple controlled zones; screen defrost and refrigeration recovery against handling windows and food safety. (lc.se)
+Not verified
+Pågen, Malmö
+Start with a single line’s warm-up, refrigeration or other ancillary scheduling; establish oven fuel and dispatch constraints first. (pagen.com)
+Not verified
+Delicato, Segeltorp
+Outside southern Sweden, but a good ABB introduction: screen batch and packaging timing without touching the robot controls. (delicato.se)
+Yes — ABB Robotics installation documented
+Task 2 — Market size and total savings
+2a. TAM / SAM / SOM
+This is a bottom-up planning model, not an investor-grade site census. The first five niches give an EU candidate pool of 1,000 + 30,000 + 12,000 + 15,000 + 2,000 = 60,000; the Swedish proxy is 60,000 × 2.5% = 1,500. The price at every level is the user-proposed SEK 45,000/€4,000 per site per year. Sweden is included in EU-27, not added to it. (ec.europa.eu)
+Level
+Sweden: sites × annual fee
+EU-27: sites × annual fee
+TAM: five-niche candidate pool, before tariff and operating checks
+1,500 × SEK 45,000 = SEK 67.5m / €6.0m
+60,000 × €4,000 = €240m / SEK 2.70bn
+SAM: right tariff or price exposure, real shift window, usable data and site economics
+Assumed 40% × 1,500 = 600 → SEK 27m / €2.4m
+Assumed 25% × 60,000 = 15,000 → €60m / SEK 675m
+SOM: paid active sites at end of year three, not a forecast
+Assumed 30, or 5% of SAM → SEK 1.35m / €120k ARR
+Assumed 300, or 2% of SAM, including Sweden → €1.2m / SEK 13.5m ARR
+The lower EU qualification rate is a planning haircut for tariff, contract and rollout differences, not a measured conversion rate. The SOM assumes direct onboarding in Sweden and a repeatable partner-led rollout elsewhere. At the EU per-site economics below, €6,000 gross minus €4,000 fee leaves only €2,000 before customer labour. That is a reason to sell first to high-value sites, not assume every technically eligible site will buy. (energy.ec.europa.eu)
+2b. Adoption scenarios
+Use SAM as the target-site denominator. These are deliberately below the Skåne showcase. Assume an effective 40 kW of repeatable billed-demand reduction and 60 MWh/year shifted per live site, after execution losses. Swedish gross saving assumption: 40 × SEK 100/kW/month × 12 + 60 × SEK 200/MWh = SEK 60,000 (€5,333)/year. EU gross saving assumption: 40 × €10/kW/month × 12 + 60 × €20/MWh = €6,000/year. These effective rates are scenario assumptions, not Swedish or EU averages. No upgrade avoidance is included. (eon.se)
+Geography
+Adoption of SAM
+Live sites
+Gross bill savings/yr
+Net after fee/yr, before labour
+Sum of site peak reductions
+Shifted electricity/yr
+Sweden
+1%
+6
+€32k
+€8k
+0.24 MW
+0.36 GWh
+Sweden
+5%
+30
+€160k
+€40k
+1.20 MW
+1.80 GWh
+Sweden
+20%
+120
+€640k
+€160k
+4.80 MW
+7.20 GWh
+EU-27
+1%
+150
+€0.90m
+€0.30m
+6 MW
+9 GWh
+EU-27
+5%
+750
+€4.50m
+€1.50m
+30 MW
+45 GWh
+EU-27
+20%
+3,000
+€18.0m
+€6.0m
+120 MW
+180 GWh
+Calculations: live sites × per-site saving; subtract live sites × €4,000 for net; sites × 40 ÷ 1,000 for MW; sites × 60 ÷ 1,000 for GWh. These MW are non-coincident site peaks, not firm grid capacity. CO₂ avoided: not estimated for any row. Shifted MWh are not avoided MWh; count tonnes only with zone- and interval-specific marginal emissions on both sides of each shift, including rebound. Cheaper hours are not automatically cleaner. (energy.ec.europa.eu)
+2c. The stage-safe Europe-wide sentence
+If 3,000 qualified EU sites each save €6,000 a year, that’s €18 million in annual gross bill savings—a scenario, not a verified market total.
+Task 3 — Competition
+“Not public” means no comparable public rate was found in the cited material. Overlap is our assessment, not the vendor’s.
+Company
+Country
+What they do / target customer
+Pricing model
+Overlap
+Clearest difference
+Skye
+Sweden
+Replans industrial production against spot and grid tariffs; also targets flexibility revenues
+Commercial rate not public
+High
+Closest direct rival. Prove a small-site, operator-approved deployment with no plant integration. (skye.energy)
+SnerpaPower
+Iceland
+Forecasting, scheduling, procurement and market flexibility for large electricity users
+Commercial rate not public
+High
+Sell a narrow batch-start workflow, not a power-trading platform. (snerpapower.com)
+etalytics
+Germany
+Market-adaptive dispatch for coupled industrial energy systems and flexible loads
+Feasibility study/demo; commercial rate not public
+High
+Focus on job-start advice, not full utility-system dispatch. (etalytics.com)
+ABB
+Switzerland
+Ability Energy Manager: power visibility, demand and energy monitoring for industrial/facility teams
+Commercial rate not public
+Medium
+Turn the bill and schedule into tomorrow’s start order; can complement installed ABB systems. (library.e.abb.com)
+Siemens
+Germany
+SIMATIC Energy Manager: industrial monitoring, peak KPIs and IT/OT integration
+Quote
+Medium
+Start with file exports and an operator’s calendar, not an integration project. (siemens.com)
+Schneider Electric
+France
+EcoStruxure: monitoring, demand alerts, shadow billing and power management
+Software/modules and optional service plan; rate not public
+Medium
+Scheduling recommendation rather than just visibility, alarms or shadow bills. (productinfo.se.com)
+Vattenfall
+Sweden
+Industrial Power-as-a-Service and batteries for high-voltage customers
+Quoted fixed monthly service fee
+Low–medium
+Try moving work before leasing power assets. (vattenfall.se)
+CheckWatt
+Sweden
+Virtual power plant; battery optimisation, peak shaving and ancillary services
+Partner/commercial terms; no comparable rate verified
+Medium
+No battery, external dispatch or reserve-market dependency. (checkwatt.com)
+Ingrid Capacity
+Sweden
+Battery-backed peak shaving and grid flexibility
+Project terms not public
+Low–medium
+Lower the plant’s bill through scheduling; don’t sell grid support. (ingridcapacity.com)
+AFRY
+Sweden
+Certified energy audits and efficiency engineering
+Project quote; rate not public
+Medium
+Daily execution and bill verification after the audit; possible referral partner. (afry.com)
+Why the gap persists: Others do solve parts of it. The hard part for smaller plants is delivering enough verifiable savings without spending the contract value mapping production constraints and maintaining tariff logic. The defensible difference is fast qualification, operator-approved scheduling and savings verified against the actual invoice—not “we use AI.” The three I’d prepare for in the jury Q&A are ABB (installed systems and jury relevance), Skye (direct Swedish overlap) and Siemens (the incumbent-platform comparison). (new.abb.com)
+Task 4 — Pitch fact-check
+Claim
+Verdict
+Correct figure or wording
+Source
+a. Swedish grid companies must provide interval data.
+Verified, with qualification
+Customers can request 15-minute metering and their measured values without extra charge; the on-request rule began November 1, 2023. This does not guarantee the previous 12 months already exist at that resolution, or that third-party access is free.
+(ei.se)
+b. From April 2027, about 800 Swedish industrial companies must map energy use.
+Partly
+The proposition estimates ~800 industrial + 3,100 non-industrial companies in the audit category. April 1, 2027 is the proposed commencement, not a universal filing deadline; the bill was in committee as of December 12, 2026. Thresholds apply to the three-year average of total energy across carriers, not site electricity: >10 TJ (~2.78 GWh) for audits without a qualifying system; >85 TJ (~23.6 GWh) for energy management requirements. The EU directive’s first-audit and management-system dates are October 11, 2026 and October 11, 2027 respectively; the Swedish proposal gives separate timing rules.
+(riksdagen.se)
+c. Swedish factories lose SEK 0.6–1.4bn/year on waste and peaks.
+Unverified
+No primary evidence found for this specific loss estimate. Official industrial statistics show 43.6 TWh electricity use in 2025, not avoidable demand-charge losses. The pitch model gives SEK 36m/year gross at full Swedish SAM deployment (600 × SEK 60,000), not a national waste figure.
+(energimyndigheten.se)
+d. A light-industry site saves SEK 180–430k/year; SEK 45k/year is credible.
+Partly
+The lower end is plausible for a qualified site: the worked example gives SEK 192k/year gross, unvalidated. SEK 430k/year is not a typical-site claim. At SEK 120.80/kW/month, the SEK 45k fee breaks even on peak alone at 45,000 ÷ (12 × 120.80) ≈ 31 kW every month, before labour. As a sales rule, target at least SEK 90k/year in conservatively modelled gross savings, 2× the fee, before proposing a subscription.
+(eon.se)
+e. Skåne has capacity constraints and Svenska kraftnät is pausing large new connections.
+Verified, scoped
+The regional report describes strained capacity for new large loads in parts of Skåne, not a blanket stop. On December 3, 2026, Svenska kraftnät announced a pause in specified connection decisions for withdrawals of 50 MW or more through June 30, 2027, with an exception for qualifying matching new generation. This is not an SME distribution-grid moratorium.
+(svk.se)
+f. ABB’s 2026 survey says execution is the problem; 31% cite downtime risk.
+Partly
+ABB’s March 10, 2026 release reports 31% of Swedish respondents cited downtime/disruption risk. Cost was higher at 43% and lack of digital skills was 28%. Present execution as your interpretation of ABB’s findings, not as a verbatim quote or proof that technology is never a barrier.
+(new.abb.com)
+One more claim to avoid: “Every Swedish factory will soon have a peak tariff.” Ei repealed the mandatory rollout rules in June 2026; existing demand tariffs remain possible. The new proposal is due April 12, 2027. Qualify leads from invoices, not from an assumed national rollout. (ei.se)
+Task 5 — Pitch numbers
+One-sentence pitch:
+We help electric heat treaters stagger tomorrow’s furnace starts to cut electricity bills, without new sensors or taking control of their machines.
+Number to say
+Exact qualifier and basis
+SEK 16,000/month
+Modelled gross saving for one qualified Skåne batch heat treater: 100 × 120.80 + 15 × 250 × 1.051 ≈ SEK 16,000. (eon.se)
+15,000 target sites
+Estimated EU-27 serviceable sites across five niches, not heat treaters alone: 60,000 candidate-site proxy × 25% assumed qualification. Validate this with local-unit and tariff data. (ec.europa.eu)
+€18 million/year
+Conditional gross EU customer savings at 15,000 × 20% adoption × €6,000/site/year; €6 million/year after the proposed fees, before customer labour. This is a scenario, not traction or booked savings.
+Source register
+	•	Prices, tariffs and taxes: Nord Pool day-ahead data; E.ON tariff, transfer methodology and LV terms; Skånska Energi, HEM and Öresundskraft tariff examples; Eurostat non-household prices; Skatteverket; European Commission tariff and market-design guidance. (data.nordpoolgroup.com)
+	•	Market counts and operating evidence: SCB workplace register; Eurostat SBS and regional local units; Swedish Energy Agency industrial statistics and flexibility evidence; FEVE, Glass for Europe, Ardagh, Pilkington, EFF, EuPC, GCCA, ETSA, Swedish Wood, EOS, BIBM and Intergraf; batch and cooling studies. (scb.se)
+	•	Pilot and competitor verification: Operator, plant-owner and vendor primary sources are cited against each named row in Tasks 1d and 3; ABB’s Delicato case verifies the documented ABB relationship. (new.abb.com)
+	•	Policy, survey and emissions: Ei metering, data access and tariff guidance; Riksdag proposition and Swedish Energy Agency implementation page; Svenska kraftnät’s connection notice and Skåne report; ABB/Sapio survey release; European Commission marginal-emissions references. (ei.se)
+
+
+
+
+
+
+
+
+
+             CLAUDE OPUS   Peak-charge advisory for European factories: niche analysis, market size, competition, fact-check and pitch numbers (December 2026)
+Executive summary
+	•	Best niche: commercial heat-treatment shops with batch furnaces. Foundries come second: they save more per site, but many already have load controllers and less freedom to move melts.
+	•	Typical saving: about 17,200 SEK (≈€1,560) per month for a 4 GWh, 1.2 MW site in SE4, which is about 5% of the bill. Our 45k SEK fee pays back in about 2.6 months (5 months in the conservative case).
+	•	Europe-wide savings: about €14M per year if 5% of roughly 15,000 high-fit EU sites use it, and about €58M at 20%. The site counts are my estimates.
+	•	Biggest risks: (1) Advice only works if operators follow it, and downtime fear is real: 31% of Swedish respondents in ABB's survey cite it. (2) Grid tariffs are changing in Sweden. (3) Light-industry sites save too little to justify 45k SEK.
+Assumptions used everywhere. FX is 11 SEK/EUR. Prices exclude VAT. SE4 spot is 67 öre/kWh and SE3 is 51.2 öre/kWh (2025 averages, see below). I add a 5 öre/kWh supplier markup and a grid transfer fee of 5 öre/kWh (estimate). For capacity I use a blended 50 SEK/kW/month (estimate), plus a fixed 2,000 SEK/month. For manufacturing I use the reduced energy tax of 0.6 öre/kWh. That figure is from my own knowledge, not from a search, so check it with Skatteverket.
+
+Reference prices used
+Item
+Value
+Source
+Spot 2025
+Spread between zones was 48.7 öre/kWh, between SE2 (18.3) and SE4 (67.0); SE3 annual average revised to 51.2 öre/kWh
+Wolta / SvK data
+Volatility, Dec 2026
+7-day December average 302.9 öre/kWh vs 64.9 in December 2025
+Elprisradar
+Weekday vs weekend SE4
+SE4 weekday 128.09, weekend 79.13 öre/kWh (incl. VAT, since 2022)
+BästaEl
+Standard energy tax 2026
+36.0 öre/kWh before VAT, down from 43.9 öre/kWh in 2025
+Totalelpris
+Capacity tariff, Skåne (Skånska Energi)
+Effektavgift 44 kr/kW, month. It is charged on the average of the three highest hourly peaks on different weekdays 07–21, November to March. The subscribed capacity is set by the average of the six highest monthly peaks, so one bad peak costs money for 12 months.
+Skånska Energi
+Capacity tariff, Mellersta Skånes Kraft
+High-load fee 760 kr/kW per year incl. VAT (≈51 SEK/kW/month excl. VAT)
+MSKraft
+E.ON regional grid N3
+97–170 kr/kW per year
+E.ON price list
+E.ON local-grid industrial tariff
+Not found. E.ON publishes company price lists, but I couldn't get the numbers, so the blended 50 SEK/kW/month above is an estimate.
+–
+Vendor claim
+85–120 kr/kW/month for medium-sized companies (battery vendor, low confidence)
+Smart Solar
+EU industrial price
+EU average in H1 2026 was €0.1800 per kWh, for annual consumption between 500 MWh and 2,000 MWh. Lowest were Finland (€0.0928) and Sweden (€0.1177).
+Eurostat
+Industrial customers are not affected by the household tariff turmoil: industries have had capacity charges for many years. But the requirement that all grid companies introduce capacity charges by 1 January 2027 has been stopped, and Ei must propose a new model by 12 April 2027. This is a regulatory risk for us.
+
+TASK 1 – Best niches
+a) Main table (one Swedish SE4 site; all values are estimates unless a source is named)
+How the numbers are built:
+	•	Energy cost = MWh/month × 726 SEK/MWh (67 öre spot + 5 öre markup + 0.6 öre tax).
+	•	Grid cost = MWh × 50 SEK + peak kW × 50 SEK + 2,000 SEK.
+	•	Saving = (peak cut % × kW × 50 SEK) + (shifted MWh × spot spread of 0.15–0.25 SEK/kWh).
+	•	For an EU site, multiply by about 1.5 (Eurostat €0.180 EU vs €0.1177 Sweden).
+| Segment | Sites SE | Sites EU-27 | MWh/yr | Peak kW | Monthly bill: energy / grid (capacity) / total | Main flexible loads | Saving/month | Fit |
+
