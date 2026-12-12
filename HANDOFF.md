@@ -15,6 +15,12 @@ Repo: https://github.com/choibean/fixathon-skane-2026 (private). Rule: always co
 - **Numbers to use:** Skåne **20–50 MW** (≈800 firms × 24–66 kW). **Never use 12–36 MW.** Sweden ≈5,700 SMEs (SCB), ≈230–410 MSEK/yr avoidable peak fees. Price ≈20–25k kr/yr or 30% of savings (NOT 45k).
 - Video: not now.
 
+## The four words of the pitch (decided)
+1. **Peak**: the few hours a month that set the grid bill (real data: mostly weekdays 08–15, when machines overlap).
+2. **Anticipated peak**: tomorrow's risky hours, forecast the evening before (weather, production plan, month-to-date peaks, the site's tariff).
+3. **What you can move**: every load sorted into critical (never touched) / pre-condition (heat, cool) / storable (compressed-air tank, hot water, charging) / pausable (ventilation, chillers) / fixed. Real Irish factory: ~10–13% of peak-hour load is movable.
+4. **Load shifting**: the plan that moves it out of the anticipated peak (pre-heat before arrival, pre-cool, fill tanks, stagger), energy unchanged, sent to the operator as one message.
+
 ## Product logic in Johannes's words (decided)
 - **Critical systems stay up**: never touched (process lines, safety, IT, anything the operator marks critical).
 - The system looks at **tomorrow's anticipated peak** (weather forecast + production plan + month-to-date peaks + the site's grid tariff) and decides **when to turn X, Y and Z on**.
