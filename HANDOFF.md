@@ -101,3 +101,5 @@ Full deep dive: `notes/problem_deepdive.md`, `notes/research/`.
 - **Funding ask on stage: pilots only, no amount.** "Which of your customers should we pilot with first?" The funding plan in notes/business_model.md is for follow-up conversations.
 - **Pricing: 30% of measured savings** (no saving, no fee). The 45k kr fixed fee from the multi-model analysis is dropped.
 - **Demo number:** plastics peak 217 to 170 kW against a realistic 08:00 routine (not 263).
+
+- **Approval is fully automatic (decided ~15:40).** The owner sets rules once at setup; the engine never asks day to day. Changes that would break a rule are dropped and the plan re-made automatically. The owner sees them in the monthly report.
