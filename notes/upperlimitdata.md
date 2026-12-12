@@ -1,7 +1,13 @@
 # Upper limit data: our software at full penetration
 
-Every site in scope uses Peakwise and follows the plan. These are ceilings, not forecasts; in the pitch, lead with the three-niche figures in `numbers_2.md`.
-Rows marked derived or unverified are estimates made today.
+> **UNVERIFIED.** Every figure in this file is an approximation from the data we found: our real-meter results, Johan's multi-model site counts, and public Eurostat/SCB totals. Nothing here is measured, and nothing has been checked against official statistics yet. Treat these as ceilings, not forecasts. In the pitch, lead with the three-niche figures in `numbers_2.md`, and say "approximately" or "up to".
+
+How the figures are built:
+- **Per-site savings:** real meter data (KIT, SINTEF) billed under Swedish tariffs, scaled up.
+- **SME counts:** Eurostat 2024 (10–249 employees) and Johan's analysis.
+- **Large-firm counts and fit share:** our own rough estimates; the exact counts weren't found.
+- **The full-package factor (×1.8)** and the energy shares (7% saved, 10% peak cut) are rules of thumb from our three-niche model.
+- **Comparisons** (reactors, homes, cars) use rounded reference values.
 
 ## Upper limit: our software at full penetration (high end of every range)
 Scope: all SME manufacturers (10–249 employees), every site using us and following the plan.
@@ -49,7 +55,7 @@ The large-company rows are rough estimates made today, not modelled with real da
 - **Line:** "Across all manufacturers in Europe, the ceiling is roughly 47 TWh a year and 13 GW of peak: tens of power plants' worth."
 - **Before using on stage:** check the counts of large manufacturers in Eurostat SBS (sbs_sc_ovw, NACE C, size class 250+) and in SCB's company register.
 
-## Comparisons for the upper limit (rounded; reference values to double-check)
+## Comparisons for the upper limit (UNVERIFIED approximations, rounded)
 Reference values:
 - **One large nuclear reactor:** about 1.1 GW, about 8–9 TWh a year.
 - **France's nuclear fleet:** about 57 reactors, about 63 GW.

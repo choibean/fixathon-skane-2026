@@ -91,7 +91,9 @@ Reference values:
 | All qualified | 20–50 MW / 400–1,050 MW | 80–200 GWh / 1.6–3 TWh | 55–140 GWh / 1.1–2.1 TWh |
 | All SME manufacturers | 50–130 MW / 3.4–7.2 GW | 0.3–0.6 TWh / 20–40 TWh | 0.2–0.4 TWh / 14–28 TWh |
 
-### Upper limit: our software at full penetration (high end of every range)
+### Upper limit: our software at full penetration (high end of every range; UNVERIFIED approximations)
+> Approximations from the data we found. Not measured and not checked against official statistics. See `upperlimitdata.md`.
+
 Scope: all SME manufacturers (10–249 employees), every site using us and following the plan.
 
 | | Sweden | EU |
@@ -110,7 +112,7 @@ Scope: all SME manufacturers (10–249 employees), every site using us and follo
 - **Line:** "At the top end, across all small and mid-sized manufacturers in Europe: about 28 TWh saved a year, over 7 GW off the peak, and €4.7 bn back to factories. Our share: about €1.4 bn a year."
 - **Use with care:** this is a ceiling, not a forecast. Lead with the three-niche figures.
 
-### Upper limit: small, medium AND large manufacturers (back-of-envelope, unverified)
+### Upper limit: small, medium AND large manufacturers (UNVERIFIED, back-of-envelope approximations)
 The large-company rows are rough estimates made today, not modelled with real data.
 
 | | Sweden | EU |
@@ -137,7 +139,7 @@ The large-company rows are rough estimates made today, not modelled with real da
 - **Line:** "Across all manufacturers in Europe, the ceiling is roughly 47 TWh a year and 13 GW of peak: tens of power plants' worth."
 - **Before using on stage:** check the counts of large manufacturers in Eurostat SBS (sbs_sc_ovw, NACE C, size class 250+) and in SCB's company register.
 
-### Comparisons for the upper limit (rounded; reference values to double-check)
+### Comparisons for the upper limit (UNVERIFIED approximations, rounded)
 Reference values:
 - **One large nuclear reactor:** about 1.1 GW, about 8–9 TWh a year.
 - **France's nuclear fleet:** about 57 reactors, about 63 GW.
