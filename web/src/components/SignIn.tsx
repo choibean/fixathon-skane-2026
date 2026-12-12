@@ -28,11 +28,13 @@ export default function SignIn({ onDone }: { onDone: () => void }) {
       </div>
       <div className="flex items-center justify-center p-6">
         <Card className="w-full max-w-sm"><CardContent className="space-y-5 pt-8">
+          <Button size="lg" className="w-full" onClick={go}>Continue in demo version</Button>
+          <div className="flex items-center gap-3 text-xs text-muted-foreground"><span className="h-px flex-1 bg-border" />or sign in<span className="h-px flex-1 bg-border" /></div>
           <div className="space-y-1"><h2 className="text-2xl font-semibold">Sign in</h2><p className="text-sm text-muted-foreground">to your factory's energy plan</p></div>
           <form className="space-y-3" onSubmit={e => { e.preventDefault(); go(); }}>
             <label className="grid gap-1 text-sm"><span className="text-muted-foreground">Work email</span><input className={input} type="email" value={email} onChange={e => setEmail(e.target.value)} /></label>
             <label className="grid gap-1 text-sm"><span className="text-muted-foreground">Password</span><input className={input} type="password" value={pw} onChange={e => setPw(e.target.value)} /></label>
-            <Button type="submit" size="lg" className="w-full">Sign in</Button>
+            <Button type="submit" size="lg" variant="outline" className="w-full">Sign in</Button>
           </form>
           <div className="flex items-center gap-3 text-xs text-muted-foreground"><span className="h-px flex-1 bg-border" />or<span className="h-px flex-1 bg-border" /></div>
           <Button variant="outline" size="lg" className="w-full" onClick={go}>Continue with Microsoft</Button>

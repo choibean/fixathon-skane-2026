@@ -8,7 +8,6 @@ import { cn } from '@/lib/utils';
 import { FullValue, type Extras } from '@/components/Extras';
 import { keyTasks, type Action } from '@/components/AutomatePanel';
 import SavingsSummary from '@/components/SavingsSummary';
-import DataLevels from '@/components/DataLevels';
 
 type Machine = { name: string; rated_kw: number | string; type: string; priority: number; critical: boolean; earliest_start?: string; usual_start?: string; latest_finish?: string; run_hours?: number | string; max_shift_minutes?: number | string };
 type Bill = { tariff_id: string; contract: string; subscribed_kw?: number | null; peak_kw?: number | null; kwh?: number | null; power_fee_sek?: number | null; total_sek?: number | null; monthly_bill_sek?: number | null; period?: string[] };
@@ -197,7 +196,6 @@ export default function OnboardPanel() {
 
   return (
     <div className="space-y-6">
-      {!res && <DataLevels />}
       <Card><CardContent className="space-y-4 pt-6">
         <div className="flex flex-wrap items-end gap-3">
           <label className="grid gap-1 text-sm"><span className="text-muted-foreground">Company</span>
