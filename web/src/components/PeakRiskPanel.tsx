@@ -22,8 +22,8 @@ export default function PeakRiskPanel({ baseline, smart }: { baseline: Risk; sma
               <div key={i} className="min-w-0 flex-1 transition-opacity duration-200">
                 <Tooltip>
                   <TooltipTrigger aria-label={text} className="flex h-32 w-full items-end gap-px rounded-sm transition-colors hover:bg-muted">
-                    <i className="min-h-px flex-1 rounded-t-xs bg-neutral transition-[height] duration-700 ease-out" style={{ height: `${seen ? (b[i] ?? 0) * 100 : 0}%`, transitionDelay: `${i * 25}ms` }} />
-                    <i className="min-h-px flex-1 rounded-t-xs bg-primary transition-[height] duration-700 ease-out" style={{ height: `${seen ? (s[i] ?? 0) * 100 : 0}%`, transitionDelay: `${i * 25 + 150}ms` }} />
+                    <i className="min-h-px flex-1 self-end rounded-t-xs bg-neutral transition-[height] duration-700 ease-out" style={{ height: `${seen ? Math.max(1, (b[i] ?? 0) * 128) : 0}px`, transitionDelay: `${i * 25}ms` }} />
+                    <i className="min-h-px flex-1 self-end rounded-t-xs bg-primary transition-[height] duration-700 ease-out" style={{ height: `${seen ? Math.max(1, (s[i] ?? 0) * 128) : 0}px`, transitionDelay: `${i * 25 + 150}ms` }} />
                   </TooltipTrigger>
                   <TooltipContent>{text}</TooltipContent>
                 </Tooltip>

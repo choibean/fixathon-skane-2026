@@ -5,10 +5,20 @@
   "tariff_id": "kraftringen",
   "location": "malmo",
   "meter": {
-    "source": "sintef",
-    "site": "r1v0.415b7",
-    "day": "2021-12-08",
-    "label": "real meter day of a comparable factory (SINTEF/CINELDI, Norway, CC BY 4.0, Wed 8 Dec 2021)"
+    "source": "kit",
+    "site": "2016_LG18",
+    "day": "2016-01-07",
+    "r": 0.826,
+    "dk36": "CH",
+    "industry": "Metalindustri (metal industry)",
+    "year_peak_kw": 496.0,
+    "basis": "reference",
+    "label": "real meter of an anonymous German SME (KIT 50 plants, LG18), chosen because its size and curve best match a typical metal weekday (our reference shape, r = 0.83; Danish industry check pending); machine split modelled",
+    "backtest": {
+      "gbm_caught": 2,
+      "naive_caught": 5,
+      "months": 10
+    }
   },
   "loads": {
     "temper1": {
@@ -62,7 +72,7 @@
     "quench": "06:00"
   },
   "approval": {
-    "max_shift_minutes": 480,
+    "max_shift_minutes": 240,
     "contact": "Plant manager (SMS)"
   }
 }

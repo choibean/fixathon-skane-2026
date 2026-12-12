@@ -71,8 +71,10 @@ def companies() -> list[dict]:
     out = []
     for d in sorted(p for p in ROOT.iterdir() if p.is_dir() and re.fullmatch(r"[a-z0-9_]{1,60}", p.name)):
         info = _json(d / "company.json") or {"name": d.name}
+        res = d / "results.json"
         out.append({"slug": d.name, "name": info.get("name", d.name), "has_meter": (d / "meter" / "meter.csv").is_file(),
-                    "has_results": (d / "results.json").is_file()})
+                    "has_results": res.is_file(), "analysed_at": res.stat().st_mtime if res.is_file() else 0,
+                    "tariff_id": (_json(d / "bill.json") or {}).get("tariff_id") or "kraftringen"})
     return out
 
 
@@ -196,7 +198,8 @@ def machines_to_site(machines: list[dict], company: str, tariff_id: str = "kraft
             base.update(flex_class="storable", storable={
                 "unit": "kWh", "capacity_kwh": energy, "state_min": 0.0, "state_max": energy, "state_init": 0.0,
                 "state_target_end": energy, "charge_rate_per_slot": kw / 4, "loss_rate_per_slot": 0.0,
-                "ambient_sensitivity": 0.0, "allowed_slots": (e, max(e, min(95, f - 1))), "charge_direction": "energy",
+                "ambient_sensitivity": 0.0, "allowed_slots": (e, max(e, min(95, f - 1))),
+                "charge_direction": {"store_heat": "heating", "store_cold": "cooling"}.get(m["type"], "energy"),
                 "daily_energy_kwh": energy, "ambient_reference": 20})
             routine[aid] = m["usual_start"]
             control = "bms"
@@ -385,3 +388,83 @@ def machines_template_csv() -> str:
         lines.append(";".join(TYPE_LABELS[m[c]] if c == "type" else ("yes" if m[c] else "no") if c == "critical" else str(m[c])
                               for c in MACHINE_COLUMNS))
     return "\n".join(lines) + "\n"
+
+
+# ------------------------------------------------------------------ the uploaded company as a plan-tab site
+def _scale_assets(assets: list[dict], k: float) -> None:
+    """Scale machines by k (kW, kWh) so the list fits inside the real meter curve."""
+    for a in assets:
+        for f in ("rated_kw", "startup_kw"):
+            a[f] = a[f] * k
+        for blk, fields in (("storable", ("capacity_kwh", "state_max", "state_target_end", "charge_rate_per_slot", "daily_energy_kwh")),
+                            ("interruptible", ("curtailed_kw",)), ("fixed", ("idle_kw",))):
+            if a.get(blk):
+                for f in fields:
+                    a[blk][f] = a[blk][f] * k
+
+
+def today_from_meter(slug: str) -> str:
+    """'Today' for the plan: the latest complete winter weekday in the upload (else the latest weekday)."""
+    h = meter_frame(slug)["kw"]
+    days = h.groupby(h.index.date).agg(["count", "max"])
+    idx = pd.to_datetime(days.index)
+    ok = days[(days["count"] == 24) & (idx.dayofweek < 5) & (days["max"] > 0)]
+    if ok.empty:
+        raise ValueError("No complete weekday in the meter data")
+    winter = ok[pd.to_datetime(ok.index).month.isin((11, 12, 1, 2))]
+    return str((winter if len(winter) else ok).index[-1])
+
+
+_SITE_CACHE: dict = {}
+
+
+def company_site(slug: str):
+    """SiteModel for an uploaded company: its machines fitted inside its real meter day, the rest of the
+    meter as 'Other loads' (must-run), tariff from its bill, weather for Malmö."""
+    import numpy as np
+    from .plan import _hourly, real_meter_day, todays_routine   # noqa: F401
+    from .site_model import Site, SiteModel
+    f = folder(slug)
+    stamp = tuple((f / n).stat().st_mtime if (f / n).exists() else 0 for n in ("machines.json", "bill.json", "meter/meter.csv"))
+    if _SITE_CACHE.get(slug, (None,))[0] == stamp:
+        return _SITE_CACHE[slug][1]
+    c = load_company(slug)
+    if not c["has_meter"]:
+        raise ValueError("Upload a meter export in Get started first")
+    if not c["machines"]:
+        raise ValueError("Add your machine list in Get started first")
+    name = (c["company"] or {}).get("name", slug)
+    tariff = ((c["bill"] or {}).get("tariff_id")) or "kraftringen"
+    day = today_from_meter(slug)
+    real = real_meter_day("onboard", slug, day)
+    sm0, tmpl = machines_to_site(c["machines"], name, tariff)
+    peak = float(real.max())
+    tmpl["assets"].append({"id": "other", "name": "Other loads (from the meter)", "category": "building",
+                           "flex_class": "interruptible", "rated_kw": peak, "startup_kw": peak, "startup_slots": 1,
+                           "duty_cycle": 1.0, "has_submeter": False, "shiftable": None, "storable": None, "fixed": None,
+                           "interruptible": {"active_window": (0, 96), "curtailed_kw": peak, "max_pause_slots": 1,
+                                             "min_uptime_slots": 4, "max_curtailments_per_day": 0}})
+    tmpl["id"] = tmpl["id"][:60]
+    loads = dict(sm0.site.loads)
+    data = sm0.site.model_dump()
+    data["loads"] = {k: v.model_dump() if hasattr(v, "model_dump") else v for k, v in loads.items()}
+    data["loads"]["other"] = {"critical": True, "control": "manual", "group": "other", "note": "The rest of the real meter: never moved"}
+    data.update(id=f"onboard:{slug}", location="malmo",
+                meter={"source": "onboard", "site": slug, "day": day,
+                       "label": f"your uploaded meter ({day} is 'today'); machine list fitted inside it, the rest is 'Other loads'"})
+    scaled = 1.0
+    for _ in range(8):
+        sm = SiteModel(Site.model_validate(data), tmpl)
+        curves = todays_routine(sm)["asset_curves"]
+        machines = np.sum([np.asarray(v) for k, v in curves.items() if k != "other"], axis=0)
+        over = machines - real
+        if over.max() <= 0.5:
+            break
+        k = min(0.98, 0.95 * float(np.min(np.where(machines > 0, real / np.maximum(machines, 1e-9), np.inf))))
+        _scale_assets([a for a in tmpl["assets"] if a["id"] != "other"], k)
+        scaled *= k
+    if scaled < 0.999:
+        data["meter"]["label"] += f"; machine kW scaled to {scaled:.0%} to fit the meter"
+        sm = SiteModel(Site.model_validate(data), tmpl)
+    _SITE_CACHE[slug] = (stamp, sm)
+    return sm

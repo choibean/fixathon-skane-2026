@@ -66,7 +66,8 @@ SKANE_FIRMS = 800   # manufacturers 10–199 staff in Skåne (SCB 2025, scaled; 
 def _warm_pool():
     try:
         from . import pool
-        r = pool.demo_portfolio()
+        r = pool.demo_portfolio(n_per_source=10, sources=("kit",))   # one dataset: KIT 50 plants
+        r["label"] = r["label"].replace("real sites are open data (DE/NO)", "real sites are open data (KIT, Germany)")
         total = r["pool"]["total"]
         per_site_kw = 1000 * total["mw_cut"] / max(total["sites"], 1)
         per_site_msek = total["msek_saved"] / max(total["sites"], 1)
@@ -135,7 +136,7 @@ def extras(site_id: str = "plastics_factory", tariff_id: str = "kraftringen", da
         return {"hours": list(out["billed_hours"]), "reason": out.get("reason", "")}
 
     return {"value": _guard(value), "outlook": _guard(outlook), "billed_hours": _guard(billed),
-            "ladder": {"levels": [{"level": n, "label": l} for n, l in LADDER], "site_level": 3 if ":" not in site_id else 0},
+            "ladder": {"levels": [{"level": n, "label": l} for n, l in LADDER], "site_level": 3 if (":" not in site_id or site_id.startswith("onboard:")) else 0},
             "record_available": _guard(lambda: (__import__("engine.automation.record", fromlist=["x"]), {})[1])["available"]}
 
 
@@ -227,3 +228,31 @@ def onboard_template(which: str):
         raise HTTPException(status_code=404, detail="Unknown template")
     body = onboard.meter_template_csv() if which == "meter" else onboard.machines_template_csv()
     return Response(body, media_type="text/csv", headers={"Content-Disposition": f'attachment; filename="{which}_template.csv"'})
+
+
+# ---------------------------------------------------------------- operator text (demo: the Mac's Messages app)
+class TextRequest(BaseModel):
+    to: str = Field(..., description="Operator mobile, e.g. +46701234567")
+    text: str = Field(..., max_length=2000)
+
+
+_APPLESCRIPT = '''on run argv
+  tell application "Messages"
+    set s to 1st account whose service type = iMessage
+    send (item 2 of argv) to participant (item 1 of argv) of s
+  end tell
+end run'''
+
+
+@router.post("/notify/text")
+def notify_text(req: TextRequest):
+    """Sends the operator's task list as an iMessage from this Mac (demo stand-in for an SMS/WhatsApp gateway)."""
+    import re
+    import subprocess
+    to = re.sub(r"[^0-9+]", "", req.to)
+    if not re.fullmatch(r"\+?[0-9]{7,15}", to):
+        raise HTTPException(status_code=400, detail="Enter a mobile number like +46701234567")
+    r = subprocess.run(["osascript", "-e", _APPLESCRIPT, to, req.text], capture_output=True, text=True, timeout=20)
+    if r.returncode != 0:
+        raise HTTPException(status_code=502, detail=f"Messages could not send: {r.stderr.strip()[:200]}")
+    return {"sent": True, "to": to, "via": "iMessage (Messages on this Mac)"}

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Download } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 
 type Guarded = { available: boolean; [k: string]: unknown };
@@ -58,29 +58,25 @@ export function Outlook({ extras }: { extras?: Extras }) {
   if (!Array.isArray(days) || !days.length) return null;
   const live = (o?.live ?? o?.live_lund) as { headline?: string | null } | null | undefined;
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>7-day outlook</CardTitle>
-        <CardDescription>Weather (SMHI, cached{o?.location ? `, ${String(o.location)}` : ''}) and peak risk</CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-3">
-        <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-7">
+    <Card className="py-4">
+      <CardContent className="space-y-2">
+        <div className="text-xs font-semibold">7-day outlook <span className="font-normal text-muted-foreground">· SMHI{o?.location ? `, ${String(o.location)}` : ''} · hover a day for advice</span></div>
+        <div className="flex flex-wrap gap-1.5">
           {days.slice(0, 7).map((d, i) => {
             const risk = String(d.risk ?? d.risk_level ?? '');
             const high = /high|hög/i.test(risk) || (typeof d.risk === 'number' && d.risk >= 0.5);
             const t = d.min_temp_c ?? d.temp_min_c ?? d.temp_c ?? d.t_min;
             return (
-              <li key={i} className={cn('space-y-2 rounded-xl p-3 text-xs', high ? 'bg-destructive/10' : 'bg-background dark:bg-muted')}>
-                <p className="font-medium text-muted-foreground">{String(d.weekday ?? '').slice(0, 3)} {String(d.date ?? d.day ?? '').slice(5) || `Day ${i + 1}`}</p>
-                {typeof t === 'number' && <p className="text-2xl font-semibold tracking-tight tabular-nums">{Math.round(t)} °C</p>}
-                <p className={cn('font-semibold capitalize', high ? 'text-destructive' : 'text-muted-foreground')}>{typeof d.risk === 'number' ? `${Math.round(d.risk * 100)} %` : risk || '—'}</p>
-                {d.advice ? <p className="leading-5 text-muted-foreground">{String(d.advice)}</p> : null}
-              </li>
+              <div key={i} title={d.advice ? String(d.advice) : undefined}
+                className={cn('flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs tabular-nums', high ? 'border-destructive/60 bg-destructive/10' : 'bg-background dark:bg-muted')}>
+                <span className="font-semibold">{String(d.weekday ?? '').slice(0, 3)} {String(d.date ?? d.day ?? '').slice(5) || `Day ${i + 1}`}</span>
+                {typeof t === 'number' && <span>{Math.round(t)}°</span>}
+                <span className={cn(high ? 'text-destructive' : 'text-muted-foreground')}>{typeof d.risk === 'number' ? `${Math.round(d.risk * 100)} %` : risk || '—'}</span>
+              </div>
             );
           })}
-        </ul>
-        {live?.headline ? <p className="text-sm"><b className="font-semibold">Live SMHI, {String(o?.location ?? 'Lund')}:</b> {live.headline}</p> : null}
-        <p className="text-xs text-muted-foreground">{String(o?.source ?? '')}</p>
+        </div>
+        {live?.headline ? <p className="text-xs text-muted-foreground"><b className="font-semibold text-foreground">Next risky day:</b> {live.headline}</p> : null}
       </CardContent>
     </Card>
   );

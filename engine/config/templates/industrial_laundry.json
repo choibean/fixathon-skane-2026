@@ -5,13 +5,13 @@
   "sector": "laundry",
   "price_zone": "SE4",
   "shift": {
-    "start_slot": 28,
-    "end_slot": 88,
-    "label": "07:00-22:00"
+    "start_slot": 20,
+    "end_slot": 68,
+    "label": "05:00-17:00"
   },
   "production_days": "weekdays",
   "default_tariff": "kraftringen",
-  "default_subscribed_kw": 380,
+  "default_subscribed_kw": 120,
   "default_submeters": [],
   "slot_minutes": 15,
   "precedence": [],
@@ -21,19 +21,19 @@
       "name": "Hot water tank (electric)",
       "category": "utility",
       "flex_class": "storable",
-      "rated_kw": 45,
-      "startup_kw": 45,
+      "rated_kw": 13.593276515151514,
+      "startup_kw": 13.593276515151514,
       "startup_slots": 1,
       "duty_cycle": 1.0,
       "has_submeter": false,
       "storable": {
         "unit": "kWh",
-        "capacity_kwh": 675,
+        "capacity_kwh": 108.74621212121211,
         "state_min": 0.0,
-        "state_max": 675,
+        "state_max": 108.74621212121211,
         "state_init": 0.0,
-        "state_target_end": 675,
-        "charge_rate_per_slot": 11.25,
+        "state_target_end": 108.74621212121211,
+        "charge_rate_per_slot": 3.3983191287878785,
         "loss_rate_per_slot": 0.0,
         "ambient_sensitivity": 0.0,
         "allowed_slots": [
@@ -41,7 +41,7 @@
           95
         ],
         "charge_direction": "heating",
-        "daily_energy_kwh": 675
+        "daily_energy_kwh": 108.74621212121211
       },
       "_why": "Wash water is made ahead in the tank: heat at night."
     },
@@ -50,16 +50,16 @@
       "name": "Tunnel washer",
       "category": "production",
       "flex_class": "shiftable",
-      "rated_kw": 70,
-      "startup_kw": 90,
+      "rated_kw": 22.655460858585858,
+      "startup_kw": 28.998989898989898,
       "startup_slots": 1,
       "duty_cycle": 1.0,
       "has_submeter": false,
       "shiftable": {
-        "earliest_start_slot": 20,
-        "latest_start_slot": 32,
-        "run_slots": 60,
-        "must_finish_by_slot": 92,
+        "earliest_start_slot": 16,
+        "latest_start_slot": 28,
+        "run_slots": 40,
+        "must_finish_by_slot": 68,
         "timer_capable": true
       },
       "_why": "Starts when the first carts are sorted."
@@ -69,16 +69,16 @@
       "name": "Tumble dryer 1",
       "category": "production",
       "flex_class": "shiftable",
-      "rated_kw": 45,
-      "startup_kw": 45,
+      "rated_kw": 16.31193181818182,
+      "startup_kw": 16.31193181818182,
       "startup_slots": 2,
       "duty_cycle": 1.0,
       "has_submeter": false,
       "shiftable": {
         "earliest_start_slot": 20,
-        "latest_start_slot": 36,
-        "run_slots": 36,
-        "must_finish_by_slot": 96,
+        "latest_start_slot": 32,
+        "run_slots": 32,
+        "must_finish_by_slot": 68,
         "timer_capable": true
       },
       "_why": "Dryers follow the washer by an hour or two."
@@ -88,16 +88,16 @@
       "name": "Tumble dryer 2",
       "category": "production",
       "flex_class": "shiftable",
-      "rated_kw": 45,
-      "startup_kw": 45,
+      "rated_kw": 16.31193181818182,
+      "startup_kw": 16.31193181818182,
       "startup_slots": 2,
       "duty_cycle": 1.0,
       "has_submeter": false,
       "shiftable": {
-        "earliest_start_slot": 44,
-        "latest_start_slot": 60,
-        "run_slots": 36,
-        "must_finish_by_slot": 96,
+        "earliest_start_slot": 28,
+        "latest_start_slot": 44,
+        "run_slots": 24,
+        "must_finish_by_slot": 68,
         "timer_capable": true
       },
       "_why": "As dryer 1."
@@ -107,16 +107,16 @@
       "name": "Flatwork ironer",
       "category": "production",
       "flex_class": "shiftable",
-      "rated_kw": 40,
-      "startup_kw": 50,
+      "rated_kw": 13.593276515151514,
+      "startup_kw": 18.124368686868685,
       "startup_slots": 2,
       "duty_cycle": 1.0,
       "has_submeter": false,
       "shiftable": {
-        "earliest_start_slot": 40,
-        "latest_start_slot": 52,
-        "run_slots": 40,
-        "must_finish_by_slot": 92,
+        "earliest_start_slot": 24,
+        "latest_start_slot": 40,
+        "run_slots": 28,
+        "must_finish_by_slot": 68,
         "timer_capable": true
       },
       "_why": "Ironer line, heated rolls."
@@ -126,17 +126,17 @@
       "name": "Compressor",
       "category": "utility",
       "flex_class": "fixed",
-      "rated_kw": 10,
-      "startup_kw": 10,
+      "rated_kw": 4.531092171717171,
+      "startup_kw": 4.531092171717171,
       "startup_slots": 1,
       "duty_cycle": 1.0,
       "has_submeter": false,
       "fixed": {
         "active_window": [
-          28,
-          88
+          20,
+          64
         ],
-        "idle_kw": 1.0
+        "idle_kw": 0.9062184343434343
       }
     },
     {
@@ -144,17 +144,17 @@
       "name": "Lighting + sorting area",
       "category": "building",
       "flex_class": "fixed",
-      "rated_kw": 6,
-      "startup_kw": 6,
+      "rated_kw": 2.718655303030303,
+      "startup_kw": 2.718655303030303,
       "startup_slots": 1,
       "duty_cycle": 1.0,
       "has_submeter": false,
       "fixed": {
         "active_window": [
-          28,
-          92
+          20,
+          68
         ],
-        "idle_kw": 1.0
+        "idle_kw": 0.45310921717171715
       }
     },
     {
@@ -162,8 +162,8 @@
       "name": "Other loads (from the meter)",
       "category": "building",
       "flex_class": "interruptible",
-      "rated_kw": 368.0,
-      "startup_kw": 368.0,
+      "rated_kw": 104.7,
+      "startup_kw": 104.7,
       "startup_slots": 1,
       "duty_cycle": 1.0,
       "has_submeter": false,
@@ -172,7 +172,7 @@
           0,
           96
         ],
-        "curtailed_kw": 368.0,
+        "curtailed_kw": 104.7,
         "max_pause_slots": 1,
         "min_uptime_slots": 4,
         "max_curtailments_per_day": 0

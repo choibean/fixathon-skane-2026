@@ -30,7 +30,7 @@ async function call<T>(path: string, post = false): Promise<T> {
   return r.json() as Promise<T>;
 }
 const kr = (v: number) => `${Math.round(v).toLocaleString('sv-SE')} kr`;
-const SOURCE: Record<string, string> = { sintef: 'Norway (SINTEF)', kit: 'Germany (KIT)', cossmic: 'Germany (CoSSMic)', mtu: 'Ireland (MTU)', csv: 'Customer data' };
+const SOURCE: Record<string, string> = { sintef: 'Norway (SINTEF)', kit: 'Germany (KIT 50 plants)', cossmic: 'Germany (CoSSMic)', mtu: 'Ireland (MTU)', csv: 'Customer data' };
 
 export default function RealDataPanel() {
   const [sites, setSites] = useState<RealSite[]>();
@@ -44,9 +44,10 @@ export default function RealDataPanel() {
 
   useEffect(() => {
     call<{ sites: RealSite[]; backtest_summary: Summary }>('real-sites').then(r => {
-      const list = r.sites.filter(s => s.has_backtest);
+      // KIT 50 plants first (the dataset the niche sites run on), other open sets after.
+      const list = r.sites.filter(s => s.has_backtest).sort((a, b) => Number(!a.id.startsWith('kit:')) - Number(!b.id.startsWith('kit:')));
       setSites(list); setSummary(r.backtest_summary);
-      const first = list.find(s => s.id === 'sintef:r1v0.23b3') ?? list[0];
+      const first = list.find(s => s.id === 'kit:2016_LG18') ?? list.find(s => s.id.startsWith('kit:')) ?? list[0];
       if (first) setSel(first.id);
     }).catch(e => setError(e.message));
   }, []);
@@ -67,9 +68,9 @@ export default function RealDataPanel() {
   const g = bt?.gbm, n = bt?.naive;
   return (
     <div className="space-y-6">
-      <p className="max-w-3xl text-sm leading-6 text-muted-foreground">Real open data from companies in Norway and Germany (CC BY 4.0: SINTEF/CINELDI, KIT, OPSD/CoSSMic, MTU), billed with Swedish 2026 grid tariffs. Not Swedish customers. Forecast made at 17:00 the evening before, using only data known then.</p>
+      <p className="max-w-3xl text-sm leading-6 text-muted-foreground">Real open data from German SMEs (KIT 50 plants, CC BY 4.0; other open sets listed below for comparison), billed with Swedish 2026 grid tariffs. Not Swedish customers. Forecast made at 17:00 the evening before, using only data known then.</p>
 
-      {Object.entries(summary).map(([src, s]) => s.all?.gbm && (
+      {Object.entries(summary).sort(([a], [b]) => Number(a !== 'kit') - Number(b !== 'kit')).map(([src, s]) => s.all?.gbm && (
         <Card key={src}>
           <CardHeader><CardTitle>{SOURCE[src] ?? src}: median across {s.all.gbm.n_sites} sites</CardTitle></CardHeader>
           <CardContent className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -106,7 +107,7 @@ export default function RealDataPanel() {
               <p className="text-xs leading-5 text-muted-foreground">Caught = the hour that set the month's peak was flagged (±1 h) at 17:00 the evening before (P(new peak) ≥ {Math.round(g.threshold * 100)} %). Missed peaks are shown.</p>
             </CardContent></Card>
           )}
-          {sel && <FullValue extras={extras} title="Everything we could offer (incl. estimates) · Kraftringen, 10 % movable" />}
+          {sel && <FullValue extras={extras} title="Full package, included from day one · Kraftringen, 10 % movable" />}
           {bill && (
             <Card><CardHeader><CardTitle>Annual peak fees under six Swedish grid companies</CardTitle></CardHeader><CardContent className="space-y-3">
               <Table className="tabular-nums">

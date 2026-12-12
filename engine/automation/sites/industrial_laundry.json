@@ -5,10 +5,20 @@
   "tariff_id": "kraftringen",
   "location": "kristianstad",
   "meter": {
-    "source": "sintef",
-    "site": "r2v0.415b3",
-    "day": "2021-12-08",
-    "label": "real meter day of a comparable factory (SINTEF/CINELDI, Norway, CC BY 4.0, Wed 8 Dec 2021)"
+    "source": "kit",
+    "site": "2017_LG29",
+    "day": "2017-11-01",
+    "r": 0.925,
+    "dk36": "S",
+    "industry": "Andre serviceydelser (other services, incl. laundries)",
+    "year_peak_kw": 111.4,
+    "basis": "reference",
+    "label": "real meter of an anonymous German SME (KIT 50 plants, LG29), chosen because its size and curve best match a typical laundry weekday (our reference shape, r = 0.93; Danish industry check pending); machine split modelled",
+    "backtest": {
+      "gbm_caught": 4,
+      "naive_caught": 3,
+      "months": 9
+    }
   },
   "loads": {
     "hotwater": {
@@ -52,16 +62,16 @@
       "kind": "ready_by",
       "asset_id": "hotwater",
       "time": "07:00",
-      "min_state": 200,
-      "text": "At least 200 kWh of hot water ready by 07:00"
+      "min_state": 27.2,
+      "text": "At least 30 kWh of hot water ready by 07:00"
     }
   ],
   "routine": {
-    "hotwater": "07:00",
-    "tunnel": "07:00",
-    "dryer1": "07:00",
-    "dryer2": "13:00",
-    "ironer": "12:00"
+    "hotwater": "05:00",
+    "tunnel": "05:00",
+    "dryer1": "06:00",
+    "dryer2": "09:00",
+    "ironer": "08:00"
   },
   "approval": {
     "max_shift_minutes": 120,

@@ -3,7 +3,7 @@ import { Zap } from 'lucide-react';
 import { TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 // id, short label (narrow screens), full label
-const views = [['onboard', 'Start', 'Get started'], ['automate', 'Plan', 'Tomorrow\'s plan'], ['real', 'Data', 'Real data'], ['optimizer', 'Optimizer', 'Day-ahead optimizer'], ['nilm', 'Loads', 'Disaggregation'], ['month', 'Month', 'Multi-day simulation']];
+const views = [['onboard', 'Start', 'Get started'], ['automate', 'Plan', 'Tomorrow\'s plan'], ['results', 'Savings', 'Your savings']];
 const trigger = 'flex-auto rounded-full px-1 text-[13px] sm:px-4 sm:text-sm data-[state=active]:bg-transparent group-data-[variant=default]/tabs-list:data-[state=active]:shadow-none dark:data-[state=active]:border-transparent dark:data-[state=active]:bg-transparent';
 
 export default function TopBar({ tab }: { tab: string }) {

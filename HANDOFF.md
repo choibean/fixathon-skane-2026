@@ -131,3 +131,32 @@ Replaces "automate the whole site" and "approval fully automatic" as the product
   - Niches: they add metal job shops. We keep three.
   - The energy-mapping law is a proposal, from 1 April 2027 at the earliest. Never "must".
 - Keep the REAL / MODEL / ILLUSTRATIVE labels visible wherever these figures appear.
+
+## DECISION ~16:30: step one is maximum market reach, not automation
+- **Step 1 product:** meter data + bill + machine list → evening task list and set-once changes. Nothing installed, no machine connection, no integration. It works for any site with a kW tariff, so the three niches are where we start selling, not a limit on the product.
+- **Remove friction everywhere:**
+  - a free first analysis from 12 months of meter data, under a power of attorney
+  - no upfront cost: we take 30% of measured savings
+  - the customer spends about 1 hour once
+- **Later:**
+  - live warnings from the meter
+  - a box on site for customers who want automation
+  - pooled flex
+- **Stage line:** "Step one isn't automation. It's getting into thousands of factories with nothing to install."
+
+## Added ~16:40: what we need from clients (`notes/client_data_needed.md`)
+- 15 data flows: energy, compressor, machines, production, feedback.
+- Three levels:
+  - **Start:** meter data, electricity and grid invoices, contracts, machine list.
+  - **Plus:** other energy invoices, compressor nameplate and controller log, production volume, shift plan.
+  - **Pro:** sub-meters, machine logs, maintenance records.
+- Nothing is reported daily: a power of attorney signed once, an invoice email rule, automatic exports, and a tap only when we ask.
+- The demo's Get started covers the Start level, as uploads: meter CSV, bill PDF, machine list.
+
+## DECISION ~16:50: one offer, no tiers
+- "We offer the whole thing at once... no dumb product offerings" (Johannes).
+- One offer: the full package for 30% of measured savings.
+- Start/Plus/Pro and the 0–4 ladder are removed from the app. Don't show them in the deck either.
+- `notes/client_data_needed.md` keeps its levels only as an internal note on which data unlocks what. They are not products.
+- The sign-in page opens with "Continue in demo version".
+- The "Looks right" ticks are gone, so Analyse runs straight away.

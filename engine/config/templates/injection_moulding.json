@@ -11,7 +11,7 @@
   },
   "production_days": "weekdays",
   "default_tariff": "kraftringen",
-  "default_subscribed_kw": 220,
+  "default_subscribed_kw": 350,
   "default_submeters": [],
   "slot_minutes": 15,
   "precedence": [],
@@ -21,8 +21,8 @@
       "name": "Injection moulder 1",
       "category": "production",
       "flex_class": "shiftable",
-      "rated_kw": 18,
-      "startup_kw": 30,
+      "rated_kw": 31.125,
+      "startup_kw": 51.875,
       "startup_slots": 2,
       "duty_cycle": 1.0,
       "has_submeter": false,
@@ -40,8 +40,8 @@
       "name": "Injection moulder 2",
       "category": "production",
       "flex_class": "shiftable",
-      "rated_kw": 18,
-      "startup_kw": 30,
+      "rated_kw": 31.125,
+      "startup_kw": 51.875,
       "startup_slots": 2,
       "duty_cycle": 1.0,
       "has_submeter": false,
@@ -59,8 +59,8 @@
       "name": "Injection moulder 3 (customer order)",
       "category": "production",
       "flex_class": "shiftable",
-      "rated_kw": 18,
-      "startup_kw": 30,
+      "rated_kw": 31.125,
+      "startup_kw": 51.875,
       "startup_slots": 2,
       "duty_cycle": 1.0,
       "has_submeter": false,
@@ -78,8 +78,8 @@
       "name": "Injection moulder 4",
       "category": "production",
       "flex_class": "shiftable",
-      "rated_kw": 18,
-      "startup_kw": 30,
+      "rated_kw": 31.125,
+      "startup_kw": 51.875,
       "startup_slots": 2,
       "duty_cycle": 1.0,
       "has_submeter": false,
@@ -97,19 +97,19 @@
       "name": "Granule dryer",
       "category": "production",
       "flex_class": "storable",
-      "rated_kw": 15,
-      "startup_kw": 15,
+      "rated_kw": 25.9375,
+      "startup_kw": 25.9375,
       "startup_slots": 1,
       "duty_cycle": 1.0,
       "has_submeter": false,
       "storable": {
         "unit": "kWh",
-        "capacity_kwh": 60,
+        "capacity_kwh": 103.75,
         "state_min": 0.0,
-        "state_max": 60,
+        "state_max": 103.75,
         "state_init": 0.0,
-        "state_target_end": 60,
-        "charge_rate_per_slot": 3.75,
+        "state_target_end": 103.75,
+        "charge_rate_per_slot": 6.484375,
         "loss_rate_per_slot": 0.0,
         "ambient_sensitivity": 0.0,
         "allowed_slots": [
@@ -117,7 +117,7 @@
           95
         ],
         "charge_direction": "energy",
-        "daily_energy_kwh": 60
+        "daily_energy_kwh": 103.75
       },
       "_why": "Dried granulate keeps in the hopper: dry at night."
     },
@@ -126,19 +126,19 @@
       "name": "Regrind granulator",
       "category": "production",
       "flex_class": "storable",
-      "rated_kw": 12,
-      "startup_kw": 12,
+      "rated_kw": 20.75,
+      "startup_kw": 20.75,
       "startup_slots": 1,
       "duty_cycle": 1.0,
       "has_submeter": false,
       "storable": {
         "unit": "kWh",
-        "capacity_kwh": 24,
+        "capacity_kwh": 41.5,
         "state_min": 0.0,
-        "state_max": 24,
+        "state_max": 41.5,
         "state_init": 0.0,
-        "state_target_end": 24,
-        "charge_rate_per_slot": 3.0,
+        "state_target_end": 41.5,
+        "charge_rate_per_slot": 5.1875,
         "loss_rate_per_slot": 0.0,
         "ambient_sensitivity": 0.0,
         "allowed_slots": [
@@ -146,7 +146,7 @@
           87
         ],
         "charge_direction": "energy",
-        "daily_energy_kwh": 24
+        "daily_energy_kwh": 41.5
       },
       "_why": "Regrind can wait for a quiet hour."
     },
@@ -155,8 +155,8 @@
       "name": "Process chiller",
       "category": "utility",
       "flex_class": "interruptible",
-      "rated_kw": 15,
-      "startup_kw": 15,
+      "rated_kw": 25.9375,
+      "startup_kw": 25.9375,
       "startup_slots": 1,
       "duty_cycle": 1.0,
       "has_submeter": false,
@@ -165,7 +165,7 @@
           24,
           72
         ],
-        "curtailed_kw": 5,
+        "curtailed_kw": 8.645833333333334,
         "max_pause_slots": 2,
         "min_uptime_slots": 4,
         "max_curtailments_per_day": 3
@@ -177,8 +177,8 @@
       "name": "Compressor",
       "category": "utility",
       "flex_class": "fixed",
-      "rated_kw": 12,
-      "startup_kw": 12,
+      "rated_kw": 20.75,
+      "startup_kw": 20.75,
       "startup_slots": 1,
       "duty_cycle": 1.0,
       "has_submeter": false,
@@ -187,7 +187,7 @@
           24,
           72
         ],
-        "idle_kw": 2.0
+        "idle_kw": 3.4583333333333335
       }
     },
     {
@@ -195,19 +195,19 @@
       "name": "Space heating (heat pump)",
       "category": "building",
       "flex_class": "storable",
-      "rated_kw": 9,
-      "startup_kw": 9,
+      "rated_kw": 15.5625,
+      "startup_kw": 15.5625,
       "startup_slots": 1,
       "duty_cycle": 1.0,
       "has_submeter": false,
       "storable": {
         "unit": "kWh",
-        "capacity_kwh": 54,
+        "capacity_kwh": 93.375,
         "state_min": 0.0,
-        "state_max": 54,
+        "state_max": 93.375,
         "state_init": 0.0,
-        "state_target_end": 54,
-        "charge_rate_per_slot": 2.25,
+        "state_target_end": 93.375,
+        "charge_rate_per_slot": 3.890625,
         "loss_rate_per_slot": 0.0,
         "ambient_sensitivity": 0.0,
         "allowed_slots": [
@@ -215,7 +215,7 @@
           95
         ],
         "charge_direction": "heating",
-        "daily_energy_kwh": 54
+        "daily_energy_kwh": 93.375
       },
       "_why": "The building holds its heat: warm it before the shift."
     },
@@ -224,8 +224,8 @@
       "name": "Other loads (from the meter)",
       "category": "building",
       "flex_class": "interruptible",
-      "rated_kw": 214.0,
-      "startup_kw": 214.0,
+      "rated_kw": 290.5,
+      "startup_kw": 290.5,
       "startup_slots": 1,
       "duty_cycle": 1.0,
       "has_submeter": false,
@@ -234,7 +234,7 @@
           0,
           96
         ],
-        "curtailed_kw": 214.0,
+        "curtailed_kw": 290.5,
         "max_pause_slots": 1,
         "min_uptime_slots": 4,
         "max_curtailments_per_day": 0

@@ -67,7 +67,7 @@ def todays_routine(sm: SiteModel, template: dict | None = None) -> dict:
 @lru_cache(maxsize=16)
 def _real_day(source: str, site: str, day: str) -> tuple:
     from .meter_data import get_source
-    kw = get_source(source).load(site).loc[day]["kw"]
+    kw = get_source(source).load(site)["kw"].loc[day].resample("1h").mean()   # 15-min meters → hourly
     hourly = np.asarray(kw.values, float)[:24]
     if len(hourly) < 24 or np.isnan(hourly).any():
         raise ValueError(f"Meter day {day} of {source}:{site} is incomplete")
@@ -76,6 +76,12 @@ def _real_day(source: str, site: str, day: str) -> tuple:
 
 def real_meter_day(source: str, site: str, day: str) -> np.ndarray:
     """96 quarter-hour kW values of a real meter day (hourly data repeated)."""
+    if source == "onboard":   # an uploaded company: never cached (it can be re-uploaded)
+        from .onboard import meter_frame
+        hourly = np.asarray(meter_frame(site)["kw"].loc[day].resample("1h").mean().values, float)[:24]
+        if len(hourly) < 24 or np.isnan(hourly).any():
+            raise ValueError(f"Meter day {day} of the upload is incomplete")
+        return np.repeat(hourly, 4)
     return np.asarray(_real_day(source, site, day))
 
 

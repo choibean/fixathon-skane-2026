@@ -11,7 +11,8 @@ import { Picker } from '@/components/Field';
 import { Figure } from '@/components/Stat';
 import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
-import { FullValue, Ladder, Outlook, RecordButton, billedMask, useExtras } from '@/components/Extras';
+import { FullValue, Outlook, RecordButton, billedMask, useExtras } from '@/components/Extras';
+import { COLORS, Stack } from '@/components/OnboardPanel';
 
 // ---------------------------------------------------------------- types (subset of /api/automate)
 type Load = { id: string; name: string; critical: boolean; control: string; group: string; mode: string; rules: string[] };
@@ -82,8 +83,10 @@ type Check = { ok: boolean; kind: string; text: string; hard: boolean };
 type Lever = { id: string; name: string; lever: string; kw_at_routine_peak_hour: number };
 type Money = Record<string, unknown>;
 export type Automate = {
-  site: { id: string; name: string; loads: Load[]; rules: string[]; contact: string };
+  site: { id: string; name: string; loads: Load[]; rules: string[]; contact: string;
+    meter?: { label?: string; r?: number; site?: string; backtest?: { gbm_caught: number; naive_caught: number; months: number } } | null };
   date: string; tariff: { id: string; name: string }; temp_c: number | null;
+  loads_kw?: Record<string, { routine: number[]; plan: number[] }>;
   forecast: { p50_kw: number[]; p10_kw: number[]; p90_kw: number[]; p_new_peak: number[]; p_day: number; peak_hour: number; source: string };
   summary: { routine_peak_kw: number; routine_peak_hour: number; plan_peak_kw: number; plan_peak_hour: number; peak_cut_kw: number };
   routine_kw: number[]; plan_kw: number[]; levers: Lever[];
@@ -104,12 +107,6 @@ async function post<T>(path: string, body?: unknown): Promise<T> {
   return r.json() as Promise<T>;
 }
 
-// Core niches: total load = a real open meter day of a comparable factory; machine split modelled.
-const SITES = [
-  { id: 'injection_moulding', name: 'Injection moulding · Helsingborg' },
-  { id: 'heat_treatment', name: 'Heat treatment · Malmö' },
-  { id: 'industrial_laundry', name: 'Industrial laundry · Kristianstad' },
-];
 const TARIFFS = [{ id: 'kraftringen', name: 'Kraftringen' }, { id: 'oresundskraft', name: 'Öresundskraft' }, { id: 'kalmar', name: 'Kalmar Energi' }];
 const DATES = Array.from({ length: 11 }, (_, i) => `2026-12-${String(i + 1).padStart(2, '0')}`);
 const kr = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? `${Math.round(v).toLocaleString('sv-SE')} kr` : '—');
@@ -178,8 +175,43 @@ export function taskText(a: { text: string; mode: string }): string {
 }
 
 // ---------------------------------------------------------------- panel
+// Operator's WhatsApp number: typed once in the browser, kept in localStorage only (never in the repo or sent to our server).
+const PHONE_KEY = 'pw_operator_phone';
+export const operatorPhone = () => (localStorage.getItem(PHONE_KEY) ?? '').replace(/[^0-9]/g, '');
+function OperatorPhoneInput() {
+  const [v, setV] = useState(() => localStorage.getItem(PHONE_KEY) ?? '');
+  return <input className="h-8 w-44 rounded-md border bg-background px-2 text-sm" placeholder="Operator mobile, +46…" value={v}
+    onChange={e => { setV(e.target.value); localStorage.setItem(PHONE_KEY, e.target.value); }} title="Saved in this browser only" />;
+}
+
+export function operatorMessage(r: Automate): string {
+  const kt = keyTasks([...r.actions, ...r.advice].sort((a, b) => a.slot - b.slot));
+  return [`Peakwise · ${r.site.name} · tasks for tomorrow (${r.date})`,
+    `Peak ${Math.round(r.summary.routine_peak_kw)} → ${Math.round(r.summary.plan_peak_kw)} kW`, '',
+    ...kt.map(t => `${t.schedule ? 'Once' : t.time}  ${t.text}`), '',
+    'Reply DONE when finished, or SKIP + task to skip one. Nothing is switched remotely.'].join('\n');
+}
+async function textOperator(text: string): Promise<string> {
+  const to = operatorPhone();
+  if (!to) return 'Add the operator mobile to text the plan.';
+  const r = await fetch('/api/notify/text', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ to: '+' + to.replace(/^\+/, ''), text }) });
+  const j = await r.json().catch(() => ({}));
+  return r.ok ? `Texted to +${to} (iMessage)` : `Not sent: ${j.detail ?? r.status}`;
+}
+
 export default function AutomatePanel() {
-  const [site, setSite] = useState(() => { const q = new URLSearchParams(window.location.search).get('site'); return SITES.some(s => s.id === q) ? q as string : 'injection_moulding'; });
+  // The plan runs on the companies uploaded in Get started (all data comes from the upload).
+  const [companies, setCompanies] = useState<{ id: string; label: string; tariff: string }[]>();
+  const [site, setSite] = useState<string>(() => new URLSearchParams(window.location.search).get('site') ?? '');
+  useEffect(() => {
+    fetch('/api/onboard/companies').then(r => r.json()).then(({ companies: cs }: { companies: { slug: string; name: string; has_meter: boolean; has_results: boolean; analysed_at?: number; tariff_id?: string }[] }) => {
+      const list = cs.filter(c => c.has_meter && c.has_results).sort((a, b) => (b.analysed_at ?? 0) - (a.analysed_at ?? 0))
+        .map(c => ({ id: `onboard:${c.slug}`, label: c.name, tariff: c.tariff_id ?? 'kraftringen' }));
+      setCompanies(list);
+      const pick = list.find(c => c.id === new URLSearchParams(window.location.search).get('site')) ?? list[0];
+      if (pick) { setTariff(TARIFFS.some(t => t.id === pick.tariff) ? pick.tariff : 'kraftringen'); setSite(pick.id); }
+    }).catch(() => setCompanies([]));
+  }, []);
   const [tariff, setTariff] = useState('kraftringen');
   const [date, setDate] = useState('2026-12-09');
   const [cold, setCold] = useState(false);
@@ -192,14 +224,20 @@ export default function AutomatePanel() {
   const extras = useExtras(site, tariff, date, cold);
   const billed = billedMask(extras?.billed_hours);
 
-  async function run(overrides = held) {
+  const [textNote, setTextNote] = useState('');
+  async function run(overrides = held): Promise<Automate | undefined> {
     setBusy(true); setError('');
     try {
-      setResult(await post<Automate>('automate', { site_id: site, tariff_id: tariff, date, cold_morning: cold, overrides }));
+      const r = await post<Automate>('automate', { site_id: site, tariff_id: tariff, date, cold_morning: cold, overrides });
+      setResult(r); return r;
     } catch (e) { setError(e instanceof Error ? e.message : String(e)); }
     finally { setBusy(false); }
   }
-  useEffect(() => { setHeld({}); setDone({}); void run({}); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [site, tariff, date, cold]);
+  async function planAndText() {
+    const r = await run();
+    if (r && r.approval.status === 'auto_approved' && operatorPhone()) { setTextNote('Texting the operator…'); setTextNote(await textOperator(operatorMessage(r))); }
+  }
+  useEffect(() => { if (!site) return; setHeld({}); setDone({}); setResult(undefined); void run({}); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [site, tariff, date, cold]);
   useEffect(() => {
     let alive = true;
     const tick = async () => {
@@ -217,11 +255,23 @@ export default function AutomatePanel() {
 
   function hold(id: string | string[]) { const next = { ...held }; [id].flat().forEach(i => { next[i] = 'hold'; }); setHeld(next); void run(next); }
 
+  if (companies && !companies.length) return (
+    <Card><CardContent className="space-y-3 py-10 text-center">
+      <p className="text-lg font-semibold">Upload your data in Get started first</p>
+      <p className="text-sm text-muted-foreground">Tomorrow's plan runs on your own meter export and machine list.</p>
+      <Button onClick={() => { window.location.hash = 'onboard'; }}>Go to Get started</Button>
+    </CardContent></Card>
+  );
+
   return (
     <div className="space-y-6">
       <Card className="py-4"><CardContent className="space-y-4">
         <div className="grid items-end gap-4 sm:grid-cols-2 lg:grid-cols-[2fr_1.2fr_1fr_auto_auto]">
-          <Picker label="Site" value={site} options={SITES} onChange={setSite} />
+          <Picker label="Site" value={site} options={(companies ?? []).map(c => ({ id: c.id, name: c.label }))} onChange={v => {
+            const c = companies?.find(x => x.id === v);
+            if (c && TARIFFS.some(t => t.id === c.tariff)) setTariff(c.tariff);
+            setSite(v);
+          }} />
           <Picker label="Grid company" value={tariff} options={TARIFFS} onChange={setTariff} />
           <Picker label="Tomorrow" value={date} options={DATES.map(d => ({ id: d, name: d }))} onChange={setDate} />
           <ToggleGroup type="single" variant="outline" aria-label="Weather" className="h-10 w-full rounded-full bg-muted p-1 lg:w-auto"
@@ -231,12 +281,11 @@ export default function AutomatePanel() {
                 <Icon />{text as string}
               </ToggleGroupItem>))}
           </ToggleGroup>
-          <Button onClick={() => void run()} disabled={busy}><Zap />{busy ? 'Planning…' : 'Plan tomorrow'}</Button>
+          <Button onClick={() => void planAndText()} disabled={busy}><Zap />{busy ? 'Planning…' : 'Plan tomorrow'}</Button>
         </div>
-        <p className={cn(note, 'border-t pt-3')}>Real meter data from a comparable factory (SINTEF, Norway); machine split modelled · real SE4 prices · <b className="font-semibold text-foreground">the operator carries out the tasks</b>; nothing is switched remotely</p>
+        <p className={cn(note, 'border-t pt-3')}>{result?.site.meter?.label ? <>Load: {result.site.meter.label}</> : 'Real meter of an anonymous factory; machine split modelled'} · real SE4 prices · <b className="font-semibold text-foreground">the operator carries out the tasks</b>; nothing is switched remotely</p>
       </CardContent></Card>
 
-      <Ladder extras={extras} />
       <Outlook extras={extras} />
       {error && <Alert variant="destructive"><CircleAlert /><AlertTitle>Could not plan this day</AlertTitle><AlertDescription>{error}</AlertDescription></Alert>}
       {!result && busy && <div className="space-y-4"><Skeleton className="h-40 rounded-xl" /><Skeleton className="h-72 rounded-xl" /></div>}
@@ -263,6 +312,19 @@ export default function AutomatePanel() {
           </div>
 
           {/* (c) approval */}
+          {result.loads_kw && (() => {
+            const lk = result.loads_kw; const names = Object.fromEntries(result.site.loads.map(l => [l.id, l.name]));
+            const pick = (k: 'routine' | 'plan') => Object.fromEntries(Object.entries(lk).map(([id, v]) => [id, v[k]]));
+            return (
+              <Card><CardHeader><CardTitle>Machine schedule · today's routine vs tomorrow's plan</CardTitle></CardHeader><CardContent className="space-y-3">
+                <div className="grid gap-4 lg:grid-cols-2">
+                  <Stack title="Today's routine, by machine" series={pick('routine')} names={names} />
+                  <Stack title="Tomorrow's plan, by machine" series={pick('plan')} names={names} />
+                </div>
+                <div className="flex flex-wrap gap-3 text-xs">{Object.keys(lk).map((id, k) => <span key={id} className="flex items-center gap-1"><span className="inline-block size-3 rounded-sm" style={{ background: COLORS[k % COLORS.length] }} />{names[id] ?? id}</span>)}</div>
+              </CardContent></Card>
+            );
+          })()}
           <Card><CardHeader><CardTitle>3 · Checked against the owner's rules</CardTitle></CardHeader><CardContent className="space-y-4">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
               <Badge variant={approved ? 'success' : 'danger'} className="px-3 py-1 text-sm whitespace-normal"><ShieldCheck />
@@ -286,6 +348,21 @@ export default function AutomatePanel() {
               const time = 'w-12 shrink-0 text-sm font-semibold tabular-nums text-muted-foreground';
               return (<>
                 <p className="text-sm font-medium">Tomorrow's key tasks <span className="font-normal text-muted-foreground">· {nOps} task{nOps === 1 ? '' : 's'} for the operator · {nSch} schedule{nSch === 1 ? '' : 's'} set once</span></p>
+                {(() => {
+                  const peakTxt = `Peak ${Math.round(result.summary.routine_peak_kw)} → ${Math.round(result.summary.plan_peak_kw)} kW`;
+                  const msg = [`Peakwise · ${result.site.name} · tasks for tomorrow (${result.date})`, peakTxt, '',
+                    ...kt.map(t => `${t.schedule ? 'Once' : t.time}  ${t.text}`), '',
+                    'Reply DONE when finished, or SKIP + task to skip one. Nothing is switched remotely.'].join('\n');
+                  return (
+                    <div className="flex flex-wrap items-center gap-2">
+                      <OperatorPhoneInput />
+                      <Button size="sm" variant="secondary" onClick={async () => { setTextNote('Texting the operator…'); setTextNote(await textOperator(msg)); }}>Text operator now</Button>
+                      <Button size="sm" asChild><a href={`https://wa.me/${operatorPhone()}?text=${encodeURIComponent(msg)}`} target="_blank" rel="noreferrer">Send to operator on WhatsApp</a></Button>
+                      <Button size="sm" variant="outline" asChild><a href={`mailto:?subject=${encodeURIComponent(`Tomorrow's tasks · ${result.site.name}`)}&body=${encodeURIComponent(msg)}`}>Send by email</a></Button>
+                      <span className="text-xs text-muted-foreground">{textNote || "Plan tomorrow texts the operator automatically (iMessage from this Mac). WhatsApp opens their chat with the message filled in."}</span>
+                    </div>
+                  );
+                })()}
                 <ul className="divide-y rounded-xl border">
                   {kt.map((t, i) => {
                     const key = `k-${i}-${t.text}`;
@@ -323,12 +400,18 @@ export default function AutomatePanel() {
           </CardContent></Card>
 
           {/* (e) results */}
-          <Card><CardHeader><CardTitle>5 · Saved per year (measured plan){!approved && <span className="ml-2 text-sm font-normal tracking-normal text-muted-foreground">(if approved)</span>}</CardTitle></CardHeader><CardContent className="space-y-4">
+          {(() => {
+            // Full package (everything included from day one): the value stack total; the peak plan is one part of it.
+            const v = extras?.value as { available?: boolean; totals?: { low: number; mid: number; high: number } } | undefined;
+            const full = v?.available && v.totals ? v.totals : undefined;
+            const fee = typeof m.fee_share === 'number' ? m.fee_share : 0.3;
+            return (
+          <Card><CardHeader><CardTitle>5 · Saved per year · full package{!approved && <span className="ml-2 text-sm font-normal tracking-normal text-muted-foreground">(if approved)</span>}</CardTitle></CardHeader><CardContent className="space-y-4">
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              <Figure strong label="Saved per year" value={kr(m.kr_saved_yr)}
-                sub={typeof m.peak_kr_saved_yr === 'number' ? `peak fees ${kr(m.peak_kr_saved_yr)} · energy ${kr(m.energy_kr_saved_yr)}` : `today ${kr(m.today_kr_saved)}`} />
-              <Figure label="kW cut at the billing peak" value={kw(m.kw_cut)} sub={`in grid-stress hours (06–09, 16–20): ${kw(m.kw_cut_stress_hours)}`} />
-              <Figure label={`Our fee (${Math.round(100 * (typeof m.fee_share === 'number' ? m.fee_share : 0.3))} % of measured savings)`} value={kr(m.our_fee_sek)} sub={`you keep ${kr(m.customer_keeps_sek)}`} />
+              <Figure strong label="Saved per year (full package)" value={kr(full ? full.mid : m.kr_saved_yr)}
+                sub={full ? `range ${kr(full.low)} – ${kr(full.high)} · all lines below` : `peak fees ${kr(m.peak_kr_saved_yr)} · energy ${kr(m.energy_kr_saved_yr)}`} />
+              <Figure label="Tomorrow's plan alone" value={kr(m.kr_saved_yr)} sub={`peak cut ${kw(m.kw_cut)} · peak fees ${kr(m.peak_kr_saved_yr)} · energy ${kr(m.energy_kr_saved_yr)}`} />
+              <Figure label={`Our fee (${Math.round(100 * fee)} % of savings)`} value={kr(full ? fee * full.mid : m.our_fee_sek)} sub={`you keep ${kr(full ? (1 - fee) * full.mid : m.customer_keeps_sek)}`} />
               <Figure label="Flex offered to E.ON" value={kw(m.flex_kw_offered)} sub={`≈ ${kr(m.flex_value_sek_per_winter)} per winter (estimate)`} />
             </div>
             {(() => {
@@ -345,10 +428,12 @@ export default function AutomatePanel() {
             })()}
             <p className={note}>Saved today: {kr(m.today_kr_saved)}. Counterfactual = the same day with the site's old routine. Annual figures assume similar days; estimate. Assumes the operator follows the plan; at 50 % follow-through, about half.</p>
           </CardContent></Card>
+            );
+          })()}
         </div>
       )}
 
-      <FullValue extras={extras} title="Everything we could offer (incl. estimates)" />
+      <FullValue extras={extras} title="Full package, included from day one" />
       <RecordButton extras={extras} site={site} />
 
       {/* pooled */}

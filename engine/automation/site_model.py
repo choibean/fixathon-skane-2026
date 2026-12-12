@@ -203,6 +203,9 @@ def list_sites() -> list[str]:
 
 
 def load_site(site_id: str) -> SiteModel:
+    if site_id.startswith("onboard:"):   # a company uploaded in Get started
+        from .onboard import company_site
+        return company_site(site_id.split(":", 1)[1])
     if not site_id.replace("_", "").isalnum():
         raise ValueError("Invalid site id")
     path = SITES_DIR / f"{site_id}.json"

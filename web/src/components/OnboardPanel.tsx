@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { CircleAlert, Download, FileUp, LoaderCircle, Plus, Sparkles, Trash2, TriangleAlert } from 'lucide-react';
+import { CalendarClock, CircleAlert, Download, FileSearch, FileUp, Gauge, LoaderCircle, Plus, ShieldCheck, Sparkles, Trash2, TrendingUp, TriangleAlert } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -13,6 +13,7 @@ import { Figure } from '@/components/Stat';
 import { cn } from '@/lib/utils';
 import { FullValue, type Extras } from '@/components/Extras';
 import { keyTasks, type Action } from '@/components/AutomatePanel';
+import SavingsSummary from '@/components/SavingsSummary';
 
 type Machine = { name: string; rated_kw: number | string; type: string; priority: number; critical: boolean; earliest_start?: string; usual_start?: string; latest_finish?: string; run_hours?: number | string; max_shift_minutes?: number | string };
 type Bill = { tariff_id: string; contract: string; subscribed_kw?: number | null; peak_kw?: number | null; kwh?: number | null; power_fee_sek?: number | null; total_sek?: number | null; monthly_bill_sek?: number | null; period?: string[] };
@@ -23,10 +24,11 @@ type Results = Record<string, any>; // eslint-disable-line @typescript-eslint/no
 const TARIFFS = [['kraftringen', 'Kraftringen'], ['oresundskraft', 'Öresundskraft'], ['eon', 'E.ON'], ['kalmar', 'Kalmar Energi'], ['karlshamn', 'Karlshamn Energi'], ['vaxjo', 'Växjö Energi']].map(([id, name]) => ({ id, name }));
 const CONTRACTS = [{ id: 'spot', name: 'spot' }, { id: 'fixed', name: 'fixed price' }];
 const TYPES: [string, string][] = [['batch', 'start-time batch'], ['pause', 'can pause'], ['store_heat', 'store: heat'], ['store_cold', 'store: cold'], ['store_air', 'store: air'], ['fixed', 'fixed']];
-const SAMPLES = ['SAMPLE_matardata_kraftringen.csv', 'SAMPLE_faktura_kraftringen.pdf', 'SAMPLE_maskinlista.xlsx'];
+const SAMPLES = ['SAMPLE_matardata_harderi_KIT_LG18.csv', 'SAMPLE_faktura_harderi.pdf', 'SAMPLE_maskinlista_harderi.xlsx'];
 const PRIO: Record<number, string> = { 1: 'critical', 2: 'important', 3: 'normal', 4: 'flexible', 5: 'move first' };
 const color = (i: number) => `var(--series-${(i % 14) + 1})`;
 const note = 'text-xs leading-5 text-muted-foreground';
+export const COLORS = ['#3b82f6', '#f59e0b', '#10b981', '#ef4444', '#8b5cf6', '#06b6d4', '#ec4899', '#84cc16', '#f97316', '#64748b'];
 const kr = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? `${Math.round(v).toLocaleString('sv-SE')} kr` : '—');
 const kwf = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? `${Math.round(v)} kW` : '—');
 
@@ -38,7 +40,7 @@ async function api<T>(path: string, body?: unknown): Promise<T> {
 }
 const toB64 = (buf: ArrayBuffer) => { let s = ''; const b = new Uint8Array(buf); for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(s); };
 
-function Stack({ title, series, names }: { title: string; series: Record<string, number[]>; names: Record<string, string> }) {
+export function Stack({ title, series, names }: { title: string; series: Record<string, number[]>; names: Record<string, string> }) {
   const ids = Object.keys(series);
   const W = 560, H = 200, L = 34, B = 18, T = 8;
   const tot = Array.from({ length: 24 }, (_, h) => ids.reduce((s, id) => s + (series[id][h] ?? 0), 0));
@@ -116,12 +118,45 @@ function BillForm({ bill, onChange }: { bill: Bill; onChange: (b: Bill) => void 
     </div>);
 }
 
+
+const STEPS = [
+  { icon: FileSearch, name: 'Read', how: 'Reads your meter export, bill and machine list in any layout (Swedish or English).' },
+  { icon: TrendingUp, name: 'Predict', how: 'Machine learning forecast of tomorrow, hour by hour (low / likely / high), from 12 inputs incl. SMHI temperature and this month’s peak.' },
+  { icon: CalendarClock, name: 'Plan', how: 'An optimiser finds the cheapest schedule for the whole site at SE4 15-min prices, power fee and subscription.' },
+  { icon: ShieldCheck, name: 'Check', how: 'Every change is checked against your rules: must-run machines, finish times, pause limits. Changes that break a rule are dropped.' },
+  { icon: Gauge, name: 'Measure', how: 'Tested on your own history: would we have caught your peaks? Savings are measured on the meter; we charge 30 % of them.' },
+];
+
+function AiSteps({ active, res, reads, machines }: { active: number; res?: Results; reads: Read[]; machines: Machine[] }) {
+  const tb = res?.annual_bill?.tariffs?.[res?.tariff_id];
+  const plan = res?.plan;
+  const out: (string | undefined)[] = res ? [
+    `${res.meter?.days ?? '—'} days of meter data${reads.some(r => r.kind === 'bill') || res.bill ? ' · bill' : ''}${machines.length ? ` · ${machines.length} machines` : ''}`,
+    res.forecast ? `Tomorrow's peak about ${kwf(res.forecast.peak_kw_p50)} at ${String(res.forecast.peak_hour).padStart(2, '0')}:00 · ${Math.round(100 * res.forecast.p_day)} % risk of a new monthly peak` : 'Needs more meter history',
+    plan ? `Peak ${kwf(plan.summary.routine_peak_kw)} → ${kwf(plan.summary.plan_peak_kw)}` : 'Add machines to get a plan',
+    plan ? `${plan.untouched?.length ?? 0} must-run machines untouched · all changes inside your rules` : undefined,
+    [res.backtest ? `Caught ${res.backtest.gbm.caught} of ${res.backtest.gbm.months} monthly peaks (simple rule ${res.backtest.naive.caught})` : '', tb ? `saves about ${kr(tb.after['0.1'].saved_sek)}/yr in peak fees` : ''].filter(Boolean).join(' · ') || undefined,
+  ] : [];
+  return (
+    <Card><CardHeader><CardTitle className="flex items-center gap-2"><Sparkles className="size-5 text-primary" />How our engine analyses your site</CardTitle></CardHeader><CardContent>
+      <ol className="grid gap-3 md:grid-cols-5">{STEPS.map((st, i) => {
+        const done = active > i, now = active === i;
+        return (
+          <li key={st.name} className={cn('rounded-lg border p-3 text-xs transition-all duration-500', done && 'border-primary/50 bg-primary/5', now && 'border-primary ring-2 ring-primary/40', !done && !now && 'opacity-50')}>
+            <div className="mb-1 flex items-center gap-2 text-sm font-semibold"><st.icon className={cn('size-4', now && 'animate-pulse text-primary', done && 'text-primary')} />{i + 1}. {st.name}{done && <span className="ml-auto text-primary">✓</span>}</div>
+            <p className="text-muted-foreground">{st.how}</p>
+            {done && out[i] && <p className="mt-2 font-medium tabular-nums">{out[i]}</p>}
+          </li>);
+      })}</ol>
+    </CardContent></Card>);
+}
+
 export default function OnboardPanel() {
   const [company, setCompany] = useState('');
   const [companies, setCompanies] = useState<Company[]>([]);
   const [examples, setExamples] = useState<Machine[]>([]);
   const [reads, setReads] = useState<Read[]>([]);
-  const [ok, setOk] = useState<Record<string, boolean>>({});
+  const ok: Record<string, boolean> = {};
   const [meterCsv, setMeterCsv] = useState<string>();
   const [bill, setBill] = useState<Bill>({ tariff_id: 'kraftringen', contract: 'spot' });
   const [pdf, setPdf] = useState<string>();
@@ -130,6 +165,7 @@ export default function OnboardPanel() {
   const [error, setError] = useState('');
   const [res, setRes] = useState<Results>();
   const [slug, setSlug] = useState('');
+  const [step, setStep] = useState(-1);
   const fileRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => { api<{ companies: Company[]; examples: Machine[] }>('onboard/companies').then(j => { setCompanies(j.companies); setExamples(j.examples); }).catch(() => undefined); }, []);
@@ -149,7 +185,7 @@ export default function OnboardPanel() {
   }
   async function onPick(list: FileList | null) { if (list?.length) await readFiles(await Promise.all([...list].map(async f => ({ name: f.name, buf: await f.arrayBuffer() })))); }
   async function samples() {
-    setCompany(c => c || 'Exempel Plast AB (SAMPLE)');
+    setCompany(c => c || 'Exempel Härderi AB (SAMPLE)');
     await readFiles(await Promise.all(SAMPLES.map(async n => ({ name: n, buf: await (await fetch(`/samples/${n}`)).arrayBuffer() }))));
   }
   async function open(s: string) {
@@ -162,17 +198,19 @@ export default function OnboardPanel() {
     } catch (e) { setError(e instanceof Error ? e.message : 'Could not open'); } finally { setBusy(''); }
   }
   async function analyse() {
-    setBusy('Analysing: forecast, bill, backtest, plan (about 10 s)…'); setError('');
+    setBusy('Analysing: read, predict, plan, check, measure (about 10 s)…'); setError(''); setRes(undefined); setStep(0);
+    const tick = window.setInterval(() => setStep(s => Math.min(s + 1, 4)), 1800);
     try {
       const saved = await api<{ slug: string }>('onboard/save', { company, meter_csv: meterCsv ?? null, bill, machines: machines.length ? machines : null, bill_pdf_b64: pdf ?? null });
       setSlug(saved.slug);
       setRes(await api<Results>(`onboard/analyse/${saved.slug}`, {}));
       api<{ companies: Company[] }>('onboard/companies').then(j => setCompanies(j.companies)).catch(() => undefined);
-    } catch (e) { setError(e instanceof Error ? e.message : 'Analysis failed'); } finally { setBusy(''); }
+      setStep(5);
+    } catch (e) { setError(e instanceof Error ? e.message : 'Analysis failed'); setStep(-1); } finally { window.clearInterval(tick); setBusy(''); }
   }
 
   const meterRead = reads.find(r => r.kind === 'meter');
-  const pending = reads.filter(r => r.kind !== 'unknown' && !ok[r.file]);
+  const pending: unknown[] = [];   // no 'Looks right' tick needed: the fields stay editable
   const canAnalyse = !!company.trim() && (!!meterCsv || companies.some(c => c.slug === slug && c.has_meter)) && pending.length === 0;
   const plan = res?.plan;
   const kt = plan ? keyTasks(plan.actions as Action[]) : [];
@@ -181,11 +219,12 @@ export default function OnboardPanel() {
   return (
     <div className="space-y-6">
       <Card><CardContent className="space-y-6">
-        <div className="grid items-end gap-4 sm:grid-cols-2 lg:grid-cols-[18rem_16rem_1fr]">
+        <div className="grid items-end gap-4 sm:grid-cols-2 lg:grid-cols-[18rem_16rem_auto_auto]">
           <TextField label="Company" value={company} placeholder="Company name" onChange={e => setCompany(e.target.value)} />
           <Picker label="Open existing company" value="" placeholder={companies.length ? 'Choose…' : 'none saved yet'} disabled={!companies.length}
             options={companies.map(c => ({ id: c.slug, name: c.name }))} onChange={v => void open(v)} />
-          <Button variant="secondary" className="sm:col-span-2 lg:col-span-1 lg:justify-self-end" onClick={() => void samples()} disabled={!!busy}><Sparkles />Try with sample files</Button>
+          <Button onClick={() => fileRef.current?.click()} disabled={!!busy}><FileUp />Upload your files</Button>
+          <Button variant="secondary" onClick={() => void samples()} disabled={!!busy}><Sparkles />Try with sample files</Button>
         </div>
         <button type="button" onDragOver={e => e.preventDefault()} onDrop={e => { e.preventDefault(); void onPick(e.dataTransfer.files); }} onClick={() => fileRef.current?.click()}
           className="group flex w-full flex-col items-center gap-2 rounded-2xl border-2 border-dashed bg-background px-4 py-10 text-center transition-colors hover:border-primary hover:bg-primary/5 dark:bg-muted/40">
@@ -213,7 +252,7 @@ export default function OnboardPanel() {
                 <Badge variant="secondary">{r.kind === 'meter' ? 'meter data' : r.kind === 'bill' ? 'energy bill' : r.kind === 'machines' ? 'machine list' : 'not recognised'}</Badge>
                 <Badge variant={r.confidence === 'high' ? 'success' : 'warning'}>confidence {r.confidence}</Badge>
                 <span className="text-xs text-muted-foreground">Read by: {r.read_by}</span>
-                {r.kind !== 'unknown' && <label className="ml-auto flex cursor-pointer items-center gap-2 py-1 font-medium"><Checkbox checked={!!ok[r.file]} onCheckedChange={on => setOk(o => ({ ...o, [r.file]: on === true }))} />Looks right</label>}
+
               </div>
               {r.flags?.map((f, i) => <p key={i} className="flex gap-2 text-xs leading-5 text-warning"><TriangleAlert className="mt-0.5 size-3.5 shrink-0" />Check this: {f}</p>)}
               {r.kind === 'meter' && r.summary && <p className="text-sm leading-6">Meter {String(r.summary.site_id)} · {String(r.summary.from).slice(0, 10)} to {String(r.summary.to).slice(0, 10)} ({r.summary.days} days) · peak <b className="font-semibold">{r.summary.peak_kw} kW</b> · {Number(r.summary.kwh).toLocaleString('sv-SE')} kWh</p>}
@@ -235,14 +274,21 @@ export default function OnboardPanel() {
           {machines.length > 0 && <MachineTable rows={machines} onChange={setMachines} />}
         </div>}
         <div className="flex flex-wrap items-center gap-3 border-t pt-6">
-          <Button size="lg" onClick={() => void analyse()} disabled={!canAnalyse || !!busy}>Analyse</Button>
+          <Button size="lg" onClick={() => void analyse()} disabled={!canAnalyse || !!busy}><Sparkles />{busy.startsWith('Analysing') ? 'Analysing…' : 'Analyse'}</Button>
           {!canAnalyse && <span className={note}>{!company.trim() ? 'Add a company name. ' : ''}{!meterRead && !meterCsv ? 'Add a meter export. ' : ''}{pending.length ? `Tick "Looks right" on ${pending.length} file${pending.length > 1 ? 's' : ''}.` : ''}</span>}
         </div>
       </CardContent></Card>
 
+      {(step >= 0 || res) && <AiSteps active={res ? 5 : step} res={res} reads={reads} machines={machines} />}
+
       {res && (
         <div className="space-y-6">
-          <h2 className="pt-4 text-2xl font-semibold tracking-tight sm:text-3xl">{res.company}: what we found</h2>
+          <SavingsSummary res={res} />
+          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-primary/40 bg-primary/5 p-4">
+            <span className="text-sm">Your data is analysed. Next: tomorrow's plan for your operator, built from your meter and machine list.</span>
+            <Button className="ml-auto" onClick={() => { history.replaceState(null, '', `?site=onboard:${slug}#automate`); window.dispatchEvent(new HashChangeEvent('hashchange')); window.scrollTo(0, 0); }}>Open tomorrow's plan →</Button>
+          </div>
+          <h2 className="pt-4 text-xl font-semibold text-muted-foreground">Details</h2>
           {Object.keys(res.errors ?? {}).length > 0 && <p className="text-sm text-warning">Not available: {Object.entries(res.errors).map(([k, v]) => `${k} (${String(v).slice(0, 80)})`).join(' · ')}</p>}
           <div className="grid gap-6 lg:grid-cols-3">
             <Card><CardHeader><CardTitle>Your meter</CardTitle></CardHeader><CardContent className="text-sm leading-6">
@@ -278,7 +324,8 @@ export default function OnboardPanel() {
             <ul className="flex flex-wrap gap-x-4 gap-y-2 text-xs text-muted-foreground">{Object.entries(plan.stack.names as Record<string, string>).map(([id, n], k) => <li key={id} className="flex items-center gap-2"><span aria-hidden className="size-2 rounded-full" style={{ background: color(k) }} />{n} (p{plan.stack.priority[id]})</li>)}</ul>
           </CardContent></Card> : <Card><CardContent className="text-sm text-muted-foreground">{res.plan_note ?? 'Add your machines to get the task list and see the machine stack.'}</CardContent></Card>}
 
-          {res.value && <FullValue extras={{ value: { available: true, ...res.value } } as unknown as Extras} title="Everything we could offer (incl. estimates)" />}
+          {res.value && <FullValue extras={{ value: { available: true, ...res.value } } as unknown as Extras} title="Full package, included from day one" />}
+          <Button onClick={() => { history.replaceState(null, '', `?site=onboard:${slug}#automate`); window.dispatchEvent(new HashChangeEvent('hashchange')); window.scrollTo(0, 0); }}>Open tomorrow's plan →</Button>
           <Button variant="outline" asChild><a href={`/api/onboard/record/${slug}.csv`} download><Download />Download energy record (CSV)</a></Button>
         </div>
       )}

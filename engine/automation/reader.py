@@ -72,7 +72,7 @@ def pdf_text(data: bytes) -> str:
 
 # ------------------------------------------------------------------ machine headers
 SYNONYMS = {
-    "name": ["name", "namn", "maskin", "machine", "utrustning", "equipment", "load", "last", "asset", "beskrivning"],
+    "name": ["name", "namn", "maskin", "machine", "utrustning", "equipment", "load", "last", "asset", "beskrivning", "benamning", "beteckning", "maskinnamn", "description"],
     "rated_kw": ["rated kw", "kw", "effekt", "markeffekt", "rated power", "power", "installerad effekt", "eleffekt", "w", "kva", "watt"],
     "type": ["type", "typ", "kind", "kategori", "category", "styrning"],
     "critical": ["critical", "kritisk", "never touch", "ror ej", "rör ej", "far ej rora", "must run"],
@@ -267,6 +267,11 @@ class RuleReader:
             raise ValueError("Empty file")
         if looks_like_meter(rows):
             return read_meter(rows)
+        # exports from maintenance systems often have title lines above the real header: find it in the first 15 rows
+        for i, r in enumerate(rows[:15]):
+            if {"name", "rated_kw"} <= set(map_headers(r)[0].values()):
+                rows = rows[i:]
+                break
         head = " ".join(rows[0])
         mapping, _, _ = map_headers(rows[0])
         if {"name", "rated_kw"} <= set(mapping.values()):

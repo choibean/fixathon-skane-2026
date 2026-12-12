@@ -90,7 +90,8 @@ def automate(site_id: str, date: str, tariff_id: str | None = None, overrides: d
     hourly = lambda c: [round(float(x), 2) for x in _hourly(c)]
     return {
         "site": {"id": sm.site.id, "name": sm.site.name, "loads": sm.describe(),
-                 "rules": [r.text or r.kind for r in sm.site.rules], "contact": sm.site.approval.contact},
+                 "rules": [r.text or r.kind for r in sm.site.rules], "contact": sm.site.approval.contact,
+                 "meter": getattr(sm.site, "meter", None)},
         "date": date, "tariff": result["tariff"], "temp_c": temp_c, "weather_note": weather_note,
         "forecast": {"p50_kw": [round(float(x), 1) for x in fc["p50"]], "p10_kw": [round(float(x), 1) for x in fc["p10"]],
                      "p90_kw": [round(float(x), 1) for x in fc["p90"]],
