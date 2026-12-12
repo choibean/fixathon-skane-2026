@@ -1,6 +1,6 @@
 # Problem deep dive (Team 4, 12 Dec 2026)
 
-Status: DRAFT v2. Branches 1–5 merged (sources in `notes/research/`). Branch 6 (interview guide) and the Swedish dataset pull are next.
+Status: v3. All six branches done (sources in `notes/research/`). No interviews this phase: section 6 lists assumptions with desk evidence instead.
 
 ## Problem tree
 1. Bill anatomy: how much of the bill is driven by peaks?
@@ -91,5 +91,17 @@ Implication for the product: target the morning start and the lunch restart (our
   - **Industry and construction in Skåne used 2.87 TWh in 2024.** The top municipalities are dominated by single large plants (Bromölla, Malmö, Helsingborg), so this is not an SME map.
   - **Ei has no machine-readable tariff file.** Tariffs stay hand-read per grid company.
 
-## 6. Customer voice
-Comes last: hypotheses and `notes/interview_guide.md`.
+## 6. Key assumptions (no interviews possible at the hackathon)
+We can't talk to customers yet, so each assumption is backed by desk evidence, carries a confidence level, and states what would prove it wrong in a pilot. On stage, only say the "pitch wording".
+
+| # | Assumption | Desk evidence | Confidence | What would prove it wrong (pilot) | Pitch wording |
+|---|---|---|---|---|---|
+| A1 | Peaks are a large part of the bill | 13–24% of the yearly bill, depending on grid company (our model, real tariffs + prices) | Medium: tariffs and prices real, load simulated | Real meter export shows peak fees <10% | "Up to a quarter of the bill, depending on your grid company" |
+| A2 | The peak comes from machines starting together | Steel plant: monthly peaks 1–3 h after start-up and after lunch; US DOE: 05–07 ramp | Medium: one real plant, not Swedish | Peak hour spread randomly across the day | "In the plants we've looked at, the bill is set in the first hours after start-up" |
+| A3 | Firms don't act because of time and expertise, not money | Swedish SME study (n=14), UK monitoring data | Low–medium: small sample | Firms say "we know, it's not worth it" with numbers | "Nobody has time to watch the meter, so we do it for them" |
+| A4 | Start-ups can move 15–90 min without hurting production | Machine profile ranges (heat-up, tank pre-fill) | Low: engineering ranges, no operator input | Operators refuse to start earlier (staffing, safety) | "Within the limits you set" (the constraints are part of the product) |
+| A5 | No one serves this segment with software only | Competitor scan: batteries, MW-scale aggregators, household apps | Medium | A Swedish product for SMEs turns up | "We found no one doing this for small factories" |
+| A6 | Savings are worth paying for | ~100–440k SEK/yr per factory (model) against a 2–10k SEK/month price | Low–medium | Willingness to pay below savings share | Show SEK saved, not our price |
+| A7 | Factory peaks coincide with grid peaks | SE4: ~25 of the 100 highest winter hours at 06–09 (eSett, units to verify) | Medium | Units wrong / pattern not stable | "When you start up, so does Skåne" |
+
+**What would replace interviews today:** our teammate's experience with customers (anecdotes only, labelled as such) and one anonymized meter export if a customer agrees. A single real curve would raise A1 and A2 to high confidence.
