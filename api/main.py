@@ -169,6 +169,9 @@ def month_endpoint(req: MonthRequest):
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 
 
+from engine.automation.api import router as automation_router  # /api/automate, /api/real-sites
+app.include_router(automation_router)
+
 frontend = Path(__file__).resolve().parent.parent / "web" / "dist"
 if frontend.is_dir():
     app.mount("/", StaticFiles(directory=frontend, html=True), name="frontend")
