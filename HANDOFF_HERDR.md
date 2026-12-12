@@ -66,7 +66,7 @@ Software-only peak-management engine for every high-energy asset in a small or m
 - **"When you start up, so does Skåne":** SE4 grid also peaks 06–09.
 - **"You pay twice for your morning":** grid peak fee + higher energy price (SE4 weekdays 06–09 avg 1.52 SEK/kWh vs 0.95 at night, past year).
 
-- **Headline = money saved (decided):** lead with kr saved per factory, then Sweden ≈230–410 MSEK/yr. Grid MW (20–50 MW Skåne manufacturers, ~140–375 MW Sweden, estimates) is a secondary bonus line only.
+- **Two headlines, both important (decided):** money saved = why the customer buys (kr per factory, Sweden ≈230–410 MSEK/yr). MW freed = why Skåne cares (20–50 MW Skåne manufacturers, ~140–375 MW Sweden, estimates; compare E.ON's >70 MW flex demand and 1,000 MW queue). Same factory size behind both.
 
 ### 2.4 The digital twin
 - **The twin is a presentation stage, NOT the product.** Never pitch "we build digital twins". Pitch line: "This factory is a simulation we use to show the product. The product is the forecast and the plan."
