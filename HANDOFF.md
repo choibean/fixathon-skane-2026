@@ -143,3 +143,12 @@ Replaces "automate the whole site" and "approval fully automatic" as the product
   - a box on site for customers who want automation
   - pooled flex
 - **Stage line:** "Step one isn't automation. It's getting into thousands of factories with nothing to install."
+
+## Added ~16:40: what we need from clients (`notes/client_data_needed.md`)
+- 15 data flows: energy, compressor, machines, production, feedback.
+- Three levels:
+  - **Start:** meter data, electricity and grid invoices, contracts, machine list.
+  - **Plus:** other energy invoices, compressor nameplate and controller log, production volume, shift plan.
+  - **Pro:** sub-meters, machine logs, maintenance records.
+- Nothing is reported daily: a power of attorney signed once, an invoice email rule, automatic exports, and a tap only when we ask.
+- The demo's Get started covers the Start level, as uploads: meter CSV, bill PDF, machine list.
