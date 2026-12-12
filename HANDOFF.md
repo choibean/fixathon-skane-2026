@@ -29,6 +29,19 @@ Repo: https://github.com/choibean/fixathon-skane-2026 (private). Rule: always co
 - Caveat: pre-heating only saves on the power bill where heating is **electric** (heat pumps, electric heaters). Many Swedish factories use district heating: ask at onboarding.
 - Evidence: SE4 demand rises ~83 MW per °C colder at 06–09 (`notes/research/swedish_datasets.md`), so cold mornings are also grid-stress mornings.
 
+## Business model, channels and moat (draft, 12 Dec afternoon)
+**Revenue ladder:** 1 bill check (free, then share of first-year savings) → 2 automatic peak guard (subscription; AI proposes, owner approves, system carries it out, critical systems never touched) → 3 pooled flexibility sold to E.ON flex markets / Svk → 4 grid companies as channel.
+**Energy contracts (add to bill check + plan):**
+- Grid contract: right-size subscribed kW, avoid overuse penalties, check fuse/tariff type, reactive power.
+- Electricity supply contract: spot vs fixed vs monthly average. Spot customers also gain from moving load to cheap SE4 hours; fixed-price customers gain only on grid fees. Recommend the contract that fits the site's load shape; later earn referral/broker fees from electricity retailers.
+**Contractors who serve larger, energy-heavy sites (channel + installers):**
+- Building automation / HVAC / electrical installers: they already install and service the controls we write the plan into. They get recurring revenue and a reason to visit; we get installed integrations.
+- Energy consultants doing energy audits (energikartläggning) and energy-service companies (EPC contracts): we turn their one-off audit into continuous savings; they bring larger sites.
+- ABB partners/system integrators: ABB drives and controllers = the hands, we = the brain (track 2A).
+- Upmarket effect: these partners work with 300 kW+ sites, where savings are ≥100k kr/yr.
+**Moat (builds over time):** pooled MW (two-sided network: factories + grid companies) · wired into site controls (switching cost) · data per industry (food, plastics) · tariff + contract library for ~170 grid companies · channel deals (grid company, ABB, contractors) · trusted measured-savings method.
+Pitch line: "The maths is easy to copy. Thousands of factories wired in, the history that teaches our models each industry, and the megawatts we deliver to the grid are not."
+
 ## Who owns what (decided 2026-12-12 afternoon)
 - **Data:** Johan Källstrand.
 - **Implementation plan (`IMPLEMENTATION_PLAN.md`) and its build:** Rasmus Alpsten.
