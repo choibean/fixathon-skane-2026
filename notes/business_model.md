@@ -35,3 +35,43 @@ Building-automation/HVAC installers, electricians, energy consultants and ABB in
 
 ## Order
 1 bill check (way in) → 2 automatic peak guard + savings share (core) → 3 pooled flex for E.ON (scale) → 4 licence to grid companies / ABB (reach).
+
+## If we get funded (plan, 12 Dec 2026)
+Draft for the "what next" slide and jury questions. Amounts are our estimates. **No partner below has agreed to anything.** These are the ones we would approach.
+
+### The ask
+- **Pre-seed ~3–5 MSEK** (grants + angel/pre-seed) for 18 months. It takes us from demo → 10 paying sites → first flex income on E.ON's market.
+- Non-dilutive first: Vinnova (innovation projects for startups), Energimyndigheten (energy innovation calls), Almi (innovation loan/grant), LU Innovation (verification funds, incubator). Then Norrsken / Nordic pre-seed funds. EU EIC Accelerator later, once pilots prove savings.
+
+### Use of funds (18 months, rough)
+| Share | What |
+|---|---|
+| ~45% | Product: real control connectors (Modbus TCP, BACnet, OPC UA, ABB drives), the live peak guard, security and a pilot-grade app |
+| ~25% | Pilots and sales: 3 → 10 sites in Skåne, installation of gateways, the bill-check offer |
+| ~15% | Flex: register as an aggregator on E.ON's local flex markets, measurement and verification |
+| ~15% | Admin, legal (control liability, data/GDPR, contracts), insurance |
+
+### Milestones
+1. **0–3 months:** 3 pilot sites (plastics, cold storage/food, one heat treater) on William's customer list and the AI-suggested leads. Bill check first, then automation on 1–2 loads per site. Measured kr and kW against the counterfactual.
+2. **3–9 months:** 10 paying sites on the 30% savings share. First pooled bid on an E.ON local flex market (winter 2027/28).
+3. **9–18 months:** 30+ sites, 2–5 MW pooled in Skåne. Channel deals with 2–3 installers/integrators. Ready for seed and the next region (Öresundskraft, Kraftringen areas, then Denmark/Germany).
+
+### Partners we would approach (none confirmed)
+| Partner | What we want | What they get |
+|---|---|---|
+| **E.ON Energidistribution** (and Kraftringen, Öresundskraft) | Access to the local flex market, meter-data access for pilots, co-marketing to business customers | MW of flex in congested Skåne areas, deferred grid build, happier business customers |
+| **ABB** (drives, controllers, building automation) | Hardware partner for automated sites, intros to SME customers and ABB integrators, pilot sites | Hardware pull-through, a software layer on ABB kit, SME reach, qualified leads |
+| **Installers and integrators** (building automation, electricians, energy consultants) | Install gateways, bring larger sites | Recurring revenue share, a reason to return to the customer |
+| **Electricity retailers** | A contract-switch referral path | Customers whose load fits their products |
+| **LU Innovation, Norrsken, Almi** | Funding, incubation, mentors | A Skåne energy startup with measured impact |
+| **Industry associations** (e.g. plastics, cold chain) | Reach member companies | A members' benefit that lowers bills |
+| **Research** (Lund University, RISE) | Validation of the forecast and savings method, student projects | Real industrial data and a test site |
+
+### Team after funding
+The founders plus 2–3 hires: a control/OT engineer (PLC, BMS, protocols), a full-stack developer, and a sales person with industrial or energy experience. An advisor from grid operations or flexibility markets.
+
+### Risks we would spend money on first
+- Control liability and safety (never touch critical loads, owner rules, insurance).
+- Proving savings on the invoice, not only in the model.
+- Flex-market rules: what can be paid twice, and the minimum bid size.
+- Competition (Skye, encentive, Sympower): move fast on Skåne SMEs and the installer channel.
