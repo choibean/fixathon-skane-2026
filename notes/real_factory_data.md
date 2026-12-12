@@ -90,3 +90,11 @@ Script `analysis/cooling_precool.py`. Cooling (aggregate + pumps) is ~27 kW at t
 - Why so little: this site's peaks are **wide plateaus** (several hours almost as high). Cutting one hour just exposes the next one. Cooling can't coast for 3–4 hours.
 - Lesson: **one lever alone is small; the whole site has to be scheduled together** (cooling + compressed air + ventilation + process order), which is what the optimizer does. Cooling matters most at cold-heavy sites (food, cold storage) where it is 30–50% of load.
 - Simple greedy heuristic, not the optimizer; a real optimizer would plan several hours and levers at once.
+
+## Sweden total, from real-data savings (our estimate, 12 Dec 2026)
+Firms: 4,455 (Eurostat 2024, manufacturing 10–249) to 5,684 (SCB 2025, 10–199). Tariff level: median of the 6 grid companies we modelled (13k kr/firm at 10% movable, 25k at 20%); the real-company **mean** is ~2.9× the median because bigger sites save much more.
+- **Conservative (median firm): ≈60–145 MSEK/yr** (4,455–5,684 × 13–25k kr).
+- **Average firm (incl. bigger sites): ≈170–420 MSEK/yr** (mean 38–74k kr per firm at the mid tariff level).
+- MW: 4,455–5,684 × 11–23 kW ≈ **50–130 MW** nationally.
+- Not included: bill-check levers (subscription right-sizing, overuse, contract type, reactive power), spot-price shifting, night/weekend waste. So this is the peak-shifting part only.
+- Caveat: the 38 real companies are German/Norwegian; their size mix may not match Swedish SMEs.
