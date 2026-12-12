@@ -34,6 +34,13 @@ Repo: https://github.com/choibean/fixathon-skane-2026 (private). Rule: always co
 **Pricing = a percentage of measured savings (decided):** no savings, no fee. Savings measured against a counterfactual (the same days with the old routine). Working number 30% (to test 20–40%). Contractors/partners who bring a site get a cut of our share.
 - What it means with real-data savings: median firm 18–36k kr/yr saved → we earn ≈5–11k; sites ≥300 kW ≈100k saved → ≈30k. Skåne at 30%: ≈4–23 MSEK/yr; Sweden ≈18–126 MSEK/yr (our estimate).
 - Customer keeps 70% and takes no risk; big sites carry the business, so sell there first.
+**Aggregation: collect the sites' movable loads and sell the flexibility in local flex markets (decided direction):**
+- We act as aggregator: many small sites (11–23 kW movable each) pooled into blocks big enough to bid (local markets often want 0.1–1 MW). Skåne pool ≈9–18 MW.
+- Buyer: E.ON's local flex markets in Skåne (22 of 33 municipalities, 31 MSEK this winter, >70 MW asked for); later Svk balancing markets.
+- Rough value: 31 MSEK / >70 MW ≈ 400 kr per kW for the winter (our division, assumes even spend). Per site ≈3–10k kr/yr; split with the site (e.g. 50/50).
+- Needs automatic control (step 2) and a measurement baseline; advice-by-SMS can't be sold to a grid company.
+- Watch double counting: the same kW can't be paid twice in the same hour. Flex pays when the grid calls; peak savings pay on the site's own peaks. Stack only where the hours differ or the site cuts deeper.
+
 **Energy contracts (add to bill check + plan):**
 - Grid contract: right-size subscribed kW, avoid overuse penalties, check fuse/tariff type, reactive power.
 - Electricity supply contract: spot vs fixed vs monthly average. Spot customers also gain from moving load to cheap SE4 hours; fixed-price customers gain only on grid fees. Recommend the contract that fits the site's load shape; later earn referral/broker fees from electricity retailers.
