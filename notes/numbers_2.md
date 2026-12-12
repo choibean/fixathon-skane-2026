@@ -12,11 +12,11 @@ Niches: injection moulding, heat treatment, industrial laundries. One offer: the
 | # | Number | Say it like this |
 |---|---|---|
 | 1 | **0.8–1.9 TWh a year** saved in the EU (three niches, full package) | "As much electricity as a mid-sized power plant makes in a year." |
-| 2 | **380–960 MW** lower peak in the EU, every month | "Up to almost a gigawatt off the grid's peak. That's what new peaker plants would cost €0.2–0.9 bn to cover." |
+| 2 | **380–960 MW** lower peak in the EU, every month | "Up to almost a gigawatt off the grid's peak, with no new power plant." |
 | 3 | **€118–310M a year** saved for EU customers (full package) | "Money that goes straight to the bottom line of small factories." |
 | 4 | **€35–93M a year** for us at 30% (EU, full package) | "Our revenue at full penetration of just three niches." |
 | 5 | **~229,000 kr a year** for one heat treatment site (real meter, full package) | "About 9% of its energy bill, with nothing installed." |
-| 6 | **Profit +6–16%** for heat treatment and laundries (EBIT) | "At a 5% margin, saving 100,000 kr is worth as much as 2 million kr of new sales." |
+| 6 | **Profit +6–16%** for heat treatment and laundries (EBIT, estimate from sector medians) | "At a 5% margin, saving 100,000 kr is worth as much as 2 million kr of new sales." |
 
 ## Sweden (three niches, full penetration)
 
@@ -61,8 +61,8 @@ Skåne alone: 2–5 MW (niches), 9–18 MW (all SME manufacturers).
   - about 229,000 kr a year with the full package (range 190–274k), about 9% of its energy spend
   - about 73,000 kr of that is measured straight from its meter and tariff (subscription + power fee)
 - **Forecast,** tested as if at 17:00 the day before, on 23 real factories: more accurate than a simple rule (42% vs 50% daily peak error) and half the false alarms (3.8 vs 7.3 a month).
-- **Waste while closed:** a median of 28% of all electricity is used while the factory is closed (33 real day-shift factories).
-- **Sites ≥300 kW** (12 real sites): a median of about 111,000 kr a year from peaks alone, at 10% of load moved.
+- **Waste while closed:** a median of 28% of all electricity is used while the factory is closed (33 real day-shift factories, open data from Germany and Norway).
+- **Sites ≥300 kW** (12 real sites, open data from Germany and Norway): a median of about 111,000 kr a year from peaks alone, at 10% of load moved.
 
 ## Don't say
 - That the TWh or MW figures are measured. They are estimates at full penetration.
