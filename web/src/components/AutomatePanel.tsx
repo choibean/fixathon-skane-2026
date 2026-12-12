@@ -11,7 +11,69 @@ import { FullValue, Ladder, Outlook, RecordButton, billedMask, useExtras } from 
 
 // ---------------------------------------------------------------- types (subset of /api/automate)
 type Load = { id: string; name: string; critical: boolean; control: string; group: string; mode: string; rules: string[] };
-type Action = { slot: number; time: string; asset_id: string; name: string; control: string; via: string; mode: string; text: string };
+type Action = { slot: number; time: string; asset_id: string; name: string; control: string; via: string; mode: string; text: string; action?: string; value?: number | string | null; unit?: string };
+type KeyTask = { time: string; slot: number; text: string; ids: string[]; schedule: boolean };
+
+/** Names "Injection Moulder 1", "Injection Moulder 2" -> "Injection Moulders 1, 2". */
+function joinNames(names: string[]): string {
+  if (names.length === 1) return names[0];
+  const m = names.map(n => n.match(/^(.*?)\s+(\S+)$/));
+  if (m.every(x => x && x[1] === m[0]![1])) return `${m[0]![1]}s ${m.map(x => x![2]).join(', ')}`;
+  return names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];
+}
+const untilOf = (t: string) => t.match(/until (\d\d:\d\d)/)?.[1] ?? '00:00';
+
+/** Merge the engine's step list into a few operator tasks and set-once schedules. */
+function keyTasks(steps: Action[]): KeyTask[] {
+  const out: KeyTask[] = [];
+  const byAsset = new Map<string, Action[]>();
+  steps.forEach(a => byAsset.set(a.asset_id, [...(byAsset.get(a.asset_id) ?? []), a]));
+  // 1. starts, grouped by time
+  const starts = steps.filter(a => a.action === 'start');
+  [...new Set(starts.map(a => a.time))].forEach(t => {
+    const g = starts.filter(a => a.time === t);
+    const was = g.map(a => a.text.match(/today (\d\d:\d\d)/)?.[1]).filter(Boolean).sort() as string[];
+    const range = was.length ? (was[0] === was[was.length - 1] ? was[0] : `${was[0]}–${was[was.length - 1]}`) : '';
+    out.push({ time: t, slot: g[0].slot, ids: g.map(a => a.asset_id), schedule: false,
+      text: `Start ${joinNames(g.map(a => a.name))}${g.length > 1 ? ' together' : ''}${range ? ` (instead of ${range})` : ''}` });
+  });
+  // 2. on/off loads (incl. advice-only machines): one line each
+  const ivs: Action[] = [];
+  byAsset.forEach(list => {
+    const onoff = list.filter(a => a.action === 'on' || a.action === 'off');
+    if (onoff.length) {
+      const offs = onoff.filter(a => a.action === 'off' && untilOf(a.text) !== '00:00');
+      const name = onoff[0].name;
+      if (offs.length) out.push({ time: offs[0].time, slot: offs[0].slot, ids: [onoff[0].asset_id], schedule: false,
+        text: `${name} off ${offs.map(a => `${a.time}–${untilOf(a.text)}`).join(' and ')} (back on at ${untilOf(offs[offs.length - 1].text)})` });
+      else { const on = onoff.filter(a => a.action === 'on');
+        if (on.length) out.push({ time: on[0].time, slot: on[0].slot, ids: [onoff[0].asset_id], schedule: false,
+          text: `${name} on ${on.map(a => `${a.time}–${untilOf(a.text)}`).join(' and ')}, otherwise off` }); }
+    }
+    // 3. setpoint schedules (heat / cold stores)
+    const sp = list.filter(a => a.action === 'setpoint');
+    if (sp.length) {
+      const v = sp.map(a => Number(a.value)); const cool = sp.some(a => /pre-cool/.test(a.text));
+      const f = (x: number) => Math.abs(x) < 30 ? x.toFixed(1) : String(Math.round(x));
+      const peak = cool ? Math.min(...v) : Math.max(...v); const low = cool ? Math.max(...v) : Math.min(...v);
+      out.push({ time: sp[0].time, slot: sp[0].slot, ids: [sp[0].asset_id], schedule: true,
+        text: `${sp[0].name}: ${cool ? 'pre-cool' : 'pre-heat'} to ${f(peak)} °C overnight, then coast to ${f(low)} °C (set once as a schedule in the building system)` });
+    }
+    ivs.push(...list.filter(a => a.action === 'reduce'));
+  });
+  // 4. all speed reductions as one schedule
+  if (ivs.length) {
+    const per = [...new Set(ivs.map(a => a.asset_id))].map(id => {
+      const g = ivs.filter(a => a.asset_id === id);
+      return `${g[0].name} ${g[0].value} % at ${g.map(a => a.time).join(', ')}`;
+    });
+    const mins = ivs[0].text.match(/for (\d+) min/)?.[1] ?? '30';
+    out.push({ time: ivs[0].time, slot: ivs[0].slot, ids: [...new Set(ivs.map(a => a.asset_id))], schedule: true,
+      text: `${per.join('; ')}, each for ${mins} min (one schedule in the building system)` });
+  }
+  const ops = out.filter(t => !t.schedule).sort((a, b) => a.slot - b.slot).slice(0, 6);
+  return [...ops, ...out.filter(t => t.schedule).sort((a, b) => a.slot - b.slot).slice(0, 2)];
+}
 type Check = { ok: boolean; kind: string; text: string; hard: boolean };
 type Lever = { id: string; name: string; lever: string; kw_at_routine_peak_hour: number };
 type Money = Record<string, unknown>;
@@ -157,7 +219,7 @@ export default function AutomatePanel() {
   const m = result?.money ?? {};
   const approved = result?.approval.status === 'auto_approved';
 
-  function hold(id: string) { const next = { ...held, [id]: 'hold' as const }; setHeld(next); void run(next); }
+  function hold(id: string | string[]) { const next = { ...held }; [id].flat().forEach(i => { next[i] = 'hold'; }); setHeld(next); void run(next); }
 
   return (
     <div className="space-y-6">
@@ -217,23 +279,41 @@ export default function AutomatePanel() {
 
           {/* (d) operator tasks */}
           <Card><CardHeader><CardTitle>4 · Tomorrow's tasks for the operator <span className="text-sm font-normal text-muted-foreground">(sent by SMS/Teams at 17:00)</span></CardTitle></CardHeader><CardContent className="space-y-4">
-            {!approved ? <p className="text-sm text-muted-foreground">No tasks: no plan inside the owner's rules was found, so the site runs as today.</p> : (
-              <ul className="space-y-1">
-                {[...result.actions, ...result.advice].sort((a, b) => a.slot - b.slot).map((a, i) => {
-                  const key = `${a.time}-${a.asset_id}-${i}`;
-                  return (
-                    <li key={key} className="flex flex-wrap items-center gap-x-3 text-sm">
-                      <label className="flex cursor-pointer items-center gap-3">
-                        <input type="checkbox" className="size-4 accent-primary" checked={!!done[key]} onChange={e => setDone(d => ({ ...d, [key]: e.target.checked }))} />
-                        <span className="w-12 font-mono tabular-nums text-muted-foreground">{a.time}</span>
-                        <span className={cn(done[key] && 'text-muted-foreground line-through')}>{taskText(a)}</span>
-                      </label>
-                      {done[key] && <span className="text-[11px] text-muted-foreground">done</span>}
-                      {a.mode !== 'advice' && !held[a.asset_id] && <button className="text-[11px] text-primary underline-offset-2 hover:underline" onClick={() => hold(a.asset_id)}>skip this task</button>}
-                    </li>);
-                })}
-              </ul>
-            )}
+            {!approved ? <p className="text-sm text-muted-foreground">No tasks: no plan inside the owner's rules was found, so the site runs as today.</p> : (() => {
+              const steps = [...result.actions, ...result.advice].sort((a, b) => a.slot - b.slot);
+              const kt = keyTasks(steps);
+              const nOps = kt.filter(t => !t.schedule).length, nSch = kt.length - nOps;
+              return (<>
+                <p className="text-sm font-medium">Tomorrow's key tasks <span className="font-normal text-muted-foreground">· {nOps} task{nOps === 1 ? '' : 's'} for the operator · {nSch} schedule{nSch === 1 ? '' : 's'} set once</span></p>
+                <ul className="space-y-1.5">
+                  {kt.map((t, i) => {
+                    const key = `k-${i}-${t.text}`;
+                    return (
+                      <li key={key} className="flex flex-wrap items-center gap-x-3 text-sm">
+                        <label className="flex cursor-pointer items-center gap-3">
+                          <input type="checkbox" className="size-4 accent-primary" checked={!!done[key]} onChange={e => setDone(d => ({ ...d, [key]: e.target.checked }))} />
+                          <span className="w-12 font-mono tabular-nums text-muted-foreground">{t.schedule ? 'once' : t.time}</span>
+                          <span className={cn(done[key] && 'text-muted-foreground line-through')}>{t.text}</span>
+                        </label>
+                        {t.ids.some(id => !held[id]) && steps.some(a => t.ids.includes(a.asset_id) && a.mode !== 'advice') && <button className="text-[11px] text-primary underline-offset-2 hover:underline" onClick={() => hold(t.ids)}>skip this task</button>}
+                      </li>);
+                  })}
+                </ul>
+                <details className="text-sm">
+                  <summary className="cursor-pointer text-muted-foreground hover:text-foreground">Show all {steps.length} steps</summary>
+                  <div className="mt-2">
+                    <ul className="space-y-1">
+                      {steps.map((a, i) => (
+                        <li key={`${a.time}-${a.asset_id}-${i}`} className="flex flex-wrap items-baseline gap-x-3">
+                          <span className="w-12 font-mono tabular-nums text-muted-foreground">{a.time}</span>
+                          <span>{taskText(a)}</span>
+                          {a.mode !== 'advice' && !held[a.asset_id] && <button className="text-[11px] text-primary underline-offset-2 hover:underline" onClick={() => hold(a.asset_id)}>skip this task</button>}
+                        </li>))}
+                    </ul>
+                  </div>
+                </details>
+              </>);
+            })()}
             <div className="flex flex-wrap gap-2 text-sm">
               <span className="text-muted-foreground">Never touch (critical, no tasks):</span>
               {untouched.map(l => <Badge key={l.id} variant="outline">{l.name}</Badge>)}
