@@ -20,7 +20,7 @@ export type Automate = {
   forecast: { p50_kw: number[]; p10_kw: number[]; p90_kw: number[]; p_new_peak: number[]; p_day: number; peak_hour: number; source: string };
   summary: { routine_peak_kw: number; routine_peak_hour: number; plan_peak_kw: number; plan_peak_hour: number; peak_cut_kw: number };
   routine_kw: number[]; plan_kw: number[]; levers: Lever[];
-  approval: { status: string; question: string | null; to: string | null; checks: Check[]; held_by_override: string[] };
+  approval: { status: string; note?: string; question: string | null; to: string | null; checks: Check[]; held_by_override: string[] };
   actions: Action[]; advice: Action[]; money: Money; mode: string;
 };
 type Pool = { available: boolean; status?: string; label?: string; n_sites?: number;
@@ -103,7 +103,7 @@ function Stat({ label, value, sub, strong }: { label: string; value: string; sub
 
 // ---------------------------------------------------------------- panel
 export default function AutomatePanel() {
-  const [site, setSite] = useState('plastics_factory');
+  const [site, setSite] = useState(() => { const q = new URLSearchParams(window.location.search).get('site'); return SITES.some(s => s.id === q) ? q as string : 'plastics_factory'; });
   const [tariff, setTariff] = useState('kraftringen');
   const [date, setDate] = useState('2026-12-09');
   const [cold, setCold] = useState(false);
@@ -113,14 +113,14 @@ export default function AutomatePanel() {
   const [error, setError] = useState('');
   const [pool, setPool] = useState<Pool>();
 
-  async function run(answer?: 'yes' | 'no', overrides = held) {
+  async function run(overrides = held) {
     setBusy(true); setError('');
     try {
-      setResult(await post<Automate>('automate', { site_id: site, tariff_id: tariff, date, temp_c: cold ? -10 : null, overrides, owner_answer: answer ?? null }));
+      setResult(await post<Automate>('automate', { site_id: site, tariff_id: tariff, date, temp_c: cold ? -10 : null, overrides }));
     } catch (e) { setError(e instanceof Error ? e.message : String(e)); }
     finally { setBusy(false); }
   }
-  useEffect(() => { setHeld({}); void run(undefined, {}); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [site, tariff, date, cold]);
+  useEffect(() => { setHeld({}); void run({}); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [site, tariff, date, cold]);
   useEffect(() => {
     let alive = true;
     const tick = async () => {
@@ -134,9 +134,9 @@ export default function AutomatePanel() {
   const highRisk = useMemo(() => (result ? result.forecast.p_new_peak.map((p, h) => [p, h] as const).filter(([p]) => p >= 0.5).map(([, h]) => h) : []), [result]);
   const untouched = result?.site.loads.filter(l => l.mode === 'never touched') ?? [];
   const m = result?.money ?? {};
-  const approved = result && ['auto_approved', 'approved_by_owner'].includes(result.approval.status);
+  const approved = result?.approval.status === 'auto_approved';
 
-  function hold(id: string) { const next = { ...held, [id]: 'hold' as const }; setHeld(next); void run(undefined, next); }
+  function hold(id: string) { const next = { ...held, [id]: 'hold' as const }; setHeld(next); void run(next); }
 
   return (
     <div className="space-y-6">
@@ -178,22 +178,15 @@ export default function AutomatePanel() {
 
           {/* (c) approval */}
           <Card><CardHeader><CardTitle>3 · Approval</CardTitle></CardHeader><CardContent className="space-y-3">
-            {result.approval.status === 'needs_owner' && result.approval.question ? (
-              <div className="max-w-xl space-y-3">
-                <div className="flex items-center gap-2 text-sm text-muted-foreground"><MessageSquare className="size-4" />SMS to {result.approval.to}</div>
-                <div className="rounded-2xl rounded-tl-sm bg-muted p-4 text-sm leading-relaxed">{result.approval.question}</div>
-                <div className="flex gap-2"><Button onClick={() => void run('yes')} disabled={busy}>Yes, allow once</Button>
-                  <Button variant="outline" onClick={() => void run('no')} disabled={busy}>No, keep as today</Button></div>
-              </div>
-            ) : (
-              <div className="flex flex-wrap items-center gap-3">
-                <Badge variant={approved ? 'default' : 'destructive'} className="text-sm"><ShieldCheck />
-                  {result.approval.status === 'auto_approved' ? 'Auto-approved: inside the owner\'s rules' : result.approval.status === 'approved_by_owner' ? 'Approved by the owner' : result.approval.status}</Badge>
-                {result.approval.held_by_override.length > 0 && <span className="text-sm text-muted-foreground">Kept as today (override / owner): {result.approval.held_by_override.join(', ')}</span>}
-              </div>
-            )}
+            <div className="flex flex-wrap items-center gap-3">
+              <Badge variant={approved ? 'default' : 'destructive'} className="text-sm"><ShieldCheck />
+                {approved ? 'Auto-approved inside the owner\'s rules' : 'Blocked: nothing written, site runs as today'}</Badge>
+              <span className="text-xs text-muted-foreground">Rules set once by the owner at setup · the engine never asks in the daily flow</span>
+            </div>
+            {Object.keys(held).length > 0 && <p className="text-sm text-muted-foreground">Override on site: {Object.keys(held).map(id => result.site.loads.find(l => l.id === id)?.name ?? id).join(', ')} kept as today, plan re-made around it. <button className="text-primary hover:underline" onClick={() => { setHeld({}); void run({}); }}>undo</button></p>}
+            {result.approval.note && <p className="flex gap-2 text-sm text-amber-700 dark:text-amber-400"><MessageSquare className="mt-0.5 size-4 shrink-0" />{result.approval.note}</p>}
             <ul className="grid gap-1 text-sm sm:grid-cols-2">
-              {result.approval.checks.filter(c => c.kind !== 'shift' || !c.ok).map((c, i) => (
+              {result.approval.checks.filter(c => c.ok).map((c, i) => (
                 <li key={i} className={cn('flex gap-2', !c.ok && 'text-destructive')}><span>{c.ok ? '✓' : '✗'}</span>{c.text}</li>))}
             </ul>
           </CardContent></Card>
@@ -218,7 +211,7 @@ export default function AutomatePanel() {
           </CardContent></Card>
 
           {/* (e) results */}
-          <Card><CardHeader><CardTitle>5 · What it is worth</CardTitle></CardHeader><CardContent className="space-y-4">
+          <Card><CardHeader><CardTitle>5 · What it is worth{!approved && <span className="ml-2 text-sm font-normal text-muted-foreground">(if approved)</span>}</CardTitle></CardHeader><CardContent className="space-y-4">
             <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
               <Stat strong label="Saved per year" value={kr(m.kr_saved_yr)}
                 sub={typeof m.peak_kr_saved_yr === 'number' ? `peak fees ${kr(m.peak_kr_saved_yr)} · energy ${kr(m.energy_kr_saved_yr)}` : `today ${kr(m.today_kr_saved)}`} />

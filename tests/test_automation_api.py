@@ -19,11 +19,9 @@ def test_automate_end_to_end():
         assert key in j
 
 
-def test_automate_owner_question_and_override():
-    asked = client.post("/api/automate", json={"site_id": "cold_storage", "date": "2026-12-09"}).json()
-    assert asked["approval"]["status"] == "needs_owner" and asked["actions"] == []
-    no = client.post("/api/automate", json={"site_id": "cold_storage", "date": "2026-12-09", "owner_answer": "no"}).json()
-    assert no["approval"]["status"] == "auto_approved" and no["actions"]
+def test_automate_drops_rule_breaking_change_and_override():
+    cold = client.post("/api/automate", json={"site_id": "cold_storage", "date": "2026-12-09"}).json()
+    assert cold["approval"]["status"] == "auto_approved" and cold["approval"]["note"] and cold["actions"]
     held = client.post("/api/automate", json={"site_id": "plastics_factory", "date": "2026-12-09",
                                               "overrides": {"vent": "hold"}}).json()
     assert all(a["asset_id"] != "vent" for a in held["actions"])
@@ -31,5 +29,6 @@ def test_automate_owner_question_and_override():
 
 def test_automate_rejects_bad_input():
     assert client.post("/api/automate", json={"site_id": "nope"}).status_code == 422
-    assert client.post("/api/automate", json={"date": "2030-01-01"}).status_code == 422
+    r = client.post("/api/automate", json={"date": "2030-01-01"})
+    assert r.status_code == 400 and "No price data" in r.json()["detail"]
     assert client.post("/api/real-sites/bad/bill").status_code == 422

@@ -148,7 +148,7 @@ def actions_for(sm: SiteModel, result: dict) -> list[dict]:
 def dispatch(sm: SiteModel, result: dict, adapter: Adapter | None = None) -> dict:
     """Write the approved plan through the adapter. Nothing is written unless approved."""
     status = result.get("approval", {}).get("status")
-    if status not in ("auto_approved", "approved_by_owner"):
+    if status != "auto_approved":
         return {"written": [], "advice": [], "skipped": f"plan not approved ({status})", "adapter": None}
     adapter = adapter or SimulatedAdapter()
     acts = actions_for(sm, result)

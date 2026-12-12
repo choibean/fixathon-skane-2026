@@ -27,9 +27,9 @@ def test_manual_loads_get_advice_not_writes(plastics):
 
 
 def test_unapproved_plan_is_not_written():
-    sm = load_site("cold_storage")
-    r = plan_and_approve(sm, "2026-12-09")          # owner not asked yet
-    assert r["approval"]["status"] == "needs_owner"
+    sm = load_site("plastics_factory")
+    r = plan_and_approve(sm, "2026-12-09")
+    r["approval"]["status"] = "blocked"
     d = dispatch(sm, r)
     assert d["written"] == [] and "not approved" in d["skipped"]
 

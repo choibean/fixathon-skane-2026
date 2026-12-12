@@ -53,10 +53,15 @@ def _measure(result: dict) -> dict:
                             "Fee 30% of measured savings; flex ~400 kr/kW per winter (our estimate)."]}
 
 
+PRICE_DATES = ("2026-12-01", "2026-12-11")
+
+
 def automate(site_id: str, date: str, tariff_id: str | None = None, overrides: dict | None = None,
-             owner_answer: str | None = None, temp_c: float | None = None) -> dict:
+             temp_c: float | None = None) -> dict:
+    if not PRICE_DATES[0] <= date <= PRICE_DATES[1] or len(date) != 10:
+        raise ValueError(f"No price data for that date (available {PRICE_DATES[0]} to {PRICE_DATES[1]})")
     sm = load_site(site_id)
-    result = plan_and_approve(sm, date, owner_answer=owner_answer, overrides=overrides, tariff_id=tariff_id, temp_c=temp_c)
+    result = plan_and_approve(sm, date, overrides=overrides, tariff_id=tariff_id, temp_c=temp_c)
     d = dispatch(sm, result)
     fc = result["forecast"]
     hourly = lambda c: [round(float(x), 2) for x in _hourly(c)]

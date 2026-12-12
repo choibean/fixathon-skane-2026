@@ -8,8 +8,10 @@ from engine.automation.site_model import load_site
 
 
 def test_plan_inside_rules_is_auto_approved():
+    for sid in ("plastics_factory", "commercial_bakery"):
+        r = plan_and_approve(load_site(sid), "2026-12-09")
+        assert r["approval"]["status"] == "auto_approved" and not r["approval"]["dropped"]
     r = plan_and_approve(load_site("plastics_factory"), "2026-12-09")
-    assert r["approval"]["status"] == "auto_approved"
     kinds = {c["kind"] for c in r["approval"]["checks"]}
     assert {"untouched", "ready_by", "max_pause", "peak"} <= kinds
 
@@ -31,15 +33,14 @@ def test_ready_by_violation_is_hard():
     assert decide(sm, r)["status"] == "blocked"
 
 
-def test_beyond_policy_asks_owner_and_no_replans_with_loads_held():
-    sm = load_site("cold_storage")
-    asked = plan_and_approve(sm, "2026-12-09")
-    assert asked["approval"]["status"] == "needs_owner" and "YES" in asked["approval"]["question"]
-    no = plan_and_approve(sm, "2026-12-09", owner_answer="no")
-    assert no["approval"]["status"] == "auto_approved"
-    assert {"defrost_a", "defrost_b"} <= set(no["approval"]["held_by_override"])
-    yes = plan_and_approve(sm, "2026-12-09", owner_answer="yes")
-    assert yes["approval"]["status"] == "approved_by_owner"
+def test_rule_breaking_change_is_dropped_automatically():
+    r = plan_and_approve(load_site("cold_storage"), "2026-12-09")
+    a = r["approval"]
+    assert a["status"] == "auto_approved" and a["question"] is None
+    assert {"defrost_a", "defrost_b"} <= set(a["held"]) and len(a["dropped"]) == 2
+    assert "monthly report" in a["note"]
+    for aid in ("defrost_a", "defrost_b"):
+        assert r["plan"]["starts"][aid] == r["routine"]["starts"][aid]
 
 
 def test_operator_override_holds_load_and_replans():

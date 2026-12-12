@@ -1,10 +1,10 @@
-"""Approve tonight's plan against the owner's rules; anyone can override, and the plan adapts.
+"""Approve tonight's plan automatically against the owner's rules (set once, at setup).
 
-* Every rule passes and nothing goes beyond the approval policy → **auto-approved**.
-* A change goes beyond the policy (e.g. a start moved further than the owner allows) →
-  **one question to the owner**. "No" holds those loads at today's routine and re-plans.
-* A hard rule is broken (critical load touched, band left, ready-by missed) → **blocked**:
-  those loads are held at today's routine and the site is re-planned automatically.
+The engine never asks in the daily flow. Any change that would break a rule or go beyond the
+owner's limits (e.g. a start moved further than allowed) is dropped: that load is held at
+today's routine, the site is re-planned, and the plan is **auto-approved** with an FYI line
+("owner notified in the monthly report"). If no rule-abiding plan can be found the status is
+**blocked** and nothing is written. Anyone on site can still override a load ("keep as today").
 """
 from __future__ import annotations
 
@@ -80,33 +80,37 @@ def decide(sm: SiteModel, result: dict, target_kw: float | None = None) -> dict:
             "checks": checks, "failed": [c for c in checks if not c["ok"]]}
 
 
-def plan_and_approve(sm: SiteModel, date: str, owner_answer: str | None = None, overrides: dict | None = None,
-                     max_rounds: int = 3, **plan_kw) -> dict:
-    """Plan → check → (re-plan with offending loads held) until approved or the owner is asked.
+def plan_and_approve(sm: SiteModel, date: str, overrides: dict | None = None, max_rounds: int = 4,
+                     **plan_kw) -> dict:
+    """Plan → check → drop rule-breaking changes (hold those loads) → re-plan, until approved.
 
     ``overrides``: {asset_id: "hold"} from anyone on site ("keep ventilation as normal").
-    ``owner_answer``: "yes" accepts beyond-policy changes, "no" holds those loads and re-plans.
+    Status is ``auto_approved`` or ``blocked``.
     """
+    plan_kw.pop("owner_answer", None)
     held = {aid for aid, action in (overrides or {}).items() if action == "hold"}
     unknown = held - set(sm.assets)
     if unknown:
         raise ValueError(f"Unknown load in override: {sorted(unknown)}")
-    history = []
+    dropped, history = [], []
     for _ in range(max_rounds):
         result = plan_site(sm, date, extra_pins=held, **plan_kw)
         approval = decide(sm, result)
         history.append({"status": approval["status"], "held": sorted(held), "peak": summary(result)})
         if approval["status"] == "auto_approved":
             break
-        if approval["status"] == "needs_owner":
-            if owner_answer is None:
-                break
-            if owner_answer.strip().lower() in ("yes", "ja", "y"):
-                approval = {**approval, "status": "approved_by_owner"}
-                break
-        offending = {c["asset_id"] for c in approval["failed"] if c["asset_id"]}
-        if not offending - held:
+        offending = {c["asset_id"] for c in approval["failed"] if c["asset_id"]} - held
+        if not offending:
             break
+        dropped += [c["text"] for c in approval["failed"] if c["asset_id"] in offending]
         held |= offending
-    result["approval"] = {**approval, "rounds": history, "held_by_override": sorted(held)}
+    status = "auto_approved" if approval["status"] == "auto_approved" else "blocked"
+    note = None
+    if dropped and status == "auto_approved":
+        n = len(dropped)
+        note = (f"Auto-approved: {n} change{'s' if n > 1 else ''} dropped ({'; '.join(dropped)}); "
+                "those loads run as today. Owner notified in the monthly report.")
+    result["approval"] = {**approval, "status": status, "question": None, "to": None, "note": note,
+                          "dropped": dropped, "rounds": history, "held": sorted(held),
+                          "held_by_override": sorted(held)}
     return result

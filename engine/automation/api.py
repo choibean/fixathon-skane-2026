@@ -17,7 +17,6 @@ class AutomateRequest(BaseModel):
     date: str = "2026-12-09"
     tariff_id: str | None = None
     overrides: dict[str, Literal["hold"]] = {}
-    owner_answer: Literal["yes", "no"] | None = None
     temp_c: float | None = Field(default=None, ge=-30, le=35)
 
 
@@ -36,7 +35,10 @@ def sites():
 
 @router.post("/automate")
 def automate(req: AutomateRequest):
-    return _wrap(service.automate, req.site_id, req.date, req.tariff_id, req.overrides, req.owner_answer, req.temp_c)
+    if not service.PRICE_DATES[0] <= req.date <= service.PRICE_DATES[1]:
+        raise HTTPException(status_code=400, detail=f"No price data for that date (available "
+                                                    f"{service.PRICE_DATES[0]} to {service.PRICE_DATES[1]})")
+    return _wrap(service.automate, req.site_id, req.date, req.tariff_id, req.overrides, req.temp_c)
 
 
 @router.get("/real-sites")
