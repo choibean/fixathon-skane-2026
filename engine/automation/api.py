@@ -18,6 +18,7 @@ class AutomateRequest(BaseModel):
     tariff_id: str | None = None
     overrides: dict[str, Literal["hold"]] = {}
     temp_c: float | None = Field(default=None, ge=-30, le=35)
+    cold_morning: bool = False
 
 
 def _wrap(fn, *a, **k):
@@ -38,7 +39,7 @@ def automate(req: AutomateRequest):
     if not service.PRICE_DATES[0] <= req.date <= service.PRICE_DATES[1]:
         raise HTTPException(status_code=400, detail=f"No price data for that date (available "
                                                     f"{service.PRICE_DATES[0]} to {service.PRICE_DATES[1]})")
-    return _wrap(service.automate, req.site_id, req.date, req.tariff_id, req.overrides, req.temp_c)
+    return _wrap(service.automate, req.site_id, req.date, req.tariff_id, req.overrides, req.temp_c, req.cold_morning)
 
 
 @router.get("/real-sites")
@@ -114,14 +115,21 @@ def extras(site_id: str = "plastics_factory", tariff_id: str = "kraftringen", da
 
     def outlook():
         from . import weather as w
-        fc = w.demo_forecast(date, cold_morning)
-        out = w.outlook(fc, tariff_id)
-        return {"days": out} if isinstance(out, list) else out
+        fc = w.demo_week_forecast(start=date, cold_dates=(date,) if cold_morning else ())
+        days = [d for d in w.outlook(fc, tariff_id) if not d.get("partial_day")]
+        live = None
+        try:
+            ld = [d for d in w.outlook(w.get_forecast("lund"), tariff_id) if not d.get("partial_day")]
+            risky = next((d for d in ld if d.get("risk") == "high"), None)
+            live = {"days": ld, "headline": risky["advice"] if risky else None}
+        except Exception:
+            pass
+        return {"days": days, "source": "demo week (SMHI archive pattern)", "live_lund": live}
 
     def billed():
         from . import timing as t
         out = t.billed_hours(tariff_id, date)
-        return {"hours": out} if isinstance(out, (list, tuple)) else out
+        return {"hours": list(out["billed_hours"]), "reason": out.get("reason", "")}
 
     return {"value": _guard(value), "outlook": _guard(outlook), "billed_hours": _guard(billed),
             "ladder": {"levels": [{"level": n, "label": l} for n, l in LADDER], "site_level": 3 if ":" not in site_id else 0},

@@ -109,8 +109,12 @@ REFERENCE_TEMP_C = 5.0
 
 
 def weather_adjust(template: dict, temp_c: float | None) -> dict:
-    """Tomorrow's outdoor temperature changes how much heat and cold the stores need.
-    Heating: +3 % energy per °C below 5 °C; cooling: -1 % per °C below 5 °C (our assumption)."""
+    """Tomorrow's outdoor temperature changes what the heat and cold stores draw.
+
+    Heat pumps lose efficiency (COP) in the cold: the same heat needs more electric power and
+    energy. Heating loads draw +3 % per °C below 5 °C; cooling loads -1 % per °C (our assumption).
+    The temperature gain per kWh of heat is unchanged, so the store physics stay balanced.
+    """
     if temp_c is None:
         return template
     t = copy.deepcopy(template)
@@ -121,18 +125,20 @@ def weather_adjust(template: dict, temp_c: float | None) -> dict:
             continue
         k = {"heating": 1 + 0.03 * colder, "cooling": 1 - 0.01 * colder}.get(st["charge_direction"], 1.0)
         k = min(max(k, 0.5), 1.8)
-        st["daily_energy_kwh"] = min(st["daily_energy_kwh"] * k, a["rated_kw"] * 24 * 0.9)
-        k = st["daily_energy_kwh"] / template["assets"][t["assets"].index(a)]["storable"]["daily_energy_kwh"] \
-            if template["assets"][t["assets"].index(a)]["storable"]["daily_energy_kwh"] else 1
-        st["loss_rate_per_slot"] *= k
+        a["rated_kw"] *= k
+        a["startup_kw"] = a.get("startup_kw", 0) * k
+        st["daily_energy_kwh"] *= k
     return t
 
 
 def plan_site(sm: SiteModel, date: str, tariff_id: str | None = None, billing_state: dict | None = None,
-              extra_pins: set[str] | None = None, forecast: dict | None = None, temp_c: float | None = None) -> dict:
+              extra_pins: set[str] | None = None, forecast: dict | None = None, temp_c: float | None = None,
+              ambient: list[float] | None = None) -> dict:
     Date.fromisoformat(date)
     tariff = data_loader.load_tariff(tariff_id or sm.site.tariff_id)
     market = data_loader.load_day(date)
+    if ambient is not None and len(ambient) == 96:
+        market = {**market, "ambient": [float(a) for a in ambient]}
     mild = sm.planning_template()
     template = weather_adjust(mild, temp_c)
     routine = todays_routine(sm, template)

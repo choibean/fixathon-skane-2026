@@ -101,7 +101,7 @@ export default function RealDataPanel() {
               <p className="text-[11px] text-muted-foreground">Caught = the hour that set the month's peak was flagged (±1 h) at 17:00 the evening before (P(new peak) ≥ {Math.round(g.threshold * 100)} %). Missed peaks are shown.</p>
             </CardContent></Card>
           )}
-          {sel && <FullValue extras={extras} title="Full value for this company (Kraftringen, 10 % movable)" />}
+          {sel && <FullValue extras={extras} title="Everything we could offer (incl. estimates) · Kraftringen, 10 % movable" />}
           {bill && (
             <Card><CardHeader><CardTitle>Annual peak fees under six Swedish grid companies</CardTitle></CardHeader><CardContent>
               <table className="w-full text-sm tabular-nums">

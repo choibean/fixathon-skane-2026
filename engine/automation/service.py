@@ -57,18 +57,26 @@ PRICE_DATES = ("2026-12-01", "2026-12-11")
 
 
 def automate(site_id: str, date: str, tariff_id: str | None = None, overrides: dict | None = None,
-             temp_c: float | None = None) -> dict:
+             temp_c: float | None = None, cold_morning: bool = False) -> dict:
+    ambient, weather_note = None, None
+    if cold_morning and temp_c is None:
+        try:
+            from . import weather
+            wf = weather.demo_forecast(date, cold_morning=True)
+            temp_c, ambient, weather_note = float(wf["morning_temp_c"]), list(wf["ambient"]), wf.get("note")
+        except Exception:
+            temp_c = -10.0
     if not PRICE_DATES[0] <= date <= PRICE_DATES[1] or len(date) != 10:
         raise ValueError(f"No price data for that date (available {PRICE_DATES[0]} to {PRICE_DATES[1]})")
     sm = load_site(site_id)
-    result = plan_and_approve(sm, date, overrides=overrides, tariff_id=tariff_id, temp_c=temp_c)
+    result = plan_and_approve(sm, date, overrides=overrides, tariff_id=tariff_id, temp_c=temp_c, ambient=ambient)
     d = dispatch(sm, result)
     fc = result["forecast"]
     hourly = lambda c: [round(float(x), 2) for x in _hourly(c)]
     return {
         "site": {"id": sm.site.id, "name": sm.site.name, "loads": sm.describe(),
                  "rules": [r.text or r.kind for r in sm.site.rules], "contact": sm.site.approval.contact},
-        "date": date, "tariff": result["tariff"], "temp_c": temp_c,
+        "date": date, "tariff": result["tariff"], "temp_c": temp_c, "weather_note": weather_note,
         "forecast": {"p50_kw": [round(float(x), 1) for x in fc["p50"]], "p10_kw": [round(float(x), 1) for x in fc["p10"]],
                      "p90_kw": [round(float(x), 1) for x in fc["p90"]],
                      "p_new_peak": [round(float(x), 3) for x in fc["p_new_peak"]],

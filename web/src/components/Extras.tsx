@@ -28,7 +28,7 @@ export function useExtras(site: string, tariff: string, date: string, cold: bool
 /** 24 booleans: is this hour billed (counts for the peak fee)? Accepts a mask, a list of hours, or {billed:[...]} */
 export function billedMask(b?: Guarded): boolean[] | undefined {
   if (!b?.available) return undefined;
-  const raw = (b.hours ?? b.billed ?? b.mask ?? b.billed_hours) as unknown;
+  const raw = (Array.isArray(b.hours) ? b.hours : Array.isArray(b.billed_hours) ? b.billed_hours : b.mask) as unknown;
   if (!Array.isArray(raw)) return undefined;
   if (raw.length === 24 && raw.every(x => typeof x === 'boolean' || x === 0 || x === 1)) return raw.map(Boolean);
   if (raw.every(x => typeof x === 'number')) { const s = new Set(raw as number[]); return Array.from({ length: 24 }, (_, h) => s.has(h)); }
@@ -60,10 +60,10 @@ export function Outlook({ extras }: { extras?: Extras }) {
         {days.slice(0, 7).map((d, i) => {
           const risk = String(d.risk ?? d.risk_level ?? '');
           const high = /high|hög/i.test(risk) || (typeof d.risk === 'number' && d.risk >= 0.5);
-          const t = d.temp_min_c ?? d.min_temp_c ?? d.temp_c ?? d.t_min;
+          const t = d.min_temp_c ?? d.temp_min_c ?? d.temp_c ?? d.t_min;
           return (
             <div key={i} className={cn('rounded-lg border p-2 text-xs', high && 'border-destructive/60 bg-destructive/10')}>
-              <div className="font-semibold">{String(d.date ?? d.day ?? '').slice(5) || `Day ${i + 1}`}</div>
+              <div className="font-semibold">{String(d.weekday ?? '').slice(0, 3)} {String(d.date ?? d.day ?? '').slice(5) || `Day ${i + 1}`}</div>
               {typeof t === 'number' && <div className="tabular-nums">{Math.round(t)} °C</div>}
               <div className={cn(high ? 'text-destructive' : 'text-muted-foreground')}>{typeof d.risk === 'number' ? `${Math.round(d.risk * 100)} %` : risk || '—'}</div>
               {d.advice ? <div className="mt-1 text-muted-foreground">{String(d.advice)}</div> : null}
@@ -71,6 +71,9 @@ export function Outlook({ extras }: { extras?: Extras }) {
           );
         })}
       </div>
+      {(() => { const live = o?.live_lund as { headline?: string | null } | null | undefined;
+        return live?.headline ? <p className="text-xs"><b>Live SMHI, Lund:</b> {live.headline}</p> : null; })()}
+      <p className="text-[11px] text-muted-foreground">{String(o?.source ?? '')}</p>
     </CardContent></Card>
   );
 }

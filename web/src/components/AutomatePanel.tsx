@@ -120,7 +120,7 @@ export default function AutomatePanel() {
   async function run(overrides = held) {
     setBusy(true); setError('');
     try {
-      setResult(await post<Automate>('automate', { site_id: site, tariff_id: tariff, date, temp_c: cold ? -10 : null, overrides }));
+      setResult(await post<Automate>('automate', { site_id: site, tariff_id: tariff, date, cold_morning: cold, overrides }));
     } catch (e) { setError(e instanceof Error ? e.message : String(e)); }
     finally { setBusy(false); }
   }
@@ -152,7 +152,7 @@ export default function AutomatePanel() {
           <select className={selectCls} value={tariff} onChange={e => setTariff(e.target.value)}>{TARIFFS.map(t => <option key={t.id} value={t.id}>{t.label}</option>)}</select></label>
         <label className="grid gap-1 text-sm">Tomorrow
           <select className={selectCls} value={date} onChange={e => setDate(e.target.value)}>{DATES.map(d => <option key={d}>{d}</option>)}</select></label>
-        <Button variant={cold ? 'default' : 'outline'} onClick={() => setCold(c => !c)} aria-pressed={cold}><Snowflake />{cold ? 'Cold morning (−10 °C)' : 'Normal day'}</Button>
+        <Button variant={cold ? 'default' : 'outline'} onClick={() => setCold(c => !c)} aria-pressed={cold}><Snowflake />{cold ? 'Cold morning' : 'Normal day'}</Button>
         <Button onClick={() => void run()} disabled={busy}><Zap />{busy ? 'Planning…' : 'Plan tomorrow'}</Button>
         <span className="ml-auto text-xs text-muted-foreground">Demo sites are synthetic · real SE4 prices · <b>simulated control</b>: writes are logged, not sent</span>
       </CardContent></Card>
@@ -218,7 +218,7 @@ export default function AutomatePanel() {
           </CardContent></Card>
 
           {/* (e) results */}
-          <Card><CardHeader><CardTitle>5 · What it is worth{!approved && <span className="ml-2 text-sm font-normal text-muted-foreground">(if approved)</span>}</CardTitle></CardHeader><CardContent className="space-y-4">
+          <Card><CardHeader><CardTitle>5 · Saved per year (measured plan){!approved && <span className="ml-2 text-sm font-normal text-muted-foreground">(if approved)</span>}</CardTitle></CardHeader><CardContent className="space-y-4">
             <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
               <Stat strong label="Saved per year" value={kr(m.kr_saved_yr)}
                 sub={typeof m.peak_kr_saved_yr === 'number' ? `peak fees ${kr(m.peak_kr_saved_yr)} · energy ${kr(m.energy_kr_saved_yr)}` : `today ${kr(m.today_kr_saved)}`} />
@@ -243,7 +243,7 @@ export default function AutomatePanel() {
         </div>
       )}
 
-      <FullValue extras={extras} title="Everything we offer this site, per year" />
+      <FullValue extras={extras} title="Everything we could offer (incl. estimates)" />
       <RecordButton extras={extras} site={site} />
 
       {/* pooled */}
