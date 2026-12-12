@@ -189,6 +189,21 @@ function OperatorPhoneInput() {
     onChange={e => { setV(e.target.value); localStorage.setItem(PHONE_KEY, e.target.value); }} title="Saved in this browser only" />;
 }
 
+export function operatorMessage(r: Automate): string {
+  const kt = keyTasks([...r.actions, ...r.advice].sort((a, b) => a.slot - b.slot));
+  return [`Peakwise · ${r.site.name} · tasks for tomorrow (${r.date})`,
+    `Peak ${Math.round(r.summary.routine_peak_kw)} → ${Math.round(r.summary.plan_peak_kw)} kW`, '',
+    ...kt.map(t => `${t.schedule ? 'Once' : t.time}  ${t.text}`), '',
+    'Reply DONE when finished, or SKIP + task to skip one. Nothing is switched remotely.'].join('\n');
+}
+async function textOperator(text: string): Promise<string> {
+  const to = operatorPhone();
+  if (!to) return 'Add the operator mobile to text the plan.';
+  const r = await fetch('/api/notify/text', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ to: '+' + to.replace(/^\+/, ''), text }) });
+  const j = await r.json().catch(() => ({}));
+  return r.ok ? `Texted to +${to} (iMessage)` : `Not sent: ${j.detail ?? r.status}`;
+}
+
 export default function AutomatePanel() {
   // The plan runs on the companies uploaded in Get started (all data comes from the upload).
   const [companies, setCompanies] = useState<{ id: string; label: string; tariff: string }[]>();
@@ -214,12 +229,18 @@ export default function AutomatePanel() {
   const extras = useExtras(site, tariff, date, cold);
   const billed = billedMask(extras?.billed_hours);
 
-  async function run(overrides = held) {
+  const [textNote, setTextNote] = useState('');
+  async function run(overrides = held): Promise<Automate | undefined> {
     setBusy(true); setError('');
     try {
-      setResult(await post<Automate>('automate', { site_id: site, tariff_id: tariff, date, cold_morning: cold, overrides }));
+      const r = await post<Automate>('automate', { site_id: site, tariff_id: tariff, date, cold_morning: cold, overrides });
+      setResult(r); return r;
     } catch (e) { setError(e instanceof Error ? e.message : String(e)); }
     finally { setBusy(false); }
+  }
+  async function planAndText() {
+    const r = await run();
+    if (r && r.approval.status === 'auto_approved' && operatorPhone()) { setTextNote('Texting the operator…'); setTextNote(await textOperator(operatorMessage(r))); }
   }
   useEffect(() => { if (!site) return; setHeld({}); setDone({}); setResult(undefined); void run({}); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [site, tariff, date, cold]);
   useEffect(() => {
@@ -258,7 +279,7 @@ export default function AutomatePanel() {
         <label className="grid gap-1 text-sm">Tomorrow
           <select className={selectCls} value={date} onChange={e => setDate(e.target.value)}>{DATES.map(d => <option key={d}>{d}</option>)}</select></label>
         <Button variant={cold ? 'default' : 'outline'} onClick={() => setCold(c => !c)} aria-pressed={cold}><Snowflake />{cold ? 'Cold morning' : 'Normal day'}</Button>
-        <Button onClick={() => void run()} disabled={busy}><Zap />{busy ? 'Planning…' : 'Plan tomorrow'}</Button>
+        <Button onClick={() => void planAndText()} disabled={busy}><Zap />{busy ? 'Planning…' : 'Plan tomorrow'}</Button>
         <span className="ml-auto text-xs text-muted-foreground">{result?.site.meter?.label ? <>Load: {result.site.meter.label}</> : 'Real meter of an anonymous factory; machine split modelled'} · real SE4 prices · <b>the operator carries out the tasks</b>; nothing is switched remotely</span>
       </CardContent></Card>
 
@@ -331,9 +352,10 @@ export default function AutomatePanel() {
                   return (
                     <div className="flex flex-wrap items-center gap-2">
                       <OperatorPhoneInput />
+                      <Button size="sm" variant="secondary" onClick={async () => { setTextNote('Texting the operator…'); setTextNote(await textOperator(msg)); }}>Text operator now</Button>
                       <Button size="sm" asChild><a href={`https://wa.me/${operatorPhone()}?text=${encodeURIComponent(msg)}`} target="_blank" rel="noreferrer">Send to operator on WhatsApp</a></Button>
                       <Button size="sm" variant="outline" asChild><a href={`mailto:?subject=${encodeURIComponent(`Tomorrow's tasks · ${result.site.name}`)}&body=${encodeURIComponent(msg)}`}>Send by email</a></Button>
-                      <span className="text-xs text-muted-foreground">Opens WhatsApp straight to the operator's chat with the message filled in; press send.</span>
+                      <span className="text-xs text-muted-foreground">{textNote || "Plan tomorrow texts the operator automatically (iMessage from this Mac). WhatsApp opens their chat with the message filled in."}</span>
                     </div>
                   );
                 })()}

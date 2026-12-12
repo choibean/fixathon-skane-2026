@@ -228,3 +228,31 @@ def onboard_template(which: str):
         raise HTTPException(status_code=404, detail="Unknown template")
     body = onboard.meter_template_csv() if which == "meter" else onboard.machines_template_csv()
     return Response(body, media_type="text/csv", headers={"Content-Disposition": f'attachment; filename="{which}_template.csv"'})
+
+
+# ---------------------------------------------------------------- operator text (demo: the Mac's Messages app)
+class TextRequest(BaseModel):
+    to: str = Field(..., description="Operator mobile, e.g. +46701234567")
+    text: str = Field(..., max_length=2000)
+
+
+_APPLESCRIPT = '''on run argv
+  tell application "Messages"
+    set s to 1st account whose service type = iMessage
+    send (item 2 of argv) to participant (item 1 of argv) of s
+  end tell
+end run'''
+
+
+@router.post("/notify/text")
+def notify_text(req: TextRequest):
+    """Sends the operator's task list as an iMessage from this Mac (demo stand-in for an SMS/WhatsApp gateway)."""
+    import re
+    import subprocess
+    to = re.sub(r"[^0-9+]", "", req.to)
+    if not re.fullmatch(r"\+?[0-9]{7,15}", to):
+        raise HTTPException(status_code=400, detail="Enter a mobile number like +46701234567")
+    r = subprocess.run(["osascript", "-e", _APPLESCRIPT, to, req.text], capture_output=True, text=True, timeout=20)
+    if r.returncode != 0:
+        raise HTTPException(status_code=502, detail=f"Messages could not send: {r.stderr.strip()[:200]}")
+    return {"sent": True, "to": to, "via": "iMessage (Messages on this Mac)"}
