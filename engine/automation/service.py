@@ -54,16 +54,16 @@ def _measure(result: dict) -> dict:
 
 
 def automate(site_id: str, date: str, tariff_id: str | None = None, overrides: dict | None = None,
-             owner_answer: str | None = None) -> dict:
+             owner_answer: str | None = None, temp_c: float | None = None) -> dict:
     sm = load_site(site_id)
-    result = plan_and_approve(sm, date, owner_answer=owner_answer, overrides=overrides, tariff_id=tariff_id)
+    result = plan_and_approve(sm, date, owner_answer=owner_answer, overrides=overrides, tariff_id=tariff_id, temp_c=temp_c)
     d = dispatch(sm, result)
     fc = result["forecast"]
     hourly = lambda c: [round(float(x), 2) for x in _hourly(c)]
     return {
         "site": {"id": sm.site.id, "name": sm.site.name, "loads": sm.describe(),
                  "rules": [r.text or r.kind for r in sm.site.rules], "contact": sm.site.approval.contact},
-        "date": date, "tariff": result["tariff"],
+        "date": date, "tariff": result["tariff"], "temp_c": temp_c,
         "forecast": {"p50_kw": [round(float(x), 1) for x in fc["p50"]], "p10_kw": [round(float(x), 1) for x in fc["p10"]],
                      "p90_kw": [round(float(x), 1) for x in fc["p90"]],
                      "p_new_peak": [round(float(x), 3) for x in fc["p_new_peak"]],

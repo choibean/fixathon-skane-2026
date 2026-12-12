@@ -101,20 +101,49 @@ def pin(template: dict, routine: dict, pins: set[str]) -> tuple[dict, dict[str, 
 
 # --------------------------------------------------------------------------- plan
 def risk_weight(p_day: float) -> float:
-    """1 (no risk) … 3 (a new monthly peak is certain)."""
-    return 1.0 + 2.0 * float(min(max(p_day, 0.0), 1.0))
+    """1 (no risk) … 3 (a new monthly peak is at least as likely as not: full peak priority)."""
+    return 1.0 + 2.0 * float(min(max(p_day, 0.0) / 0.5, 1.0))
+
+
+REFERENCE_TEMP_C = 5.0
+
+
+def weather_adjust(template: dict, temp_c: float | None) -> dict:
+    """Tomorrow's outdoor temperature changes how much heat and cold the stores need.
+    Heating: +3 % energy per °C below 5 °C; cooling: -1 % per °C below 5 °C (our assumption)."""
+    if temp_c is None:
+        return template
+    t = copy.deepcopy(template)
+    colder = REFERENCE_TEMP_C - float(temp_c)
+    for a in t["assets"]:
+        st = a.get("storable")
+        if not st or st.get("daily_energy_kwh") is None:
+            continue
+        k = {"heating": 1 + 0.03 * colder, "cooling": 1 - 0.01 * colder}.get(st["charge_direction"], 1.0)
+        k = min(max(k, 0.5), 1.8)
+        st["daily_energy_kwh"] = min(st["daily_energy_kwh"] * k, a["rated_kw"] * 24 * 0.9)
+        k = st["daily_energy_kwh"] / template["assets"][t["assets"].index(a)]["storable"]["daily_energy_kwh"] \
+            if template["assets"][t["assets"].index(a)]["storable"]["daily_energy_kwh"] else 1
+        st["loss_rate_per_slot"] *= k
+    return t
 
 
 def plan_site(sm: SiteModel, date: str, tariff_id: str | None = None, billing_state: dict | None = None,
-              extra_pins: set[str] | None = None, forecast: dict | None = None) -> dict:
+              extra_pins: set[str] | None = None, forecast: dict | None = None, temp_c: float | None = None) -> dict:
     Date.fromisoformat(date)
     tariff = data_loader.load_tariff(tariff_id or sm.site.tariff_id)
     market = data_loader.load_day(date)
-    template = sm.planning_template()
+    mild = sm.planning_template()
+    template = weather_adjust(mild, temp_c)
     routine = todays_routine(sm, template)
+    # Optimizer billing state: the month is run with us from day 1, so nothing above our own
+    # plan is "free" (Rasmus's month-start state).
     state = billing_state or {"subscribed_kw": template["default_subscribed_kw"], "mtd_top_peaks": [], "mtd_max_hour": 0}
+    # Forecast risk reference: a normal (5 °C) day of the old routine.
+    mild_peak = float(_hourly(todays_routine(sm, mild)["total"]).max())
+    risk_state = {**state, "mtd_max_hour": round(mild_peak * 0.98, 1)}
     if forecast is None:
-        fc = forecaster.forecast(template, routine, state, n=200)
+        fc = forecaster.forecast(template, routine, risk_state, n=200)
         forecast = {"p_new_peak": fc["p_new_monthly_peak"], "p_day": float(max(fc["p_new_monthly_peak"])),
                     "p50": fc["p50"], "p10": fc["p10"], "p90": fc["p90"], "peak_hour": fc["highest_risk_hour"],
                     "source": "scenario forecast on today's routine (template site, synthetic)"}
@@ -137,7 +166,7 @@ def plan_site(sm: SiteModel, date: str, tariff_id: str | None = None, billing_st
     plan = baseline.make_schedule(template, curves, starts, states=sched.get("states", {}), solver=sched.get("solver"))
     return {"site_id": sm.site.id, "date": date, "tariff": {"id": tariff["id"], "name": tariff["name"]},
             "template": template, "routine": routine, "plan": plan, "market": market, "billing_state": state,
-            "forecast": forecast, "risk_weight": w, "pinned": sorted(pins), "levers": levers(sm, template, routine, plan)}
+            "forecast": forecast, "risk_weight": w, "pinned": sorted(pins), "temp_c": temp_c, "levers": levers(sm, template, routine, plan)}
 
 
 def levers(sm: SiteModel, template: dict, routine: dict, plan: dict) -> list[dict]:

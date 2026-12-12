@@ -4,7 +4,7 @@ from __future__ import annotations
 from typing import Literal
 
 from fastapi import APIRouter, HTTPException
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from . import service
 from .site_model import list_sites, load_site
@@ -18,6 +18,7 @@ class AutomateRequest(BaseModel):
     tariff_id: str | None = None
     overrides: dict[str, Literal["hold"]] = {}
     owner_answer: Literal["yes", "no"] | None = None
+    temp_c: float | None = Field(default=None, ge=-30, le=35)
 
 
 def _wrap(fn, *a, **k):
@@ -34,7 +35,7 @@ def sites():
 
 @router.post("/automate")
 def automate(req: AutomateRequest):
-    return _wrap(service.automate, req.site_id, req.date, req.tariff_id, req.overrides, req.owner_answer)
+    return _wrap(service.automate, req.site_id, req.date, req.tariff_id, req.overrides, req.owner_answer, req.temp_c)
 
 
 @router.get("/real-sites")
