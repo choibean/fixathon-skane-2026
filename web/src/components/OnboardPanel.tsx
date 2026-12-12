@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { CircleAlert, Download, FileUp, Plus, Sparkles, Trash2 } from 'lucide-react';
+import { CalendarClock, CircleAlert, Download, FileSearch, FileUp, Gauge, Plus, ShieldCheck, Sparkles, Trash2, TrendingUp } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -95,6 +95,39 @@ function BillForm({ bill, onChange }: { bill: Bill; onChange: (b: Bill) => void 
     </div>);
 }
 
+
+const STEPS = [
+  { icon: FileSearch, name: 'Read', how: 'Reads your meter export, bill and machine list in any layout (Swedish or English).' },
+  { icon: TrendingUp, name: 'Predict', how: 'Machine learning forecast of tomorrow, hour by hour (low / likely / high), from 12 inputs incl. SMHI temperature and this month’s peak.' },
+  { icon: CalendarClock, name: 'Plan', how: 'An optimiser finds the cheapest schedule for the whole site at SE4 15-min prices, power fee and subscription.' },
+  { icon: ShieldCheck, name: 'Check', how: 'Every change is checked against your rules: must-run machines, finish times, pause limits. Changes that break a rule are dropped.' },
+  { icon: Gauge, name: 'Measure', how: 'Tested on your own history: would we have caught your peaks? Savings are measured on the meter; we charge 30 % of them.' },
+];
+
+function AiSteps({ active, res, reads, machines }: { active: number; res?: Results; reads: Read[]; machines: Machine[] }) {
+  const tb = res?.annual_bill?.tariffs?.[res?.tariff_id];
+  const plan = res?.plan;
+  const out: (string | undefined)[] = res ? [
+    `${res.meter?.days ?? '—'} days of meter data${reads.some(r => r.kind === 'bill') || res.bill ? ' · bill' : ''}${machines.length ? ` · ${machines.length} machines` : ''}`,
+    res.forecast ? `Tomorrow's peak about ${kwf(res.forecast.peak_kw_p50)} at ${String(res.forecast.peak_hour).padStart(2, '0')}:00 · ${Math.round(100 * res.forecast.p_day)} % risk of a new monthly peak` : 'Needs more meter history',
+    plan ? `Peak ${kwf(plan.summary.routine_peak_kw)} → ${kwf(plan.summary.plan_peak_kw)}` : 'Add machines to get a plan',
+    plan ? `${plan.untouched?.length ?? 0} must-run machines untouched · all changes inside your rules` : undefined,
+    [res.backtest ? `Caught ${res.backtest.gbm.caught} of ${res.backtest.gbm.months} monthly peaks (simple rule ${res.backtest.naive.caught})` : '', tb ? `saves about ${kr(tb.after['0.1'].saved_sek)}/yr in peak fees` : ''].filter(Boolean).join(' · ') || undefined,
+  ] : [];
+  return (
+    <Card><CardHeader><CardTitle className="flex items-center gap-2"><Sparkles className="size-5 text-primary" />How our engine analyses your site</CardTitle></CardHeader><CardContent>
+      <ol className="grid gap-3 md:grid-cols-5">{STEPS.map((st, i) => {
+        const done = active > i, now = active === i;
+        return (
+          <li key={st.name} className={cn('rounded-lg border p-3 text-xs transition-all duration-500', done && 'border-primary/50 bg-primary/5', now && 'border-primary ring-2 ring-primary/40', !done && !now && 'opacity-50')}>
+            <div className="mb-1 flex items-center gap-2 text-sm font-semibold"><st.icon className={cn('size-4', now && 'animate-pulse text-primary', done && 'text-primary')} />{i + 1}. {st.name}{done && <span className="ml-auto text-primary">✓</span>}</div>
+            <p className="text-muted-foreground">{st.how}</p>
+            {done && out[i] && <p className="mt-2 font-medium tabular-nums">{out[i]}</p>}
+          </li>);
+      })}</ol>
+    </CardContent></Card>);
+}
+
 export default function OnboardPanel() {
   const [company, setCompany] = useState('');
   const [companies, setCompanies] = useState<Company[]>([]);
@@ -109,6 +142,7 @@ export default function OnboardPanel() {
   const [error, setError] = useState('');
   const [res, setRes] = useState<Results>();
   const [slug, setSlug] = useState('');
+  const [step, setStep] = useState(-1);
   const fileRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => { api<{ companies: Company[]; examples: Machine[] }>('onboard/companies').then(j => { setCompanies(j.companies); setExamples(j.examples); }).catch(() => undefined); }, []);
@@ -141,13 +175,15 @@ export default function OnboardPanel() {
     } catch (e) { setError(e instanceof Error ? e.message : 'Could not open'); } finally { setBusy(''); }
   }
   async function analyse() {
-    setBusy('Analysing: forecast, bill, backtest, plan (about 10 s)…'); setError('');
+    setBusy('Analysing: read, predict, plan, check, measure (about 10 s)…'); setError(''); setRes(undefined); setStep(0);
+    const tick = window.setInterval(() => setStep(s => Math.min(s + 1, 4)), 1800);
     try {
       const saved = await api<{ slug: string }>('onboard/save', { company, meter_csv: meterCsv ?? null, bill, machines: machines.length ? machines : null, bill_pdf_b64: pdf ?? null });
       setSlug(saved.slug);
       setRes(await api<Results>(`onboard/analyse/${saved.slug}`, {}));
       api<{ companies: Company[] }>('onboard/companies').then(j => setCompanies(j.companies)).catch(() => undefined);
-    } catch (e) { setError(e instanceof Error ? e.message : 'Analysis failed'); } finally { setBusy(''); }
+      setStep(5);
+    } catch (e) { setError(e instanceof Error ? e.message : 'Analysis failed'); setStep(-1); } finally { window.clearInterval(tick); setBusy(''); }
   }
 
   const meterRead = reads.find(r => r.kind === 'meter');
@@ -217,10 +253,12 @@ export default function OnboardPanel() {
           {machines.length > 0 && <MachineTable rows={machines} onChange={setMachines} />}
         </div>}
         <div className="flex flex-wrap items-center gap-3">
-          <Button onClick={() => void analyse()} disabled={!canAnalyse || !!busy}>Analyse</Button>
+          <Button size="lg" onClick={() => void analyse()} disabled={!canAnalyse || !!busy}><Sparkles />{busy.startsWith('Analysing') ? 'Analysing…' : 'Analyse'}</Button>
           {!canAnalyse && <span className="text-xs text-muted-foreground">{!company.trim() ? 'Add a company name. ' : ''}{!meterRead && !meterCsv ? 'Add a meter export. ' : ''}{pending.length ? `Tick "Looks right" on ${pending.length} file${pending.length > 1 ? 's' : ''}.` : ''}</span>}
         </div>
       </CardContent></Card>
+
+      {(step >= 0 || res) && <AiSteps active={res ? 5 : step} res={res} reads={reads} machines={machines} />}
 
       {res && (
         <div className="space-y-6">
