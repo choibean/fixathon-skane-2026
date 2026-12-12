@@ -1,0 +1,11 @@
+{
+  "_note": "Grid tariffs as billing rules. Edit numbers here; engine reads this file. Sources: notes/tariffs_and_factcheck.md",
+  "kraftringen": {"name": "Kraftringen 2026", "averaging_min": 60, "fixed_sek_kw_month": 110,
+                  "power_fee_sek_kw_month": 60, "power_fee_window": ["07:00", "21:00"], "power_fee_weekdays_only": true,
+                  "power_fee_top_n_days": 3, "subscribed_kw": null, "overuse_mult": 1.0,
+                  "energy_fee_sek_kwh": 0.07, "energy_fee_spot_share": 0.05},
+  "oresundskraft": {"name": "Öresundskraft 2026", "averaging_min": 60, "fixed_sek_kw_month": 80.25,
+                    "power_fee_sek_kw_month": 0, "power_fee_window": ["07:00", "21:00"], "power_fee_weekdays_only": true,
+                    "power_fee_top_n_days": 3, "subscribed_kw": "80%_of_baseline_peak", "overuse_mult": 2.0,
+                    "energy_fee_sek_kwh": 0.07, "energy_fee_spot_share": 0.0}
+}

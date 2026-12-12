@@ -1,0 +1,16 @@
+{
+  "id": "metal", "name": "Metalworking + induction foundry (2 shifts)", "production_days": "weekdays",
+  "assets": [
+    {"id": "furnace", "name": "Induction furnace", "model": "induction_furnace", "class": "shiftable", "params": {"rated_kw": 320}, "baseline": {"melts": ["06:00", "09:00", "12:00", "15:00"]}, "smart": {"melts": ["04:30", "09:30", "13:30", "20:00"]}},
+    {"id": "cnc1", "name": "CNC 1", "model": "cnc", "class": "fixed", "params": {"spindle_kw": 15}, "baseline": {"on": "06:00", "off": "22:00"}, "smart": {"on": "06:00", "off": "22:00"}},
+    {"id": "cnc2", "name": "CNC 2", "model": "cnc", "class": "fixed", "params": {"spindle_kw": 15}, "baseline": {"on": "06:00", "off": "22:00"}, "smart": {"on": "06:00", "off": "22:00"}},
+    {"id": "cnc3", "name": "CNC 3", "model": "cnc", "class": "fixed", "params": {"spindle_kw": 15}, "baseline": {"on": "06:00", "off": "22:00"}, "smart": {"on": "06:00", "off": "22:00"}},
+    {"id": "cnc4", "name": "CNC 4", "model": "cnc", "class": "fixed", "params": {"spindle_kw": 15}, "baseline": {"on": "06:00", "off": "22:00"}, "smart": {"on": "06:00", "off": "22:00"}},
+    {"id": "comp1", "name": "Compressor 1", "model": "compressor", "class": "storable", "params": {"rated_kw": 37}, "baseline": {"on": "06:00", "off": "22:00"}, "smart": {"on": "05:30", "off": "22:00"}},
+    {"id": "comp2", "name": "Compressor 2", "model": "compressor", "class": "storable", "params": {"rated_kw": 37}, "baseline": {"on": "06:00", "off": "22:00"}, "smart": {"on": "06:30", "off": "22:00"}},
+    {"id": "paint", "name": "Paint curing oven", "model": "oven", "class": "shiftable", "params": {"rated_kw": 80, "t_set": 180}, "baseline": {"on": "06:00", "off": "14:00"}, "smart": {"on": "14:30", "off": "22:00"}},
+    {"id": "weld", "name": "Welding stations", "model": "flat", "class": "fixed", "params": {"kw_val": 35}, "baseline": {"on": "07:00", "off": "16:00"}, "smart": {"on": "07:00", "off": "16:00"}},
+    {"id": "vent", "name": "Ventilation + fume extraction", "model": "fans", "class": "interruptible", "params": {"rated_kw": 30}, "baseline": {"on": "06:00", "off": "22:00"}, "smart": {"on": "06:00", "off": "22:00"}},
+    {"id": "light", "name": "Lighting + office", "model": "flat", "class": "fixed", "params": {"kw_val": 12}, "baseline": {"on": "06:00", "off": "22:00"}, "smart": {"on": "06:00", "off": "22:00"}}
+  ]
+}

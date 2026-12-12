@@ -1,0 +1,189 @@
+{
+  "site": "plastics",
+  "name": "Plastics, injection moulding (2 shifts)",
+  "zone": "SE4",
+  "period": [
+    "2026-12-01",
+    "2026-12-11"
+  ],
+  "assets": [
+    {
+      "id": "imm1",
+      "name": "Injection moulder 1",
+      "model": "injection_moulder",
+      "class": "shiftable"
+    },
+    {
+      "id": "imm2",
+      "name": "Injection moulder 2",
+      "model": "injection_moulder",
+      "class": "shiftable"
+    },
+    {
+      "id": "imm3",
+      "name": "Injection moulder 3",
+      "model": "injection_moulder",
+      "class": "shiftable"
+    },
+    {
+      "id": "imm4",
+      "name": "Injection moulder 4",
+      "model": "injection_moulder",
+      "class": "shiftable"
+    },
+    {
+      "id": "imm5",
+      "name": "Injection moulder 5",
+      "model": "injection_moulder",
+      "class": "shiftable"
+    },
+    {
+      "id": "imm6",
+      "name": "Injection moulder 6",
+      "model": "injection_moulder",
+      "class": "shiftable"
+    },
+    {
+      "id": "comp1",
+      "name": "Compressor 1",
+      "model": "compressor",
+      "class": "storable"
+    },
+    {
+      "id": "comp2",
+      "name": "Compressor 2",
+      "model": "compressor",
+      "class": "storable"
+    },
+    {
+      "id": "chill",
+      "name": "Process chiller",
+      "model": "chiller",
+      "class": "fixed"
+    },
+    {
+      "id": "vent",
+      "name": "Ventilation",
+      "model": "fans",
+      "class": "interruptible"
+    },
+    {
+      "id": "light",
+      "name": "Lighting + office",
+      "model": "flat",
+      "class": "fixed"
+    },
+    {
+      "id": "dryer",
+      "name": "Granule dryer",
+      "model": "flat",
+      "class": "shiftable"
+    },
+    {
+      "id": "grind",
+      "name": "Regrind granulator",
+      "model": "flat",
+      "class": "shiftable"
+    },
+    {
+      "id": "hotw",
+      "name": "Hot water tank",
+      "model": "hot_water_tank",
+      "class": "interruptible"
+    }
+  ],
+  "tariffs": {
+    "kraftringen": {
+      "name": "Kraftringen 2026",
+      "baseline": {
+        "kwh": 29709,
+        "month_peak_kw": 234.7,
+        "window_peak_kw": 221.6,
+        "subscribed_kw": null,
+        "peak_fees_sek_month": 39114,
+        "overuse_sek": 0,
+        "spot_sek_period": 90923,
+        "grid_energy_sek_period": 6626
+      },
+      "smart": {
+        "kwh": 30457,
+        "month_peak_kw": 204.5,
+        "window_peak_kw": 202.3,
+        "subscribed_kw": null,
+        "peak_fees_sek_month": 34631,
+        "overuse_sek": 0,
+        "spot_sek_period": 90782,
+        "grid_energy_sek_period": 6671
+      },
+      "peak_cut_kw": 30.2,
+      "saved_peak_fees_sek_month": 4483,
+      "saved_spot_sek_period": 141
+    },
+    "oresundskraft": {
+      "name": "Öresundskraft 2026",
+      "baseline": {
+        "kwh": 29709,
+        "month_peak_kw": 234.7,
+        "window_peak_kw": 221.6,
+        "subscribed_kw": 187.8,
+        "peak_fees_sek_month": 22601,
+        "overuse_sek": 7533,
+        "spot_sek_period": 90923,
+        "grid_energy_sek_period": 2080
+      },
+      "smart": {
+        "kwh": 30457,
+        "month_peak_kw": 204.5,
+        "window_peak_kw": 202.3,
+        "subscribed_kw": 187.8,
+        "peak_fees_sek_month": 17753,
+        "overuse_sek": 2686,
+        "spot_sek_period": 90782,
+        "grid_energy_sek_period": 2132
+      },
+      "peak_cut_kw": 30.2,
+      "saved_peak_fees_sek_month": 4848,
+      "saved_spot_sek_period": 141
+    }
+  },
+  "peak_hour": {
+    "baseline": {
+      "hour": "2026-12-10 06:00",
+      "kw_by_asset": {
+        "imm5": 21.4,
+        "imm6": 21.4,
+        "chill": 21.1,
+        "comp2": 20.8,
+        "comp1": 20.6,
+        "imm1": 17.1,
+        "imm2": 17.1,
+        "imm3": 17.1,
+        "imm4": 17.1,
+        "dryer": 15.0,
+        "vent": 14.8,
+        "grind": 12.0,
+        "hotw": 11.4,
+        "light": 8.0
+      }
+    },
+    "smart": {
+      "hour": "2026-12-09 21:00",
+      "kw_by_asset": {
+        "chill": 21.0,
+        "imm5": 20.8,
+        "imm6": 20.8,
+        "imm1": 16.1,
+        "imm2": 16.1,
+        "imm3": 16.1,
+        "imm4": 16.1,
+        "vent": 16.0,
+        "comp2": 15.6,
+        "comp1": 14.3,
+        "grind": 12.0,
+        "hotw": 11.7,
+        "light": 8.0,
+        "dryer": 0.0
+      }
+    }
+  }
+}

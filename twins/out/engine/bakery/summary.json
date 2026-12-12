@@ -1,0 +1,165 @@
+{
+  "site": "bakery",
+  "name": "Industrial bakery (early shift 02-10, 7 days)",
+  "zone": "SE4",
+  "period": [
+    "2026-12-01",
+    "2026-12-11"
+  ],
+  "assets": [
+    {
+      "id": "deck1",
+      "name": "Deck oven 1",
+      "model": "oven",
+      "class": "shiftable"
+    },
+    {
+      "id": "deck2",
+      "name": "Deck oven 2",
+      "model": "oven",
+      "class": "shiftable"
+    },
+    {
+      "id": "deck3",
+      "name": "Deck oven 3",
+      "model": "oven",
+      "class": "shiftable"
+    },
+    {
+      "id": "deck4",
+      "name": "Deck oven 4",
+      "model": "oven",
+      "class": "shiftable"
+    },
+    {
+      "id": "rack1",
+      "name": "Rack oven 1",
+      "model": "oven",
+      "class": "shiftable"
+    },
+    {
+      "id": "rack2",
+      "name": "Rack oven 2",
+      "model": "oven",
+      "class": "shiftable"
+    },
+    {
+      "id": "proof",
+      "name": "Proofers",
+      "model": "flat",
+      "class": "fixed"
+    },
+    {
+      "id": "mix",
+      "name": "Mixers",
+      "model": "flat",
+      "class": "fixed"
+    },
+    {
+      "id": "cold",
+      "name": "Cold + freezer rooms",
+      "model": "cold_store",
+      "class": "storable"
+    },
+    {
+      "id": "wash",
+      "name": "Tray wash",
+      "model": "flat",
+      "class": "shiftable"
+    },
+    {
+      "id": "charge",
+      "name": "Delivery van charging",
+      "model": "charger",
+      "class": "shiftable"
+    }
+  ],
+  "tariffs": {
+    "kraftringen": {
+      "name": "Kraftringen 2026",
+      "baseline": {
+        "kwh": 17338,
+        "month_peak_kw": 224.8,
+        "window_peak_kw": 129.8,
+        "subscribed_kw": null,
+        "peak_fees_sek_month": 32520,
+        "overuse_sek": 0,
+        "spot_sek_period": 42878,
+        "grid_energy_sek_period": 3358
+      },
+      "smart": {
+        "kwh": 18823,
+        "month_peak_kw": 158.5,
+        "window_peak_kw": 128.4,
+        "subscribed_kw": null,
+        "peak_fees_sek_month": 25139,
+        "overuse_sek": 0,
+        "spot_sek_period": 44584,
+        "grid_energy_sek_period": 3547
+      },
+      "peak_cut_kw": 66.3,
+      "saved_peak_fees_sek_month": 7381,
+      "saved_spot_sek_period": -1706
+    },
+    "oresundskraft": {
+      "name": "Öresundskraft 2026",
+      "baseline": {
+        "kwh": 17338,
+        "month_peak_kw": 224.8,
+        "window_peak_kw": 129.8,
+        "subscribed_kw": 179.8,
+        "peak_fees_sek_month": 21654,
+        "overuse_sek": 7222,
+        "spot_sek_period": 42878,
+        "grid_energy_sek_period": 1214
+      },
+      "smart": {
+        "kwh": 18823,
+        "month_peak_kw": 158.5,
+        "window_peak_kw": 128.4,
+        "subscribed_kw": 179.8,
+        "peak_fees_sek_month": 12720,
+        "overuse_sek": 0,
+        "spot_sek_period": 44584,
+        "grid_energy_sek_period": 1318
+      },
+      "peak_cut_kw": 66.3,
+      "saved_peak_fees_sek_month": 8934,
+      "saved_spot_sek_period": -1706
+    }
+  },
+  "peak_hour": {
+    "baseline": {
+      "hour": "2026-12-01 02:00",
+      "kw_by_asset": {
+        "rack1": 30.7,
+        "rack2": 30.7,
+        "deck1": 29.5,
+        "deck2": 29.5,
+        "deck3": 29.5,
+        "deck4": 29.5,
+        "mix": 22.0,
+        "cold": 13.5,
+        "proof": 10.0,
+        "wash": 0.0,
+        "charge": 0.0
+      }
+    },
+    "smart": {
+      "hour": "2026-12-01 04:00",
+      "kw_by_asset": {
+        "mix": 22.0,
+        "cold": 18.8,
+        "rack2": 18.7,
+        "deck1": 18.0,
+        "deck3": 18.0,
+        "rack1": 18.0,
+        "deck2": 17.5,
+        "deck4": 17.5,
+        "proof": 10.0,
+        "wash": 0.0,
+        "charge": 0.0
+      }
+    }
+  }
+}

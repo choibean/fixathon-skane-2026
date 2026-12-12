@@ -1,0 +1,177 @@
+{
+ "id": "food",
+ "name": "Food processing + cold storage (1 shift, cold 24/7)",
+ "production_days": "weekdays",
+ "assets": [
+  {
+   "id": "freezer",
+   "name": "Freezer store",
+   "model": "cold_store",
+   "class": "storable",
+   "always_on": true,
+   "params": {
+    "rated_kw": 120,
+    "ua_kw_per_k": 4.0,
+    "heat_cap": 300
+   },
+   "baseline": {
+    "defrost_at": [
+     "04:00",
+     "10:00",
+     "16:00",
+     "22:00"
+    ]
+   },
+   "smart": {
+    "defrost_at": [
+     "00:30",
+     "03:00",
+     "17:00",
+     "21:00"
+    ]
+   },
+   "_lesson": "Coasting the freezer 09-12 caused a 120 kW rebound at noon. With hourly billing, keep defrost out of production hours instead."
+  },
+  {
+   "id": "chill",
+   "name": "Chill room",
+   "model": "cold_store",
+   "class": "storable",
+   "always_on": true,
+   "params": {
+    "rated_kw": 45,
+    "t_set": 2,
+    "t_amb": 12,
+    "ua_kw_per_k": 5.0,
+    "heat_cap": 150,
+    "cop": 3.0,
+    "defrost_at": []
+   },
+   "baseline": {},
+   "smart": {}
+  },
+  {
+   "id": "cook1",
+   "name": "Cooker / kettle 1",
+   "model": "oven",
+   "class": "shiftable",
+   "params": {
+    "rated_kw": 60,
+    "t_set": 100,
+    "heat_cap": 10
+   },
+   "baseline": {
+    "on": "06:00",
+    "off": "14:00"
+   },
+   "smart": {
+    "on": "05:00",
+    "off": "14:00"
+   }
+  },
+  {
+   "id": "cook2",
+   "name": "Cooker / kettle 2",
+   "model": "oven",
+   "class": "shiftable",
+   "params": {
+    "rated_kw": 60,
+    "t_set": 100,
+    "heat_cap": 10
+   },
+   "baseline": {
+    "on": "06:00",
+    "off": "14:00"
+   },
+   "smart": {
+    "on": "05:45",
+    "off": "14:00"
+   }
+  },
+  {
+   "id": "blast",
+   "name": "Blast chiller",
+   "model": "chiller",
+   "class": "fixed",
+   "params": {
+    "rated_kw": 60
+   },
+   "baseline": {
+    "on": "08:00",
+    "off": "15:00"
+   },
+   "smart": {
+    "on": "08:00",
+    "off": "15:00"
+   }
+  },
+  {
+   "id": "pack",
+   "name": "Packing line",
+   "model": "flat",
+   "class": "fixed",
+   "params": {
+    "kw_val": 25
+   },
+   "baseline": {
+    "on": "07:00",
+    "off": "15:00"
+   },
+   "smart": {
+    "on": "07:00",
+    "off": "15:00"
+   }
+  },
+  {
+   "id": "comp",
+   "name": "Compressor",
+   "model": "compressor",
+   "class": "storable",
+   "params": {
+    "rated_kw": 22
+   },
+   "baseline": {
+    "on": "06:00",
+    "off": "15:00"
+   },
+   "smart": {
+    "on": "06:00",
+    "off": "15:00"
+   }
+  },
+  {
+   "id": "cip",
+   "name": "Cleaning (CIP) hot water",
+   "model": "flat",
+   "class": "shiftable",
+   "params": {
+    "kw_val": 40
+   },
+   "baseline": {
+    "on": "15:00",
+    "off": "18:00"
+   },
+   "smart": {
+    "on": "21:00",
+    "off": "24:00"
+   }
+  },
+  {
+   "id": "light",
+   "name": "Lighting + office",
+   "model": "flat",
+   "class": "fixed",
+   "params": {
+    "kw_val": 10
+   },
+   "baseline": {
+    "on": "06:00",
+    "off": "16:00"
+   },
+   "smart": {
+    "on": "06:00",
+    "off": "16:00"
+   }
+  }
+ ]
+}

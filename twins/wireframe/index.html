@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Peak twin – wireframe</title>
+<!-- Wireframe only: layout + data wiring. Reads ../out/engine/demo.js (written by twins/engine.py). Open the file directly. -->
+<style>
+  body { font: 14px/1.4 system-ui, sans-serif; margin: 0; background: #f4f4f4; color: #222; }
+  header, section { background: #fff; border: 1px dashed #999; margin: 12px; padding: 12px; }
+  h1 { font-size: 18px; margin: 0 0 8px; } h2 { font-size: 13px; text-transform: uppercase; color: #666; margin: 0 0 8px; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .kpi { flex: 1; min-width: 150px; border: 1px solid #bbb; padding: 10px; }
+  .kpi b { display: block; font-size: 22px; }
+  .tag { display: inline-block; border: 1px solid #888; padding: 0 6px; border-radius: 9px; font-size: 11px; }
+  table { border-collapse: collapse; width: 100%; } td, th { border-bottom: 1px solid #ddd; padding: 4px 6px; text-align: left; }
+  td.n, th.n { text-align: right; }
+  svg { width: 100%; height: 260px; border: 1px solid #ccc; background: #fafafa; }
+  select, button { font: inherit; padding: 4px 8px; }
+  .note { color: #777; font-size: 12px; }
+  .bar { height: 12px; background: #999; display: inline-block; vertical-align: middle; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Peak twin <span class="note">wireframe · data from twins/config → twins/engine.py</span></h1>
+  <div class="row">
+    <label>Facility <select id="site"></select></label>
+    <label>Tariff <select id="tariff"></select></label>
+    <label><input type="checkbox" id="showSmart" checked> show smart plan</label>
+  </div>
+</header>
+
+<section>
+  <h2>[A] Savings summary</h2>
+  <div class="row" id="kpis"></div>
+</section>
+
+<section>
+  <h2>[B] Site load – worst day (<span id="day"></span>), 15-min kW</h2>
+  <svg id="chart" viewBox="0 0 960 260" preserveAspectRatio="none"></svg>
+  <div class="note">solid = today · dashed = smart plan · dotted = spot price (scaled) · shaded = 07–21 power-fee window</div>
+</section>
+
+<section class="row" style="border:none;background:none;padding:0;margin:0 12px">
+  <div style="flex:1;min-width:320px;background:#fff;border:1px dashed #999;padding:12px">
+    <h2>[C] Who causes the peak (worst hour)</h2>
+    <div id="peak"></div>
+  </div>
+  <div style="flex:1;min-width:320px;background:#fff;border:1px dashed #999;padding:12px">
+    <h2>[D] Operator plan for tomorrow</h2>
+    <ol id="plan"></ol>
+    <div class="note">Generated from asset schedules that differ between baseline and smart.</div>
+  </div>
+</section>
+
+<section>
+  <h2>[E] Asset registry (edit in twins/config/sites/&lt;site&gt;.json)</h2>
+  <table id="assets"></table>
+</section>
+
+<script src="../out/engine/demo.js"></script>
+<script>
+const D = window.DEMO || [];
+const $ = id => document.getElementById(id);
+const fmt = n => Math.round(n).toLocaleString('sv-SE');
+D.forEach((s, i) => $('site').add(new Option(s.name, i)));
+function tariffs() { const s = D[$('site').value]; $('tariff').innerHTML = ''; Object.entries(s.tariffs).forEach(([k, t]) => $('tariff').add(new Option(t.name, k))); }
+function sum(obj, i) { return Object.values(obj).reduce((a, arr) => a + arr[i], 0); }
+
+function render() {
+  const s = D[$('site').value], t = s.tariffs[$('tariff').value], smartOn = $('showSmart').checked;
+  $('day').textContent = s.day;
+  $('kpis').innerHTML = [
+    ['Worst hour today', fmt(t.baseline.month_peak_kw) + ' kW'],
+    ['Worst hour, smart plan', fmt(t.smart.month_peak_kw) + ' kW'],
+    ['Peak cut', fmt(t.peak_cut_kw) + ' kW'],
+    ['Saved peak fees / month', fmt(t.saved_peak_fees_sek_month) + ' SEK'],
+    ['Per year (x12, indicative)', fmt(t.saved_peak_fees_sek_month * 12) + ' SEK'],
+    ['Spot cost change (period)', fmt(t.saved_spot_sek_period) + ' SEK saved'],
+  ].map(([l, v]) => `<div class="kpi">${l}<b>${v}</b></div>`).join('');
+
+  // chart
+  const n = s.times.length, base = s.times.map((_, i) => sum(s.baseline, i)), smart = s.times.map((_, i) => sum(s.smart, i));
+  const max = Math.max(...base, ...smart) * 1.1, W = 960, H = 260;
+  const x = i => i / (n - 1) * W, y = v => H - v / max * H;
+  const line = (arr, dash) => `<polyline fill="none" stroke="#333" stroke-width="2" ${dash ? `stroke-dasharray="${dash}"` : ''} points="${arr.map((v, i) => x(i) + ',' + y(v)).join(' ')}"/>`;
+  const pmax = Math.max(...s.price_sek_kwh);
+  const price = `<polyline fill="none" stroke="#999" stroke-dasharray="2 3" points="${s.price_sek_kwh.map((v, i) => x(i) + ',' + (H - v / pmax * H * 0.5)).join(' ')}"/>`;
+  const win = `<rect x="${x(28)}" width="${x(84) - x(28)}" y="0" height="${H}" fill="#e8e8e8"/>`;
+  const ticks = [0, 16, 32, 48, 64, 80].map(i => `<text x="${x(i) + 2}" y="${H - 4}" font-size="11" fill="#666">${s.times[i]}</text>`).join('');
+  $('chart').innerHTML = win + price + line(base) + (smartOn ? line(smart, '6 4') : '') + ticks +
+    `<text x="4" y="14" font-size="11" fill="#666">${fmt(max)} kW</text>`;
+
+  // peak attribution
+  const pk = s.peak_hour.baseline.kw_by_asset, top = Math.max(...Object.values(pk));
+  const names = Object.fromEntries(s.assets.map(a => [a.id, a]));
+  $('peak').innerHTML = `<div class="note">${s.peak_hour.baseline.hour}</div><table>` + Object.entries(pk).filter(([, v]) => v > 0).map(([id, v]) =>
+    `<tr><td>${names[id].name} <span class="tag">${names[id].class}</span></td><td class="n">${v} kW</td><td><span class="bar" style="width:${v / top * 120}px"></span></td></tr>`).join('') + '</table>';
+
+  // operator plan: first quarter each asset turns on, baseline vs smart
+  const firstOn = arr => { const i = arr.findIndex(v => v > 0.5); return i < 0 ? null : s.times[i]; };
+  const plan = s.assets.map(a => ({ a, b: firstOn(s.baseline[a.id]), m: firstOn(s.smart[a.id]) })).filter(p => p.b !== p.m);
+  $('plan').innerHTML = plan.length ? plan.map(p => `<li>${p.a.name}: start <b>${p.m ?? 'off'}</b> instead of ${p.b ?? 'off'}</li>`).join('') : '<li>No changes</li>';
+
+  // registry
+  $('assets').innerHTML = '<tr><th>Asset</th><th>Model</th><th>Class</th><th class="n">kWh today</th><th class="n">kWh smart</th></tr>' +
+    s.assets.map(a => `<tr><td>${a.name}</td><td>${a.model}</td><td><span class="tag">${a.class}</span></td><td class="n">${fmt(s.baseline[a.id].reduce((x, y) => x + y, 0) / 4)}</td><td class="n">${fmt(s.smart[a.id].reduce((x, y) => x + y, 0) / 4)}</td></tr>`).join('');
+}
+$('site').onchange = () => { tariffs(); render(); };
+$('tariff').onchange = render; $('showSmart').onchange = render;
+if (D.length) { tariffs(); render(); } else document.body.insertAdjacentHTML('afterbegin', '<p>No data: run python3 twins/engine.py</p>');
+</script>
+</body>
+</html>

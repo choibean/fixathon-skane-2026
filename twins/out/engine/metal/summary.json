@@ -1,0 +1,165 @@
+{
+  "site": "metal",
+  "name": "Metalworking + induction foundry (2 shifts)",
+  "zone": "SE4",
+  "period": [
+    "2026-12-01",
+    "2026-12-11"
+  ],
+  "assets": [
+    {
+      "id": "furnace",
+      "name": "Induction furnace",
+      "model": "induction_furnace",
+      "class": "shiftable"
+    },
+    {
+      "id": "cnc1",
+      "name": "CNC 1",
+      "model": "cnc",
+      "class": "fixed"
+    },
+    {
+      "id": "cnc2",
+      "name": "CNC 2",
+      "model": "cnc",
+      "class": "fixed"
+    },
+    {
+      "id": "cnc3",
+      "name": "CNC 3",
+      "model": "cnc",
+      "class": "fixed"
+    },
+    {
+      "id": "cnc4",
+      "name": "CNC 4",
+      "model": "cnc",
+      "class": "fixed"
+    },
+    {
+      "id": "comp1",
+      "name": "Compressor 1",
+      "model": "compressor",
+      "class": "storable"
+    },
+    {
+      "id": "comp2",
+      "name": "Compressor 2",
+      "model": "compressor",
+      "class": "storable"
+    },
+    {
+      "id": "paint",
+      "name": "Paint curing oven",
+      "model": "oven",
+      "class": "shiftable"
+    },
+    {
+      "id": "weld",
+      "name": "Welding stations",
+      "model": "flat",
+      "class": "fixed"
+    },
+    {
+      "id": "vent",
+      "name": "Ventilation + fume extraction",
+      "model": "fans",
+      "class": "interruptible"
+    },
+    {
+      "id": "light",
+      "name": "Lighting + office",
+      "model": "flat",
+      "class": "fixed"
+    }
+  ],
+  "tariffs": {
+    "kraftringen": {
+      "name": "Kraftringen 2026",
+      "baseline": {
+        "kwh": 34673,
+        "month_peak_kw": 485.8,
+        "window_peak_kw": 484.9,
+        "subscribed_kw": null,
+        "peak_fees_sek_month": 82537,
+        "overuse_sek": 0,
+        "spot_sek_period": 105320,
+        "grid_energy_sek_period": 7693
+      },
+      "smart": {
+        "kwh": 34588,
+        "month_peak_kw": 449.0,
+        "window_peak_kw": 448.7,
+        "subscribed_kw": null,
+        "peak_fees_sek_month": 76310,
+        "overuse_sek": 0,
+        "spot_sek_period": 102299,
+        "grid_energy_sek_period": 7536
+      },
+      "peak_cut_kw": 36.8,
+      "saved_peak_fees_sek_month": 6227,
+      "saved_spot_sek_period": 3021
+    },
+    "oresundskraft": {
+      "name": "Öresundskraft 2026",
+      "baseline": {
+        "kwh": 34673,
+        "month_peak_kw": 485.8,
+        "window_peak_kw": 484.9,
+        "subscribed_kw": 388.6,
+        "peak_fees_sek_month": 46787,
+        "overuse_sek": 15599,
+        "spot_sek_period": 105320,
+        "grid_energy_sek_period": 2427
+      },
+      "smart": {
+        "kwh": 34588,
+        "month_peak_kw": 449.0,
+        "window_peak_kw": 448.7,
+        "subscribed_kw": 388.6,
+        "peak_fees_sek_month": 40876,
+        "overuse_sek": 9688,
+        "spot_sek_period": 102299,
+        "grid_energy_sek_period": 2421
+      },
+      "peak_cut_kw": 36.8,
+      "saved_peak_fees_sek_month": 5911,
+      "saved_spot_sek_period": 3021
+    }
+  },
+  "peak_hour": {
+    "baseline": {
+      "hour": "2026-12-10 12:00",
+      "kw_by_asset": {
+        "furnace": 300.0,
+        "weld": 35.0,
+        "vent": 30.0,
+        "comp2": 27.5,
+        "comp1": 27.1,
+        "paint": 14.7,
+        "light": 12.0,
+        "cnc4": 10.6,
+        "cnc3": 10.1,
+        "cnc2": 9.7,
+        "cnc1": 9.2
+      }
+    },
+    "smart": {
+      "hour": "2026-12-11 20:00",
+      "kw_by_asset": {
+        "furnace": 300.0,
+        "vent": 30.0,
+        "comp2": 28.4,
+        "comp1": 27.1,
+        "paint": 13.3,
+        "light": 12.0,
+        "cnc2": 10.0,
+        "cnc3": 9.7,
+        "cnc4": 9.6,
+        "cnc1": 9.0,
+        "weld": 0.0
+      }
+    }
+  }
+}

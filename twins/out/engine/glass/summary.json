@@ -1,0 +1,133 @@
+{
+  "site": "glass",
+  "name": "Glassworks (furnace 24/7, studio 06-22)",
+  "zone": "SE4",
+  "period": [
+    "2026-12-01",
+    "2026-12-11"
+  ],
+  "assets": [
+    {
+      "id": "furnace",
+      "name": "Electric melting furnace",
+      "model": "flat",
+      "class": "fixed"
+    },
+    {
+      "id": "lehr",
+      "name": "Annealing lehrs",
+      "model": "oven",
+      "class": "shiftable"
+    },
+    {
+      "id": "glory",
+      "name": "Glory holes / reheating",
+      "model": "oven",
+      "class": "shiftable"
+    },
+    {
+      "id": "comp",
+      "name": "Compressor",
+      "model": "compressor",
+      "class": "storable"
+    },
+    {
+      "id": "grind",
+      "name": "Cutting + grinding",
+      "model": "cnc",
+      "class": "fixed"
+    },
+    {
+      "id": "vent",
+      "name": "Ventilation",
+      "model": "fans",
+      "class": "interruptible"
+    },
+    {
+      "id": "hotw",
+      "name": "Hot water",
+      "model": "flat",
+      "class": "shiftable"
+    }
+  ],
+  "tariffs": {
+    "kraftringen": {
+      "name": "Kraftringen 2026",
+      "baseline": {
+        "kwh": 127073,
+        "month_peak_kw": 584.4,
+        "window_peak_kw": 583.9,
+        "subscribed_kw": null,
+        "peak_fees_sek_month": 99314,
+        "overuse_sek": 0,
+        "spot_sek_period": 356268,
+        "grid_energy_sek_period": 26709
+      },
+      "smart": {
+        "kwh": 126708,
+        "month_peak_kw": 560.1,
+        "window_peak_kw": 552.1,
+        "subscribed_kw": null,
+        "peak_fees_sek_month": 94732,
+        "overuse_sek": 0,
+        "spot_sek_period": 350284,
+        "grid_energy_sek_period": 26384
+      },
+      "peak_cut_kw": 24.3,
+      "saved_peak_fees_sek_month": 4582,
+      "saved_spot_sek_period": 5984
+    },
+    "oresundskraft": {
+      "name": "Öresundskraft 2026",
+      "baseline": {
+        "kwh": 127073,
+        "month_peak_kw": 584.4,
+        "window_peak_kw": 583.9,
+        "subscribed_kw": 467.5,
+        "peak_fees_sek_month": 56273,
+        "overuse_sek": 18754,
+        "spot_sek_period": 356268,
+        "grid_energy_sek_period": 8895
+      },
+      "smart": {
+        "kwh": 126708,
+        "month_peak_kw": 560.1,
+        "window_peak_kw": 552.1,
+        "subscribed_kw": 467.5,
+        "peak_fees_sek_month": 52374,
+        "overuse_sek": 14856,
+        "spot_sek_period": 350284,
+        "grid_energy_sek_period": 8870
+      },
+      "peak_cut_kw": 24.3,
+      "saved_peak_fees_sek_month": 3899,
+      "saved_spot_sek_period": 5984
+    }
+  },
+  "peak_hour": {
+    "baseline": {
+      "hour": "2026-12-06 09:00",
+      "kw_by_asset": {
+        "furnace": 350.0,
+        "glory": 70.0,
+        "lehr": 60.0,
+        "vent": 40.0,
+        "grind": 27.1,
+        "comp": 22.3,
+        "hotw": 15.0
+      }
+    },
+    "smart": {
+      "hour": "2026-12-02 06:00",
+      "kw_by_asset": {
+        "furnace": 350.0,
+        "glory": 70.0,
+        "lehr": 60.0,
+        "comp": 28.1,
+        "grind": 27.9,
+        "vent": 24.1,
+        "hotw": 0.0
+      }
+    }
+  }
+}

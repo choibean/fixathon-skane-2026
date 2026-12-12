@@ -1,0 +1,274 @@
+{
+ "id": "plastics",
+ "name": "Plastics, injection moulding (2 shifts)",
+ "production_days": "weekdays",
+ "_note": "Each asset: model (see twins/assets.py), flexibility class, params, and a baseline + smart schedule. Times HH:MM.",
+ "assets": [
+  {
+   "id": "imm1",
+   "name": "Injection moulder 1",
+   "model": "injection_moulder",
+   "class": "shiftable",
+   "params": {
+    "heater_kw": 18,
+    "drive_kw": 12
+   },
+   "baseline": {
+    "on": "06:00",
+    "off": "22:00"
+   },
+   "smart": {
+    "on": "04:30",
+    "off": "22:00"
+   }
+  },
+  {
+   "id": "imm2",
+   "name": "Injection moulder 2",
+   "model": "injection_moulder",
+   "class": "shiftable",
+   "params": {
+    "heater_kw": 18,
+    "drive_kw": 12
+   },
+   "baseline": {
+    "on": "06:00",
+    "off": "22:00"
+   },
+   "smart": {
+    "on": "04:45",
+    "off": "22:00"
+   }
+  },
+  {
+   "id": "imm3",
+   "name": "Injection moulder 3",
+   "model": "injection_moulder",
+   "class": "shiftable",
+   "params": {
+    "heater_kw": 18,
+    "drive_kw": 12
+   },
+   "baseline": {
+    "on": "06:00",
+    "off": "22:00"
+   },
+   "smart": {
+    "on": "05:00",
+    "off": "22:00"
+   }
+  },
+  {
+   "id": "imm4",
+   "name": "Injection moulder 4",
+   "model": "injection_moulder",
+   "class": "shiftable",
+   "params": {
+    "heater_kw": 18,
+    "drive_kw": 12
+   },
+   "baseline": {
+    "on": "06:00",
+    "off": "22:00"
+   },
+   "smart": {
+    "on": "05:15",
+    "off": "22:00"
+   }
+  },
+  {
+   "id": "imm5",
+   "name": "Injection moulder 5",
+   "model": "injection_moulder",
+   "class": "shiftable",
+   "params": {
+    "heater_kw": 22,
+    "drive_kw": 16
+   },
+   "baseline": {
+    "on": "06:00",
+    "off": "22:00"
+   },
+   "smart": {
+    "on": "05:30",
+    "off": "22:00"
+   }
+  },
+  {
+   "id": "imm6",
+   "name": "Injection moulder 6",
+   "model": "injection_moulder",
+   "class": "shiftable",
+   "params": {
+    "heater_kw": 22,
+    "drive_kw": 16
+   },
+   "baseline": {
+    "on": "06:00",
+    "off": "22:00"
+   },
+   "smart": {
+    "on": "05:45",
+    "off": "22:00"
+   }
+  },
+  {
+   "id": "comp1",
+   "name": "Compressor 1",
+   "model": "compressor",
+   "class": "storable",
+   "params": {
+    "rated_kw": 22
+   },
+   "baseline": {
+    "on": "06:00",
+    "off": "22:00"
+   },
+   "smart": {
+    "on": "05:30",
+    "off": "22:00"
+   }
+  },
+  {
+   "id": "comp2",
+   "name": "Compressor 2",
+   "model": "compressor",
+   "class": "storable",
+   "params": {
+    "rated_kw": 22
+   },
+   "baseline": {
+    "on": "06:00",
+    "off": "22:00"
+   },
+   "smart": {
+    "on": "06:15",
+    "off": "22:00"
+   }
+  },
+  {
+   "id": "chill",
+   "name": "Process chiller",
+   "model": "chiller",
+   "class": "fixed",
+   "params": {
+    "rated_kw": 30
+   },
+   "baseline": {
+    "on": "06:00",
+    "off": "22:00"
+   },
+   "smart": {
+    "on": "06:00",
+    "off": "22:00"
+   }
+  },
+  {
+   "id": "vent",
+   "name": "Ventilation",
+   "model": "fans",
+   "class": "interruptible",
+   "params": {
+    "rated_kw": 16
+   },
+   "baseline": {
+    "on": "06:00",
+    "off": "22:00"
+   },
+   "smart": {
+    "on": "06:00",
+    "off": "22:00"
+   }
+  },
+  {
+   "id": "light",
+   "name": "Lighting + office",
+   "model": "flat",
+   "class": "fixed",
+   "params": {
+    "kw_val": 8
+   },
+   "baseline": {
+    "on": "06:00",
+    "off": "22:00"
+   },
+   "smart": {
+    "on": "06:00",
+    "off": "22:00"
+   }
+  },
+  {
+   "id": "dryer",
+   "name": "Granule dryer",
+   "model": "flat",
+   "class": "shiftable",
+   "params": {
+    "kw_val": 15
+   },
+   "baseline": {
+    "on": "06:00",
+    "off": "16:00"
+   },
+   "smart": {
+    "on": "22:00",
+    "off": "24:00",
+    "also": [
+     "00:00",
+     "08:00"
+    ]
+   }
+  },
+  {
+   "id": "grind",
+   "name": "Regrind granulator",
+   "model": "flat",
+   "class": "shiftable",
+   "params": {
+    "kw_val": 12
+   },
+   "baseline": {
+    "on": "06:00",
+    "off": "09:00"
+   },
+   "smart": {
+    "on": "21:00",
+    "off": "24:00"
+   }
+  },
+  {
+   "id": "hotw",
+   "name": "Hot water tank",
+   "model": "hot_water_tank",
+   "class": "interruptible",
+   "params": {
+    "rated_kw": 18,
+    "liters": 1000
+   },
+   "draw": {
+    "l_per_min": 3,
+    "from": "06:00",
+    "to": "22:00"
+   },
+   "baseline": {
+    "heat_windows": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ]
+   },
+   "smart": {
+    "heat_windows": [
+     [
+      "00:00",
+      "05:30"
+     ],
+     [
+      "08:00",
+      "24:00"
+     ]
+    ]
+   }
+  }
+ ]
+}

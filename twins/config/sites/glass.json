@@ -1,0 +1,12 @@
+{
+  "id": "glass", "name": "Glassworks (furnace 24/7, studio 06-22)", "production_days": "all",
+  "assets": [
+    {"id": "furnace", "name": "Electric melting furnace", "model": "flat", "class": "fixed", "always_on": true, "params": {"kw_val": 350}, "baseline": {"on": "00:00", "off": "24:00"}, "smart": {"on": "00:00", "off": "24:00"}},
+    {"id": "lehr", "name": "Annealing lehrs", "model": "oven", "class": "shiftable", "params": {"rated_kw": 60, "t_set": 500, "heat_cap": 20, "loss_kw_per_k": 0.06}, "baseline": {"on": "06:00", "off": "22:00"}, "smart": {"on": "04:00", "off": "22:00"}},
+    {"id": "glory", "name": "Glory holes / reheating", "model": "oven", "class": "shiftable", "params": {"rated_kw": 70, "t_set": 1000, "heat_cap": 30, "loss_kw_per_k": 0.04}, "baseline": {"on": "06:00", "off": "22:00"}, "smart": {"on": "03:00", "off": "22:00"}},
+    {"id": "comp", "name": "Compressor", "model": "compressor", "class": "storable", "params": {"rated_kw": 30}, "baseline": {"on": "06:00", "off": "22:00"}, "smart": {"on": "06:00", "off": "22:00"}},
+    {"id": "grind", "name": "Cutting + grinding", "model": "cnc", "class": "fixed", "params": {"spindle_kw": 40}, "baseline": {"on": "06:00", "off": "22:00"}, "smart": {"on": "06:00", "off": "22:00"}},
+    {"id": "vent", "name": "Ventilation", "model": "fans", "class": "interruptible", "params": {"rated_kw": 40}, "baseline": {"on": "06:00", "off": "22:00"}, "smart": {"on": "06:00", "off": "22:00", "speed": 0.85}},
+    {"id": "hotw", "name": "Hot water", "model": "flat", "class": "shiftable", "params": {"kw_val": 15}, "baseline": {"on": "07:00", "off": "10:00"}, "smart": {"on": "22:00", "off": "24:00", "also": ["00:00", "01:00"]}}
+  ]
+}

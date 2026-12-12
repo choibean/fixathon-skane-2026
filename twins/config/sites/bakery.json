@@ -1,0 +1,16 @@
+{
+  "id": "bakery", "name": "Industrial bakery (early shift 02-10, 7 days)", "production_days": "all",
+  "assets": [
+    {"id": "deck1", "name": "Deck oven 1", "model": "oven", "class": "shiftable", "params": {"rated_kw": 30}, "baseline": {"on": "02:00", "off": "10:00"}, "smart": {"on": "00:30", "off": "10:00"}},
+    {"id": "deck2", "name": "Deck oven 2", "model": "oven", "class": "shiftable", "params": {"rated_kw": 30}, "baseline": {"on": "02:00", "off": "10:00"}, "smart": {"on": "00:50", "off": "10:00"}},
+    {"id": "deck3", "name": "Deck oven 3", "model": "oven", "class": "shiftable", "params": {"rated_kw": 30}, "baseline": {"on": "02:00", "off": "10:00"}, "smart": {"on": "01:10", "off": "10:00"}},
+    {"id": "deck4", "name": "Deck oven 4", "model": "oven", "class": "shiftable", "params": {"rated_kw": 30}, "baseline": {"on": "02:00", "off": "10:00"}, "smart": {"on": "01:30", "off": "10:00"}},
+    {"id": "rack1", "name": "Rack oven 1", "model": "oven", "class": "shiftable", "params": {"rated_kw": 40}, "baseline": {"on": "02:00", "off": "10:00"}, "smart": {"on": "00:00", "off": "10:00"}},
+    {"id": "rack2", "name": "Rack oven 2", "model": "oven", "class": "shiftable", "params": {"rated_kw": 40}, "baseline": {"on": "02:00", "off": "10:00"}, "smart": {"on": "00:15", "off": "10:00"}},
+    {"id": "proof", "name": "Proofers", "model": "flat", "class": "fixed", "params": {"kw_val": 10}, "baseline": {"on": "01:00", "off": "09:00"}, "smart": {"on": "01:00", "off": "09:00"}},
+    {"id": "mix", "name": "Mixers", "model": "flat", "class": "fixed", "params": {"kw_val": 22}, "baseline": {"on": "02:00", "off": "06:00"}, "smart": {"on": "02:00", "off": "06:00"}},
+    {"id": "cold", "name": "Cold + freezer rooms", "model": "cold_store", "class": "storable", "always_on": true, "params": {"rated_kw": 18}, "baseline": {}, "smart": {"coast": ["02:00", "04:00"]}},
+    {"id": "wash", "name": "Tray wash", "model": "flat", "class": "shiftable", "params": {"kw_val": 18}, "baseline": {"on": "10:00", "off": "13:00"}, "smart": {"on": "21:00", "off": "24:00"}},
+    {"id": "charge", "name": "Delivery van charging", "model": "charger", "class": "shiftable", "params": {"rated_kw": 22, "energy_kwh": 88}, "baseline": {"plug": "10:00"}, "smart": {"plug": "21:00"}}
+  ]
+}

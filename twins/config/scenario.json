@@ -1,0 +1,11 @@
+{
+  "_note": "Run settings. Swap prices file / dates / exchange rate here.",
+  "prices_file": "data/raw/prices/SE-SE4.json",
+  "price_zone": "SE4",
+  "start": "2026-12-01",
+  "end": "2026-12-11",
+  "utc_offset_h": 1,
+  "eur_sek": 11.0,
+  "tariffs": ["kraftringen", "oresundskraft"],
+  "seed": 42
+}

@@ -1,0 +1,149 @@
+{
+  "site": "food",
+  "name": "Food processing + cold storage (1 shift, cold 24/7)",
+  "zone": "SE4",
+  "period": [
+    "2026-12-01",
+    "2026-12-11"
+  ],
+  "assets": [
+    {
+      "id": "freezer",
+      "name": "Freezer store",
+      "model": "cold_store",
+      "class": "storable"
+    },
+    {
+      "id": "chill",
+      "name": "Chill room",
+      "model": "cold_store",
+      "class": "storable"
+    },
+    {
+      "id": "cook1",
+      "name": "Cooker / kettle 1",
+      "model": "oven",
+      "class": "shiftable"
+    },
+    {
+      "id": "cook2",
+      "name": "Cooker / kettle 2",
+      "model": "oven",
+      "class": "shiftable"
+    },
+    {
+      "id": "blast",
+      "name": "Blast chiller",
+      "model": "chiller",
+      "class": "fixed"
+    },
+    {
+      "id": "pack",
+      "name": "Packing line",
+      "model": "flat",
+      "class": "fixed"
+    },
+    {
+      "id": "comp",
+      "name": "Compressor",
+      "model": "compressor",
+      "class": "storable"
+    },
+    {
+      "id": "cip",
+      "name": "Cleaning (CIP) hot water",
+      "model": "flat",
+      "class": "shiftable"
+    },
+    {
+      "id": "light",
+      "name": "Lighting + office",
+      "model": "flat",
+      "class": "fixed"
+    }
+  ],
+  "tariffs": {
+    "kraftringen": {
+      "name": "Kraftringen 2026",
+      "baseline": {
+        "kwh": 28690,
+        "month_peak_kw": 195.5,
+        "window_peak_kw": 195.4,
+        "subscribed_kw": null,
+        "peak_fees_sek_month": 33234,
+        "overuse_sek": 0,
+        "spot_sek_period": 81373,
+        "grid_energy_sek_period": 6077
+      },
+      "smart": {
+        "kwh": 28798,
+        "month_peak_kw": 188.3,
+        "window_peak_kw": 188.2,
+        "subscribed_kw": null,
+        "peak_fees_sek_month": 32005,
+        "overuse_sek": 0,
+        "spot_sek_period": 80213,
+        "grid_energy_sek_period": 6027
+      },
+      "peak_cut_kw": 7.2,
+      "saved_peak_fees_sek_month": 1229,
+      "saved_spot_sek_period": 1160
+    },
+    "oresundskraft": {
+      "name": "Öresundskraft 2026",
+      "baseline": {
+        "kwh": 28690,
+        "month_peak_kw": 195.5,
+        "window_peak_kw": 195.4,
+        "subscribed_kw": 156.4,
+        "peak_fees_sek_month": 18834,
+        "overuse_sek": 6283,
+        "spot_sek_period": 81373,
+        "grid_energy_sek_period": 2008
+      },
+      "smart": {
+        "kwh": 28798,
+        "month_peak_kw": 188.3,
+        "window_peak_kw": 188.2,
+        "subscribed_kw": 156.4,
+        "peak_fees_sek_month": 17671,
+        "overuse_sek": 5120,
+        "spot_sek_period": 80213,
+        "grid_energy_sek_period": 2016
+      },
+      "peak_cut_kw": 7.2,
+      "saved_peak_fees_sek_month": 1163,
+      "saved_spot_sek_period": 1160
+    }
+  },
+  "peak_hour": {
+    "baseline": {
+      "hour": "2026-12-07 08:00",
+      "kw_by_asset": {
+        "freezer": 62.0,
+        "blast": 42.2,
+        "pack": 25.0,
+        "chill": 18.0,
+        "comp": 16.4,
+        "cook1": 11.0,
+        "cook2": 11.0,
+        "light": 10.0,
+        "cip": 0.0
+      }
+    },
+    "smart": {
+      "hour": "2026-12-10 13:00",
+      "kw_by_asset": {
+        "freezer": 62.0,
+        "blast": 42.2,
+        "pack": 25.0,
+        "chill": 15.8,
+        "comp": 15.3,
+        "cook1": 10.0,
+        "light": 10.0,
+        "cook2": 8.0,
+        "cip": 0.0
+      }
+    }
+  }
+}
