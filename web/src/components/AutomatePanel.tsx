@@ -101,12 +101,6 @@ async function post<T>(path: string, body?: unknown): Promise<T> {
   return r.json() as Promise<T>;
 }
 
-// Core niches: total load = a real open meter day of a comparable factory; machine split modelled.
-const SITES = [
-  { id: 'injection_moulding', label: 'Injection moulding · Helsingborg' },
-  { id: 'heat_treatment', label: 'Heat treatment · Malmö' },
-  { id: 'industrial_laundry', label: 'Industrial laundry · Kristianstad' },
-];
 const TARIFFS = [{ id: 'kraftringen', label: 'Kraftringen' }, { id: 'oresundskraft', label: 'Öresundskraft' }, { id: 'kalmar', label: 'Kalmar Energi' }];
 const DATES = Array.from({ length: 11 }, (_, i) => `2026-12-${String(i + 1).padStart(2, '0')}`);
 const kr = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? `${Math.round(v).toLocaleString('sv-SE')} kr` : '—');
@@ -185,7 +179,18 @@ function Stat({ label, value, sub, strong }: { label: string; value: string; sub
 
 // ---------------------------------------------------------------- panel
 export default function AutomatePanel() {
-  const [site, setSite] = useState(() => { const q = new URLSearchParams(window.location.search).get('site'); return SITES.some(s => s.id === q) ? q as string : 'injection_moulding'; });
+  // The plan runs on the companies uploaded in Get started (all data comes from the upload).
+  const [companies, setCompanies] = useState<{ id: string; label: string; tariff: string }[]>();
+  const [site, setSite] = useState<string>(() => new URLSearchParams(window.location.search).get('site') ?? '');
+  useEffect(() => {
+    fetch('/api/onboard/companies').then(r => r.json()).then(({ companies: cs }: { companies: { slug: string; name: string; has_meter: boolean; has_results: boolean; analysed_at?: number; tariff_id?: string }[] }) => {
+      const list = cs.filter(c => c.has_meter && c.has_results).sort((a, b) => (b.analysed_at ?? 0) - (a.analysed_at ?? 0))
+        .map(c => ({ id: `onboard:${c.slug}`, label: c.name, tariff: c.tariff_id ?? 'kraftringen' }));
+      setCompanies(list);
+      const pick = list.find(c => c.id === new URLSearchParams(window.location.search).get('site')) ?? list[0];
+      if (pick) { setTariff(TARIFFS.some(t => t.id === pick.tariff) ? pick.tariff : 'kraftringen'); setSite(pick.id); }
+    }).catch(() => setCompanies([]));
+  }, []);
   const [tariff, setTariff] = useState('kraftringen');
   const [date, setDate] = useState('2026-12-09');
   const [cold, setCold] = useState(false);
@@ -205,7 +210,7 @@ export default function AutomatePanel() {
     } catch (e) { setError(e instanceof Error ? e.message : String(e)); }
     finally { setBusy(false); }
   }
-  useEffect(() => { setHeld({}); setDone({}); void run({}); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [site, tariff, date, cold]);
+  useEffect(() => { if (!site) return; setHeld({}); setDone({}); setResult(undefined); void run({}); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [site, tariff, date, cold]);
   useEffect(() => {
     let alive = true;
     const tick = async () => {
@@ -223,12 +228,20 @@ export default function AutomatePanel() {
 
   function hold(id: string | string[]) { const next = { ...held }; [id].flat().forEach(i => { next[i] = 'hold'; }); setHeld(next); void run(next); }
 
+  if (companies && !companies.length) return (
+    <Card><CardContent className="space-y-3 py-10 text-center">
+      <p className="text-lg font-semibold">Upload your data in Get started first</p>
+      <p className="text-sm text-muted-foreground">Tomorrow's plan runs on your own meter export and machine list.</p>
+      <Button onClick={() => { window.location.hash = 'onboard'; }}>Go to Get started</Button>
+    </CardContent></Card>
+  );
+
   return (
     <div className="space-y-6">
       {/* controls */}
       <Card className="py-4"><CardContent className="flex flex-wrap items-end gap-4">
         <label className="grid gap-1 text-sm">Site
-          <select className={selectCls} value={site} onChange={e => setSite(e.target.value)}>{SITES.map(s => <option key={s.id} value={s.id}>{s.label}</option>)}</select></label>
+          <select className={selectCls} value={site} onChange={e => { const c = companies?.find(x => x.id === e.target.value); if (c && TARIFFS.some(t => t.id === c.tariff)) setTariff(c.tariff); setSite(e.target.value); }}>{(companies ?? []).map(s => <option key={s.id} value={s.id}>{s.label}</option>)}</select></label>
         <label className="grid gap-1 text-sm">Grid company
           <select className={selectCls} value={tariff} onChange={e => setTariff(e.target.value)}>{TARIFFS.map(t => <option key={t.id} value={t.id}>{t.label}</option>)}</select></label>
         <label className="grid gap-1 text-sm">Tomorrow

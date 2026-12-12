@@ -136,7 +136,7 @@ def extras(site_id: str = "plastics_factory", tariff_id: str = "kraftringen", da
         return {"hours": list(out["billed_hours"]), "reason": out.get("reason", "")}
 
     return {"value": _guard(value), "outlook": _guard(outlook), "billed_hours": _guard(billed),
-            "ladder": {"levels": [{"level": n, "label": l} for n, l in LADDER], "site_level": 3 if ":" not in site_id else 0},
+            "ladder": {"levels": [{"level": n, "label": l} for n, l in LADDER], "site_level": 3 if (":" not in site_id or site_id.startswith("onboard:")) else 0},
             "record_available": _guard(lambda: (__import__("engine.automation.record", fromlist=["x"]), {})[1])["available"]}
 
 

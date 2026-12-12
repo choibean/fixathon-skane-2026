@@ -91,6 +91,9 @@ def _year_from_days(weekday: np.ndarray, weekend: np.ndarray, year: int = TEMPLA
 def _real_frame(site_ref: str) -> pd.DataFrame:
     from .meter_data import get_source
     source, sid = site_ref.split(":", 1)
+    if source == "onboard":   # a company uploaded in Get started
+        from .onboard import meter_frame
+        return meter_frame(sid)
     return get_source(source).load(sid)
 
 
@@ -144,7 +147,7 @@ def load_site_year(site_ref: str, year: int | None = None, tariff_id: str | None
         raise ValueError(f"No meter data for {site_ref} in {year}")
     return {"kind": "real", "name": site_ref, "hourly": h, "after": None, "template": None,
             "source": "real meter data (" + {"kit": "KIT 50 plants, Germany", "sintef": "SINTEF, Norway", "cossmic": "CoSSMic, Germany",
-                                              "mtu": "MTU, Ireland"}.get(site_ref.split(":", 1)[0], "open data")
+                                              "mtu": "MTU, Ireland", "onboard": "your uploaded meter"}.get(site_ref.split(":", 1)[0], "open data")
                       + "), billed with Swedish 2026 tariffs"}
 
 

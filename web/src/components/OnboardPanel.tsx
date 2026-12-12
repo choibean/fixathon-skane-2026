@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { FullValue, type Extras } from '@/components/Extras';
 import { keyTasks, type Action } from '@/components/AutomatePanel';
+import SavingsSummary from '@/components/SavingsSummary';
 
 type Machine = { name: string; rated_kw: number | string; type: string; priority: number; critical: boolean; earliest_start?: string; usual_start?: string; latest_finish?: string; run_hours?: number | string; max_shift_minutes?: number | string };
 type Bill = { tariff_id: string; contract: string; subscribed_kw?: number | null; peak_kw?: number | null; kwh?: number | null; power_fee_sek?: number | null; total_sek?: number | null; monthly_bill_sek?: number | null; period?: string[] };
@@ -262,7 +263,8 @@ export default function OnboardPanel() {
 
       {res && (
         <div className="space-y-6">
-          <h2 className="text-2xl font-semibold">{res.company}: what we found</h2>
+          <SavingsSummary res={res} />
+          <h2 className="pt-4 text-xl font-semibold text-muted-foreground">Details</h2>
           {Object.keys(res.errors ?? {}).length > 0 && <p className="text-xs text-amber-700 dark:text-amber-400">Not available: {Object.entries(res.errors).map(([k, v]) => `${k} (${String(v).slice(0, 80)})`).join(' · ')}</p>}
           <div className="grid gap-4 md:grid-cols-3">
             <Card><CardHeader><CardTitle>Your meter</CardTitle></CardHeader><CardContent className="text-sm">
@@ -301,6 +303,7 @@ export default function OnboardPanel() {
           </CardContent></Card> : <Card><CardContent className="pt-6 text-sm text-muted-foreground">{res.plan_note ?? 'Add your machines to get the task list and see the machine stack.'}</CardContent></Card>}
 
           {res.value && <FullValue extras={{ value: { available: true, ...res.value } } as unknown as Extras} title="Everything we could offer (incl. estimates)" />}
+          <Button onClick={() => { history.replaceState(null, '', `?site=onboard:${slug}#automate`); window.dispatchEvent(new HashChangeEvent('hashchange')); window.scrollTo(0, 0); }}>Open tomorrow's plan →</Button>
           <Button variant="outline" asChild><a href={`/api/onboard/record/${slug}.csv`} download><Download />Download energy record (CSV)</a></Button>
         </div>
       )}
