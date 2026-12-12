@@ -92,3 +92,49 @@ def pool_figure():
     """Pooled MW / kr across the demo portfolio (pool.py, step 8)."""
     warm_up()
     return _POOL.get("v", {"available": False, "status": "calculating"})
+
+
+# --------------------------------------------------------------------------- extras (each guarded)
+LADDER = [(0, "Meter only"), (1, "Advice"), (2, "Top-3 loads automated"), (3, "Whole site"), (4, "Pooled flex")]
+
+
+def _guard(fn):
+    try:
+        return {"available": True, **service._clean(fn())}
+    except Exception as exc:   # a missing module or data hides that card; never breaks the page
+        return {"available": False, "reason": f"{type(exc).__name__}: {exc}"[:200]}
+
+
+@router.get("/extras")
+def extras(site_id: str = "plastics_factory", tariff_id: str = "kraftringen", date: str = "2026-12-09",
+           cold_morning: bool = False):
+    def value():
+        from . import value as v
+        return v.value_stack(site_id, tariff_id=tariff_id)
+
+    def outlook():
+        from . import weather as w
+        fc = w.demo_forecast(date, cold_morning)
+        out = w.outlook(fc, tariff_id)
+        return {"days": out} if isinstance(out, list) else out
+
+    def billed():
+        from . import timing as t
+        out = t.billed_hours(tariff_id, date)
+        return {"hours": out} if isinstance(out, (list, tuple)) else out
+
+    return {"value": _guard(value), "outlook": _guard(outlook), "billed_hours": _guard(billed),
+            "ladder": {"levels": [{"level": n, "label": l} for n, l in LADDER], "site_level": 3 if ":" not in site_id else 0},
+            "record_available": _guard(lambda: (__import__("engine.automation.record", fromlist=["x"]), {})[1])["available"]}
+
+
+@router.get("/record.csv")
+def record_csv(site_id: str = "plastics_factory"):
+    from fastapi.responses import Response
+    try:
+        from . import record
+        csv = record.to_csv(record.energy_record(site_id))
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail=f"Energy record not available: {type(exc).__name__}") from exc
+    return Response(csv, media_type="text/csv",
+                    headers={"Content-Disposition": f'attachment; filename="energy_record_{site_id}.csv"'})
