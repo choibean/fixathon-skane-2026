@@ -1,0 +1,203 @@
+{
+  "site": "plastics",
+  "name": "Plastics, injection moulding (2 shifts)",
+  "assets": [
+    {
+      "id": "imm1",
+      "name": "Injection moulder 1",
+      "class": "fixed",
+      "kw": 14,
+      "startup_kw": 32,
+      "startup_q": 2,
+      "stagger_min": 60
+    },
+    {
+      "id": "imm2",
+      "name": "Injection moulder 2",
+      "class": "fixed",
+      "kw": 14,
+      "startup_kw": 32,
+      "startup_q": 2,
+      "stagger_min": 60
+    },
+    {
+      "id": "imm3",
+      "name": "Injection moulder 3",
+      "class": "fixed",
+      "kw": 14,
+      "startup_kw": 32,
+      "startup_q": 2,
+      "stagger_min": 60
+    },
+    {
+      "id": "imm4",
+      "name": "Injection moulder 4",
+      "class": "fixed",
+      "kw": 14,
+      "startup_kw": 32,
+      "startup_q": 2,
+      "stagger_min": 60
+    },
+    {
+      "id": "imm5",
+      "name": "Injection moulder 5",
+      "class": "fixed",
+      "kw": 18,
+      "startup_kw": 40,
+      "startup_q": 2,
+      "stagger_min": 60
+    },
+    {
+      "id": "imm6",
+      "name": "Injection moulder 6",
+      "class": "fixed",
+      "kw": 18,
+      "startup_kw": 40,
+      "startup_q": 2,
+      "stagger_min": 60
+    },
+    {
+      "id": "comp1",
+      "name": "Compressor 1",
+      "class": "fixed",
+      "kw": 18,
+      "startup_kw": 30,
+      "startup_q": 1,
+      "stagger_min": 90
+    },
+    {
+      "id": "comp2",
+      "name": "Compressor 2",
+      "class": "fixed",
+      "kw": 18,
+      "startup_kw": 30,
+      "startup_q": 1,
+      "stagger_min": 90
+    },
+    {
+      "id": "chill",
+      "name": "Process chiller",
+      "class": "storable",
+      "kw": 25,
+      "coast_q": 4,
+      "coast_frac": 0.3,
+      "in_shift": true
+    },
+    {
+      "id": "vent",
+      "name": "Ventilation",
+      "class": "fixed",
+      "kw": 16,
+      "startup_kw": 16,
+      "startup_q": 1,
+      "stagger_min": 60
+    },
+    {
+      "id": "light",
+      "name": "Lighting + office",
+      "class": "fixed",
+      "kw": 8,
+      "startup_kw": 8,
+      "startup_q": 1,
+      "stagger_min": 0
+    },
+    {
+      "id": "dryer",
+      "name": "Granule dryer",
+      "class": "shiftable",
+      "kw": 15,
+      "energy_kwh": 150,
+      "block_q": 4
+    },
+    {
+      "id": "hotw",
+      "name": "Hot water",
+      "class": "shiftable",
+      "kw": 20,
+      "energy_kwh": 80,
+      "block_q": 2
+    },
+    {
+      "id": "grind",
+      "name": "Regrind granulator",
+      "class": "shiftable",
+      "kw": 12,
+      "energy_kwh": 36,
+      "block_q": 2,
+      "in_shift": true
+    }
+  ],
+  "tariffs": {
+    "kraftringen": {
+      "baseline": {
+        "kwh": 28918,
+        "month_peak_kw": 288.0,
+        "winter_peak_kw": 224.0,
+        "peak_fees_sek_month": 45120,
+        "energy_sek_window": 87656
+      },
+      "smart": {
+        "kwh": 29440,
+        "month_peak_kw": 204.0,
+        "winter_peak_kw": 192.0,
+        "peak_fees_sek_month": 33960,
+        "energy_sek_window": 86195
+      },
+      "saved_peak_kw": 84.0,
+      "saved_sek_month": 11160,
+      "saved_energy_sek_window": 1461
+    },
+    "oresundskraft": {
+      "baseline": {
+        "kwh": 28918,
+        "month_peak_kw": 288.0,
+        "winter_peak_kw": 224.0,
+        "peak_fees_sek_month": 27734,
+        "energy_sek_window": 87656
+      },
+      "smart": {
+        "kwh": 29440,
+        "month_peak_kw": 204.0,
+        "winter_peak_kw": 192.0,
+        "peak_fees_sek_month": 16371,
+        "energy_sek_window": 86195
+      },
+      "saved_peak_kw": 84.0,
+      "saved_sek_month": 11363,
+      "saved_energy_sek_window": 1461
+    }
+  },
+  "peak_hour_baseline": "2026-12-01 06:00",
+  "peak_assets_baseline_kw": {
+    "imm5": 29.0,
+    "imm6": 29.0,
+    "chill": 25.0,
+    "imm1": 23.0,
+    "imm2": 23.0,
+    "imm3": 23.0,
+    "imm4": 23.0,
+    "comp1": 21.0,
+    "comp2": 21.0,
+    "hotw": 20.0,
+    "vent": 16.0,
+    "dryer": 15.0,
+    "grind": 12.0,
+    "light": 8.0
+  },
+  "peak_hour_smart": "2026-12-01 21:00",
+  "peak_assets_smart_kw": {
+    "chill": 25.0,
+    "imm5": 18.0,
+    "imm6": 18.0,
+    "comp1": 18.0,
+    "comp2": 18.0,
+    "vent": 16.0,
+    "dryer": 15.0,
+    "imm1": 14.0,
+    "imm2": 14.0,
+    "imm3": 14.0,
+    "imm4": 14.0,
+    "grind": 12.0,
+    "light": 8.0
+  }
+}

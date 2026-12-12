@@ -1,0 +1,170 @@
+{
+  "site": "bakery",
+  "name": "Industrial bakery (early shift 02-10)",
+  "assets": [
+    {
+      "id": "deck1",
+      "name": "Deck oven 1",
+      "class": "fixed",
+      "kw": 15,
+      "startup_kw": 30,
+      "startup_q": 3,
+      "stagger_min": 60
+    },
+    {
+      "id": "deck2",
+      "name": "Deck oven 2",
+      "class": "fixed",
+      "kw": 15,
+      "startup_kw": 30,
+      "startup_q": 3,
+      "stagger_min": 60
+    },
+    {
+      "id": "deck3",
+      "name": "Deck oven 3",
+      "class": "fixed",
+      "kw": 15,
+      "startup_kw": 30,
+      "startup_q": 3,
+      "stagger_min": 60
+    },
+    {
+      "id": "deck4",
+      "name": "Deck oven 4",
+      "class": "fixed",
+      "kw": 15,
+      "startup_kw": 30,
+      "startup_q": 3,
+      "stagger_min": 60
+    },
+    {
+      "id": "rack1",
+      "name": "Rack oven 1",
+      "class": "fixed",
+      "kw": 20,
+      "startup_kw": 40,
+      "startup_q": 3,
+      "stagger_min": 60
+    },
+    {
+      "id": "rack2",
+      "name": "Rack oven 2",
+      "class": "fixed",
+      "kw": 20,
+      "startup_kw": 40,
+      "startup_q": 3,
+      "stagger_min": 60
+    },
+    {
+      "id": "proof",
+      "name": "Proofers",
+      "class": "fixed",
+      "kw": 10,
+      "startup_kw": 12,
+      "startup_q": 1,
+      "stagger_min": 30
+    },
+    {
+      "id": "mix",
+      "name": "Mixers",
+      "class": "fixed",
+      "kw": 22,
+      "startup_kw": 30,
+      "startup_q": 1,
+      "stagger_min": 0
+    },
+    {
+      "id": "cold",
+      "name": "Cold + freezer rooms",
+      "class": "storable",
+      "kw": 18,
+      "coast_q": 6,
+      "coast_frac": 0.3,
+      "always": true
+    },
+    {
+      "id": "wash",
+      "name": "Tray wash + hot water",
+      "class": "shiftable",
+      "kw": 18,
+      "energy_kwh": 54,
+      "block_q": 2
+    },
+    {
+      "id": "charge",
+      "name": "Delivery van charging",
+      "class": "shiftable",
+      "kw": 22,
+      "energy_kwh": 88,
+      "block_q": 4,
+      "earliest_h": 10,
+      "latest_h": 24
+    }
+  ],
+  "tariffs": {
+    "kraftringen": {
+      "baseline": {
+        "kwh": 18782,
+        "month_peak_kw": 245.5,
+        "winter_peak_kw": 150.0,
+        "peak_fees_sek_month": 36005,
+        "energy_sek_window": 46553
+      },
+      "smart": {
+        "kwh": 19360,
+        "month_peak_kw": 165.7,
+        "winter_peak_kw": 150.0,
+        "peak_fees_sek_month": 27222,
+        "energy_sek_window": 47167
+      },
+      "saved_peak_kw": 79.8,
+      "saved_sek_month": 8783,
+      "saved_energy_sek_window": -614
+    },
+    "oresundskraft": {
+      "baseline": {
+        "kwh": 18782,
+        "month_peak_kw": 245.5,
+        "winter_peak_kw": 150.0,
+        "peak_fees_sek_month": 23642,
+        "energy_sek_window": 46553
+      },
+      "smart": {
+        "kwh": 19360,
+        "month_peak_kw": 165.7,
+        "winter_peak_kw": 150.0,
+        "peak_fees_sek_month": 13293,
+        "energy_sek_window": 47167
+      },
+      "saved_peak_kw": 79.8,
+      "saved_sek_month": 10349,
+      "saved_energy_sek_window": -614
+    }
+  },
+  "peak_hour_baseline": "2026-12-01 02:00",
+  "peak_assets_baseline_kw": {
+    "rack1": 35.0,
+    "rack2": 35.0,
+    "deck1": 26.2,
+    "deck2": 26.2,
+    "deck3": 26.2,
+    "deck4": 26.2,
+    "mix": 24.0,
+    "cold": 18.0,
+    "wash": 18.0,
+    "proof": 10.5
+  },
+  "peak_hour_smart": "2026-12-01 02:00",
+  "peak_assets_smart_kw": {
+    "rack1": 35.0,
+    "deck3": 26.2,
+    "mix": 24.0,
+    "rack2": 20.0,
+    "deck1": 15.0,
+    "deck2": 15.0,
+    "deck4": 15.0,
+    "proof": 10.0,
+    "cold": 5.4
+  }
+}

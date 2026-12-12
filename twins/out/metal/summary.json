@@ -1,0 +1,217 @@
+{
+  "site": "metal",
+  "name": "Metalworking + induction foundry (2 shifts)",
+  "assets": [
+    {
+      "id": "furnace",
+      "name": "Induction furnace (melts)",
+      "class": "shiftable",
+      "kw": 320,
+      "energy_kwh": 1280,
+      "block_q": 4,
+      "earliest_h": 5,
+      "latest_h": 22
+    },
+    {
+      "id": "cnc1",
+      "name": "CNC machine 1",
+      "class": "fixed",
+      "kw": 12,
+      "startup_kw": 18,
+      "startup_q": 1,
+      "stagger_min": 45
+    },
+    {
+      "id": "cnc2",
+      "name": "CNC machine 2",
+      "class": "fixed",
+      "kw": 12,
+      "startup_kw": 18,
+      "startup_q": 1,
+      "stagger_min": 45
+    },
+    {
+      "id": "cnc3",
+      "name": "CNC machine 3",
+      "class": "fixed",
+      "kw": 12,
+      "startup_kw": 18,
+      "startup_q": 1,
+      "stagger_min": 45
+    },
+    {
+      "id": "cnc4",
+      "name": "CNC machine 4",
+      "class": "fixed",
+      "kw": 12,
+      "startup_kw": 18,
+      "startup_q": 1,
+      "stagger_min": 45
+    },
+    {
+      "id": "cnc5",
+      "name": "CNC machine 5",
+      "class": "fixed",
+      "kw": 12,
+      "startup_kw": 18,
+      "startup_q": 1,
+      "stagger_min": 45
+    },
+    {
+      "id": "cnc6",
+      "name": "CNC machine 6",
+      "class": "fixed",
+      "kw": 12,
+      "startup_kw": 18,
+      "startup_q": 1,
+      "stagger_min": 45
+    },
+    {
+      "id": "cnc7",
+      "name": "CNC machine 7",
+      "class": "fixed",
+      "kw": 12,
+      "startup_kw": 18,
+      "startup_q": 1,
+      "stagger_min": 45
+    },
+    {
+      "id": "cnc8",
+      "name": "CNC machine 8",
+      "class": "fixed",
+      "kw": 12,
+      "startup_kw": 18,
+      "startup_q": 1,
+      "stagger_min": 45
+    },
+    {
+      "id": "comp1",
+      "name": "Compressor 1",
+      "class": "fixed",
+      "kw": 37,
+      "startup_kw": 55,
+      "startup_q": 1,
+      "stagger_min": 90
+    },
+    {
+      "id": "comp2",
+      "name": "Compressor 2",
+      "class": "fixed",
+      "kw": 37,
+      "startup_kw": 55,
+      "startup_q": 1,
+      "stagger_min": 90
+    },
+    {
+      "id": "paint",
+      "name": "Paint curing oven (batches)",
+      "class": "shiftable",
+      "kw": 80,
+      "energy_kwh": 320,
+      "block_q": 8,
+      "in_shift": true
+    },
+    {
+      "id": "weld",
+      "name": "Welding stations",
+      "class": "fixed",
+      "kw": 35,
+      "startup_kw": 35,
+      "startup_q": 1,
+      "stagger_min": 0
+    },
+    {
+      "id": "vent",
+      "name": "Ventilation + fume extraction",
+      "class": "fixed",
+      "kw": 30,
+      "startup_kw": 30,
+      "startup_q": 1,
+      "stagger_min": 60
+    },
+    {
+      "id": "light",
+      "name": "Lighting + office",
+      "class": "fixed",
+      "kw": 12,
+      "startup_kw": 12,
+      "startup_q": 1,
+      "stagger_min": 0
+    }
+  ],
+  "tariffs": {
+    "kraftringen": {
+      "baseline": {
+        "kwh": 52717,
+        "month_peak_kw": 668.0,
+        "winter_peak_kw": 647.0,
+        "peak_fees_sek_month": 112300,
+        "energy_sek_window": 158087
+      },
+      "smart": {
+        "kwh": 53016,
+        "month_peak_kw": 571.5,
+        "winter_peak_kw": 567.0,
+        "peak_fees_sek_month": 96885,
+        "energy_sek_window": 151492
+      },
+      "saved_peak_kw": 96.5,
+      "saved_sek_month": 15415,
+      "saved_energy_sek_window": 6595
+    },
+    "oresundskraft": {
+      "baseline": {
+        "kwh": 52717,
+        "month_peak_kw": 668.0,
+        "winter_peak_kw": 647.0,
+        "peak_fees_sek_month": 64328,
+        "energy_sek_window": 158087
+      },
+      "smart": {
+        "kwh": 53016,
+        "month_peak_kw": 571.5,
+        "winter_peak_kw": 567.0,
+        "peak_fees_sek_month": 48840,
+        "energy_sek_window": 151492
+      },
+      "saved_peak_kw": 96.5,
+      "saved_sek_month": 15488,
+      "saved_energy_sek_window": 6595
+    }
+  },
+  "peak_hour_baseline": "2026-12-01 06:00",
+  "peak_assets_baseline_kw": {
+    "furnace": 320.0,
+    "paint": 80.0,
+    "comp1": 41.5,
+    "comp2": 41.5,
+    "weld": 35.0,
+    "vent": 30.0,
+    "cnc1": 13.5,
+    "cnc2": 13.5,
+    "cnc3": 13.5,
+    "cnc4": 13.5,
+    "cnc5": 13.5,
+    "cnc6": 13.5,
+    "cnc7": 13.5,
+    "cnc8": 13.5,
+    "light": 12.0
+  },
+  "peak_hour_smart": "2026-12-01 06:00",
+  "peak_assets_smart_kw": {
+    "furnace": 320.0,
+    "comp1": 41.5,
+    "comp2": 37.0,
+    "weld": 35.0,
+    "vent": 30.0,
+    "cnc1": 12.0,
+    "cnc2": 12.0,
+    "cnc3": 12.0,
+    "cnc4": 12.0,
+    "cnc5": 12.0,
+    "cnc6": 12.0,
+    "cnc7": 12.0,
+    "cnc8": 12.0,
+    "light": 12.0
+  }
+}

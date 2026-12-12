@@ -1,0 +1,62 @@
+[
+  {
+    "site": "plastics",
+    "name": "Plastics, injection moulding (2 shifts)",
+    "baseline_peak_kw": 288.0,
+    "smart_peak_kw": 204.0,
+    "peak_cut_kw": 84.0,
+    "saved_sek_month_kraftringen": 11160,
+    "saved_sek_month_oresundskraft": 11363,
+    "energy_saved_sek_window": 1461,
+    "kwh_base": 28918,
+    "kwh_smart": 29440
+  },
+  {
+    "site": "metal",
+    "name": "Metalworking + induction foundry (2 shifts)",
+    "baseline_peak_kw": 668.0,
+    "smart_peak_kw": 571.5,
+    "peak_cut_kw": 96.5,
+    "saved_sek_month_kraftringen": 15415,
+    "saved_sek_month_oresundskraft": 15488,
+    "energy_saved_sek_window": 6595,
+    "kwh_base": 52717,
+    "kwh_smart": 53016
+  },
+  {
+    "site": "food",
+    "name": "Food processing + cold storage (1 shift, cold 24/7)",
+    "baseline_peak_kw": 465.2,
+    "smart_peak_kw": 362.0,
+    "peak_cut_kw": 103.2,
+    "saved_sek_month_kraftringen": 15558,
+    "saved_sek_month_oresundskraft": 15754,
+    "energy_saved_sek_window": 2385,
+    "kwh_base": 61796,
+    "kwh_smart": 62292
+  },
+  {
+    "site": "bakery",
+    "name": "Industrial bakery (early shift 02-10)",
+    "baseline_peak_kw": 245.5,
+    "smart_peak_kw": 165.7,
+    "peak_cut_kw": 79.8,
+    "saved_sek_month_kraftringen": 8783,
+    "saved_sek_month_oresundskraft": 10349,
+    "energy_saved_sek_window": -614,
+    "kwh_base": 18782,
+    "kwh_smart": 19360
+  },
+  {
+    "site": "glass",
+    "name": "Glassworks (furnace 24/7, studio 06-22)",
+    "baseline_peak_kw": 631.2,
+    "smart_peak_kw": 590.0,
+    "peak_cut_kw": 41.2,
+    "saved_sek_month_kraftringen": 5438,
+    "saved_sek_month_oresundskraft": 6620,
+    "energy_saved_sek_window": -662,
+    "kwh_base": 135424,
+    "kwh_smart": 136001
+  }
+]

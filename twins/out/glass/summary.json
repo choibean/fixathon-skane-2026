@@ -1,0 +1,128 @@
+{
+  "site": "glass",
+  "name": "Glassworks (furnace 24/7, studio 06-22)",
+  "assets": [
+    {
+      "id": "furnace",
+      "name": "Electric melting furnace",
+      "class": "fixed",
+      "kw": 350,
+      "startup_kw": 350,
+      "startup_q": 1,
+      "stagger_min": 0,
+      "always": true
+    },
+    {
+      "id": "lehr",
+      "name": "Annealing lehrs",
+      "class": "fixed",
+      "kw": 60,
+      "startup_kw": 80,
+      "startup_q": 2,
+      "stagger_min": 60
+    },
+    {
+      "id": "glory",
+      "name": "Glory holes / reheating",
+      "class": "fixed",
+      "kw": 70,
+      "startup_kw": 90,
+      "startup_q": 2,
+      "stagger_min": 60
+    },
+    {
+      "id": "comp",
+      "name": "Compressor",
+      "class": "fixed",
+      "kw": 30,
+      "startup_kw": 45,
+      "startup_q": 1,
+      "stagger_min": 60
+    },
+    {
+      "id": "grind",
+      "name": "Cutting + grinding",
+      "class": "fixed",
+      "kw": 40,
+      "startup_kw": 50,
+      "startup_q": 1,
+      "stagger_min": 30
+    },
+    {
+      "id": "vent",
+      "name": "Ventilation",
+      "class": "storable",
+      "kw": 40,
+      "coast_q": 4,
+      "coast_frac": 0.5,
+      "in_shift": true
+    },
+    {
+      "id": "hotw",
+      "name": "Hot water",
+      "class": "shiftable",
+      "kw": 15,
+      "energy_kwh": 45,
+      "block_q": 2
+    }
+  ],
+  "tariffs": {
+    "kraftringen": {
+      "baseline": {
+        "kwh": 135424,
+        "month_peak_kw": 631.2,
+        "winter_peak_kw": 605.0,
+        "peak_fees_sek_month": 105738,
+        "energy_sek_window": 381469
+      },
+      "smart": {
+        "kwh": 136001,
+        "month_peak_kw": 590.0,
+        "winter_peak_kw": 590.0,
+        "peak_fees_sek_month": 100300,
+        "energy_sek_window": 382131
+      },
+      "saved_peak_kw": 41.2,
+      "saved_sek_month": 5438,
+      "saved_energy_sek_window": -662
+    },
+    "oresundskraft": {
+      "baseline": {
+        "kwh": 135424,
+        "month_peak_kw": 631.2,
+        "winter_peak_kw": 605.0,
+        "peak_fees_sek_month": 60789,
+        "energy_sek_window": 381469
+      },
+      "smart": {
+        "kwh": 136001,
+        "month_peak_kw": 590.0,
+        "winter_peak_kw": 590.0,
+        "peak_fees_sek_month": 54169,
+        "energy_sek_window": 382131
+      },
+      "saved_peak_kw": 41.2,
+      "saved_sek_month": 6620,
+      "saved_energy_sek_window": -662
+    }
+  },
+  "peak_hour_baseline": "2026-12-01 06:00",
+  "peak_assets_baseline_kw": {
+    "furnace": 350.0,
+    "glory": 80.0,
+    "lehr": 70.0,
+    "grind": 42.5,
+    "vent": 40.0,
+    "comp": 33.8,
+    "hotw": 15.0
+  },
+  "peak_hour_smart": "2026-12-01 07:00",
+  "peak_assets_smart_kw": {
+    "furnace": 350.0,
+    "glory": 70.0,
+    "lehr": 60.0,
+    "vent": 40.0,
+    "grind": 40.0,
+    "comp": 30.0
+  }
+}
