@@ -1,5 +1,6 @@
 """Generate Peakwise's original score and timed sound effects."""
 
+import argparse
 from pathlib import Path
 import subprocess
 import tempfile
@@ -95,7 +96,7 @@ CHORDS = (
 )
 
 
-def write_score():
+def write_score(glass=False):
     for bar in range(27):
         start = bar * 2
         root, chord = CHORDS[bar % len(CHORDS)]
@@ -113,13 +114,20 @@ def write_score():
             if not verse or index in (0, 3):
                 pluck(start + position, note, .06 if verse else .094, (-1) ** index * .4)
 
-    for cut in (5.5, 11, 15.5, 21, 26.5, 32.5, 38.5, 46.5, 54):
+    cuts = (5.5, 11, 15.5, 21, 26.5, 32.5, 38.5)
+    cuts += (43.5, 50, 55) if glass else (46.5, 54)
+    for cut in cuts:
         sweep(cut - .39, .57, .26)
         kick(cut, .25)
     pluck(1.95, 81, .10, .36)
-    for month in range(12):
-        at = 5.5 + .56 + month * .105
-        tick(at, .064, (month - 5.5) / 10)
+    if glass:
+        for at, root in ((5.9, 77), (11.4, 76), (39.0, 81), (44.0, 79), (50.5, 77), (55.0, 81)):
+            for index, interval in enumerate((0, 7, 12)):
+                pluck(at + index * .13, root + interval, .072 - index * .014, -.46 + index * .39)
+    else:
+        for month in range(12):
+            at = 5.5 + .56 + month * .105
+            tick(at, .064, (month - 5.5) / 10)
     for at in (28.05, 29.85, 31.65):
         sweep(at - .23, .42, .17)
     for index, note in enumerate((69, 72, 76, 79, 84)):
@@ -134,7 +142,8 @@ def write_score():
     t = timebase(DURATION)
     fade = np.minimum(t / .16, 1) * np.minimum((DURATION - t) / 1.08, 1)
     master = .91 * np.tanh(1.85 * MIX) * fade[:, None]
-    output = Path(__file__).parent / "public" / "peakwise-score.m4a"
+    filename = "peakwise-glass-score.m4a" if glass else "peakwise-score.m4a"
+    output = Path(__file__).parent / "public" / filename
     output.parent.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory() as temp_dir:
         recording = Path(temp_dir) / "score.wav"
@@ -146,4 +155,6 @@ def write_score():
 
 
 if __name__ == "__main__":
-    write_score()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--glass", action="store_true", help="Generate the liquid-glass cut's score")
+    write_score(glass=parser.parse_args().glass)

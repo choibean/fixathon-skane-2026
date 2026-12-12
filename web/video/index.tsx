@@ -1,46 +1,17 @@
 import {AbsoluteFill, Audio, Composition, registerRoot, Sequence, staticFile} from 'remotion';
-import {AirLeakageDemoFrame, airLeakageDemoDuration} from '../src/AirLeakageDemo';
-import {FactoryDemoFrame, factoryDemoDuration} from '../src/FactoryDemo';
-import {Enter, fps, useSeconds, Wordmark} from './motion';
+import {fps} from './motion';
+import {demoTiming, ProductDemo} from './ProductDemo';
 import {PeakShare, ProblemOpening, ThreeHours} from './Problem';
 import {Closing, SavingsComparison, SavingsSplit} from './Savings';
+import {GlassLaunch} from './glass/GlassLaunch';
 import '@fontsource-variable/manrope';
 import '@fontsource/ibm-plex-mono/latin-500.css';
 import './launch.css';
 
 const length = 59;
-const startupAt = 15.5;
-const leakageAt = startupAt + factoryDemoDuration;
-const savingsAt = leakageAt + airLeakageDemoDuration;
+const {startupAt, leakageAt, savingsAt, startupDuration, leakageDuration} = demoTiming;
 const splitAt = 46.5;
 const closingAt = 54;
-const ignore = () => {};
-
-function ProductDemo({kind}: {kind: 'startup' | 'leakage'}) {
-  const time = useSeconds();
-  const isStartup = kind === 'startup';
-  const playback = {
-    time, duration: isStartup ? factoryDemoDuration : airLeakageDemoDuration,
-    playing: true, reducedMotion: false, seek: ignore, toggle: ignore, restart: ignore,
-  };
-  const message = isStartup
-    ? time < 5.5 ? 'When machines start together, their demand spikes stack.' : 'Space out machine starts to lower the peak.'
-    : time < 6 ? 'A leak keeps the compressor cycling while production is idle.' : 'Seal the leak and the compressor stays at 2 kW standby.';
-  return <AbsoluteFill className="film demo-film">
-    <div className="demo-film-header">
-      <Wordmark/>
-      <span className="plate-label"><i/>Product demo</span>
-    </div>
-    <div className="demo-window">
-      {isStartup ? <FactoryDemoFrame playback={playback}/> : <AirLeakageDemoFrame playback={playback}/>}
-    </div>
-    <div className="demo-film-caption">
-      <Enter key={message}>{message}</Enter>
-      <div className="demo-film-meter"><span style={{width: time / playback.duration * 100 + '%'}}/></div>
-    </div>
-  </AbsoluteFill>;
-}
-
 function PeakwiseLaunch() {
   return <AbsoluteFill style={{background: '#101d18'}}>
     <Sequence name="Problem · One spike" durationInFrames={5.5 * fps}>
@@ -52,10 +23,10 @@ function PeakwiseLaunch() {
     <Sequence name="Problem · Peak charges" from={11 * fps} durationInFrames={(startupAt - 11) * fps}>
       <PeakShare duration={startupAt - 11}/>
     </Sequence>
-    <Sequence name="Factory startup" from={startupAt * fps} durationInFrames={factoryDemoDuration * fps}>
+    <Sequence name="Factory startup" from={startupAt * fps} durationInFrames={startupDuration * fps}>
       <ProductDemo kind="startup"/>
     </Sequence>
-    <Sequence name="Air leakage" from={leakageAt * fps} durationInFrames={airLeakageDemoDuration * fps}>
+    <Sequence name="Air leakage" from={leakageAt * fps} durationInFrames={leakageDuration * fps}>
       <ProductDemo kind="leakage"/>
     </Sequence>
     <Sequence name="Savings · Five factories" from={savingsAt * fps} durationInFrames={(splitAt - savingsAt) * fps}>
@@ -71,5 +42,9 @@ function PeakwiseLaunch() {
   </AbsoluteFill>;
 }
 
-registerRoot(() => <Composition id="PeakwiseLaunch" component={PeakwiseLaunch}
-  durationInFrames={length * fps} fps={fps} width={1920} height={1080}/>);
+registerRoot(() => <>
+  <Composition id="PeakwiseLaunch" component={PeakwiseLaunch}
+    durationInFrames={length * fps} fps={fps} width={1920} height={1080}/>
+  <Composition id="PeakwiseGlassLaunch" component={GlassLaunch}
+    durationInFrames={length * fps} fps={fps} width={1920} height={1080}/>
+</>);
