@@ -83,7 +83,13 @@ Implication for the product: target the morning start and the lunch restart (our
 
 ## Data sources
 - EU APIs: `notes/research/eu_data_apis.md`. The top picks are Energinet Energi Data Service, Energy-Charts, Eurostat nrg_pc_205, Svk Mimer, and HIPE (open per-machine industrial load data, useful for the twin).
-- Swedish datasets: `notes/research/swedish_datasets.md` (in progress).
+- Swedish datasets: `notes/research/swedish_datasets.md` (raw pulls in `data/raw/sweden/`). Key numbers:
+  - **Firm counts (SCB 2025, SNI 10–33):** 4,472 firms with 10–49 employees and 1,212 with 50–199 in Sweden. In the four southern counties, an estimated ~919 and ~305 (Skåne alone ~597 and ~201), scaled from county shares.
+  - **Electricity per employee (own arithmetic on SCB tables):** plastics ~54 MWh, food ~49, metal goods ~25, machinery ~15. This backs plastics and food as the first sectors.
+  - **Our factory peak sits on top of the grid's peak.** In SE4, 24–27 of the 100 highest winter hours each year fall at 06–09 (eSett, units unverified). A second block at 17–18 means moving load into the evening does not help.
+  - **Weather drives demand:** SE4 weekday demand rises ~74 MW per degree colder (r = −0.94 against Malmö temperature). → Temperature becomes a forecast input.
+  - **Industry and construction in Skåne used 2.87 TWh in 2024.** The top municipalities are dominated by single large plants (Bromölla, Malmö, Helsingborg), so this is not an SME map.
+  - **Ei has no machine-readable tariff file.** Tariffs stay hand-read per grid company.
 
 ## 6. Customer voice
 Comes last: hypotheses and `notes/interview_guide.md`.
