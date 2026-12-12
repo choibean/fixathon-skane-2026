@@ -103,3 +103,12 @@ Full deep dive: `notes/problem_deepdive.md`, `notes/research/`.
 - **Demo number:** plastics peak 217 to 170 kW against a realistic 08:00 routine (not 263).
 
 - **Approval is fully automatic (decided ~15:40).** The owner sets rules once at setup; the engine never asks day to day. Changes that would break a rule are dropped and the plan re-made automatically. The owner sees them in the monthly report.
+
+## DECISION 12 Dec 15:30 (Johannes): the operator does it, we don't automate
+Replaces "automate the whole site" and "approval fully automatic" as the product mode.
+- The engine forecasts, plans the whole site within the owner's rules, and sends the operator a short task list (SMS/Teams, 17:00). The operator carries it out.
+- Live warnings before a peak ("pause dryer 2 now"), efficiency alerts ("compressor 2 still running at 22:10"), heating setback as a task.
+- The next morning the meter shows what was followed, and the kr saved. The plan learns from skipped tasks.
+- Connection to the site is READ-ONLY (meter + machine power over Modbus). No writes to machines.
+- Savings assume the plan is followed; at 50% follow-through, roughly half.
+- Pitch: "No control, no risk to production: your operator stays in charge, we tell them exactly what to do and prove what it saved."
