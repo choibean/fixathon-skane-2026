@@ -216,9 +216,21 @@ export default function AutomatePanel() {
               <Stat strong label="Saved per year" value={kr(m.kr_saved_yr)}
                 sub={typeof m.peak_kr_saved_yr === 'number' ? `peak fees ${kr(m.peak_kr_saved_yr)} · energy ${kr(m.energy_kr_saved_yr)}` : `today ${kr(m.today_kr_saved)}`} />
               <Stat label="kW cut at the billing peak" value={kw(m.kw_cut)} sub={`in grid-stress hours (06–09, 16–20): ${kw(m.kw_cut_stress_hours)}`} />
-              <Stat label="Our fee (30 % of measured savings)" value={kr(m.our_fee_sek)} sub={`you keep ${kr(m.customer_keeps_sek)}`} />
+              <Stat label={`Our fee (${Math.round(100 * (typeof m.fee_share === 'number' ? m.fee_share : 0.3))} % of measured savings)`} value={kr(m.our_fee_sek)} sub={`you keep ${kr(m.customer_keeps_sek)}`} />
               <Stat label="Flex offered to E.ON" value={kw(m.flex_kw_offered)} sub={`≈ ${kr(m.flex_value_sek_per_winter)} per winter (estimate)`} />
             </div>
+            {(() => {
+              const b = (m.annual_breakdown ?? {}) as Record<string, number>;
+              if (typeof b.subscription_saved_sek !== 'number') return null;
+              return (
+                <div className="grid gap-1 rounded-lg border p-3 text-sm sm:grid-cols-3">
+                  <div><span className="text-muted-foreground">Subscription (abonnerad effekt): </span><b>{kr(b.subscription_saved_sek)}</b>/yr</div>
+                  <div><span className="text-muted-foreground">Power fee: </span><b>{kr(b.power_fee_saved_sek)}</b>/yr</div>
+                  <div><span className="text-muted-foreground">Cheaper hours (energy, estimate): </span><b>{kr(m.energy_kr_saved_yr ?? b.energy_saved_sek)}</b>/yr</div>
+                  {b.subscription_saved_sek > 0 && <div className="sm:col-span-3 font-medium text-primary">Your subscribed power can be lowered by {num(m.kw_cut as number, 0)} kW: one call to the grid company.</div>}
+                </div>
+              );
+            })()}
             <p className="text-[11px] text-muted-foreground">Saved today: {kr(m.today_kr_saved)}. Counterfactual = the same day with the site's old routine. Annual figures assume similar days; estimate.</p>
           </CardContent></Card>
         </div>
