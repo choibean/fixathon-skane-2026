@@ -14,6 +14,10 @@ Repo: https://github.com/choibean/fixathon-skane-2026 (private). Rule: always co
 - **Numbers to use:** Skåne **20–50 MW** (≈800 firms × 24–66 kW). **Never use 12–36 MW.** Sweden ≈5,700 SMEs (SCB), ≈230–410 MSEK/yr avoidable peak fees. Price ≈20–25k kr/yr or 30% of savings (NOT 45k).
 - Video: not now.
 
+## Who owns what (decided 2026-12-12 afternoon)
+- **Data:** Johan Källstrand.
+- **Implementation plan (`IMPLEMENTATION_PLAN.md`) and its build:** Rasmus Alpsten.
+
 ## Where things are
 - `IMPLEMENTATION_PLAN.md` – the build plan (engine/ api/ web/, MILP, forecaster, NILM, savings, operator plan, FastAPI, React) + positioning + 9b demo/pilot/contract finder/backtest. Nobody has started engine/ code yet (only `engine/config/templates/plastics_factory.json`, `engine/TWIN.md`). Team tracks proposed: 1 engine, 2 intelligence, 3 API+web, 4 story+visuals. Open: chiller precedence rule infeasible (see template `_open_questions`).
 - `showcase/` – presentation site: `index.html` (scrollytelling v1, 11 steps, lens switch customer/behind/value), `engine.js` (in-browser model: baseline 285 kW → optimized 182 kW, ~13.5k kr/month, solves in ~3 ms, EN/SV rule parser), `data.js` from `build_data.py` (template + real SE4 9 Dec 2026 prices, eSett up-reg 1,960 €/MWh at 08:00, SE4 load).

@@ -157,6 +157,8 @@ Phases: 0 setup · 1 data/models/configs · 2 billing + baseline · 3 optimizer 
 
 **Status: only the template exists. No engine/api/web code.**
 
+**Owners (decided):** data = Johan Källstrand; implementation plan and its build = Rasmus Alpsten.
+
 **Proposed 4 tracks (not yet confirmed by the team):**
 | Track | Scope |
 |---|---|
