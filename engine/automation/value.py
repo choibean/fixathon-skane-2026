@@ -143,7 +143,9 @@ def load_site_year(site_ref: str, year: int | None = None, tariff_id: str | None
     if not len(h):
         raise ValueError(f"No meter data for {site_ref} in {year}")
     return {"kind": "real", "name": site_ref, "hourly": h, "after": None, "template": None,
-            "source": "real meter data (open data, DE/NO), billed with Swedish 2026 tariffs"}
+            "source": "real meter data (" + {"kit": "KIT 50 plants, Germany", "sintef": "SINTEF, Norway", "cossmic": "CoSSMic, Germany",
+                                              "mtu": "MTU, Ireland"}.get(site_ref.split(":", 1)[0], "open data")
+                      + "), billed with Swedish 2026 tariffs"}
 
 
 # --------------------------------------------------------------------------- measured pieces

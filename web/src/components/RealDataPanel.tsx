@@ -42,9 +42,10 @@ export default function RealDataPanel() {
 
   useEffect(() => {
     call<{ sites: RealSite[]; backtest_summary: Summary }>('real-sites').then(r => {
-      const list = r.sites.filter(s => s.has_backtest);
+      // KIT 50 plants first (the dataset the niche sites run on), other open sets after.
+      const list = r.sites.filter(s => s.has_backtest).sort((a, b) => Number(!a.id.startsWith('kit:')) - Number(!b.id.startsWith('kit:')));
       setSites(list); setSummary(r.backtest_summary);
-      const first = list.find(s => s.id.startsWith('kit:')) ?? list[0];
+      const first = list.find(s => s.id === 'kit:2016_LG18') ?? list.find(s => s.id.startsWith('kit:')) ?? list[0];
       if (first) setSel(first.id);
     }).catch(e => setError(e.message));
   }, []);
@@ -67,7 +68,7 @@ export default function RealDataPanel() {
     <div className="space-y-6">
       <p className="text-sm text-muted-foreground">Real open data from German SMEs (KIT 50 plants, CC BY 4.0; other open sets listed below for comparison), billed with Swedish 2026 grid tariffs. Not Swedish customers. Forecast made at 17:00 the evening before, using only data known then.</p>
 
-      {Object.entries(summary).map(([src, s]) => s.all?.gbm && (
+      {Object.entries(summary).sort(([a], [b]) => Number(a !== 'kit') - Number(b !== 'kit')).map(([src, s]) => s.all?.gbm && (
         <Card key={src} className="py-4"><CardContent className="flex flex-wrap items-center gap-6 text-sm">
           <b>{SOURCE[src] ?? src}: median across {s.all.gbm.n_sites} sites</b>
           <span>AI model: caught <b>{num(s.all.gbm.headline.caught_per_12, 1)} of 12</b> monthly peaks · naive rule {num(s.all.naive.headline.caught_per_12, 1)} of 12</span>
