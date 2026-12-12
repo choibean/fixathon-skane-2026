@@ -30,7 +30,8 @@ def rows(niche):
     over = o.get("loads", {})
     routine = o.get("routine") or {}
     pauses = {r["asset_id"]: r["minutes"] for r in (o.get("rules") or []) if isinstance(r, dict) and r.get("kind") == "max_pause_minutes"}
-    max_shift = next((r.get("minutes") for r in (o.get("rules") or []) if isinstance(r, dict) and r.get("kind") == "max_shift_minutes"), None)
+    max_shift = (o.get("approval") or {}).get("max_shift_minutes") or next(
+        (r.get("minutes") for r in (o.get("rules") or []) if isinstance(r, dict) and r.get("kind") == "max_shift_minutes"), None)
     for a in t["assets"]:
         if a["id"] == "other":  # the rest of the real meter: listed as one must-run line
             yield ["Other loads (rest of the site, must run)", round(a["rated_kw"]), "fixed", 1, "yes",
@@ -56,7 +57,12 @@ def rows(niche):
             early = usual = finish = ""
             run_h = ""
         shift = 0 if crit else (pauses.get(a["id"]) or ov.get("max_shift_minutes") or max_shift or (90 if fc in ("shiftable", "storable") else ""))
-        yield [a["name"], round(a["rated_kw"], 1), TYPE.get(fc, fc), 1 if crit else 3,
+        typ = TYPE.get(fc, fc)
+        if fc == "storable":   # a heater is a heat store, a chiller a cold store
+            typ = {"heating": "store: heat", "cooling": "store: cold"}.get(st.get("charge_direction"), "store: air")
+        # Priority follows how far the owner lets the machine move (the site's own limit).
+        prio = 1 if crit else 5 if fc == "storable" else 4 if (isinstance(shift, int) and shift >= 180) else 3
+        yield [a["name"], round(a["rated_kw"], 1), typ, prio,
                "yes" if crit else "no", early, usual, finish, run_h, shift]
 
 

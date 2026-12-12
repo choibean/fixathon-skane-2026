@@ -307,7 +307,7 @@ export default function OnboardPanel() {
             <div className="flex flex-wrap gap-3 text-xs">{Object.entries(plan.stack.names as Record<string, string>).map(([id, n], k) => <span key={id} className="flex items-center gap-1"><span className="inline-block size-3 rounded-sm" style={{ background: COLORS[k % COLORS.length] }} />{n} (p{plan.stack.priority[id]})</span>)}</div>
           </CardContent></Card> : <Card><CardContent className="pt-6 text-sm text-muted-foreground">{res.plan_note ?? 'Add your machines to get the task list and see the machine stack.'}</CardContent></Card>}
 
-          {res.value && <FullValue extras={{ value: { available: true, ...res.value } } as unknown as Extras} title="Everything we could offer (incl. estimates)" />}
+          {res.value && <FullValue extras={{ value: { available: true, ...res.value } } as unknown as Extras} title="Full package, included from day one" />}
           <Button onClick={() => { history.replaceState(null, '', `?site=onboard:${slug}#automate`); window.dispatchEvent(new HashChangeEvent('hashchange')); window.scrollTo(0, 0); }}>Open tomorrow's plan →</Button>
           <Button variant="outline" asChild><a href={`/api/onboard/record/${slug}.csv`} download><Download />Download energy record (CSV)</a></Button>
         </div>

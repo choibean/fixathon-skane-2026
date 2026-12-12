@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { TabsList, TabsTrigger } from '@/components/ui/tabs';
 
-const views = [['onboard', 'Get', ' started'], ['automate', 'Tomorrow\'s', ' plan']];  // Real data hidden (evidence goes on a slide)  // Day-ahead, Disaggregation, Multi-day hidden for the demo (old template sites)
+const views = [['onboard', 'Get', ' started'], ['automate', 'Tomorrow\'s', ' plan'], ['results', 'Your', ' savings']];  // Real data hidden (evidence goes on a slide)  // Day-ahead, Disaggregation, Multi-day hidden for the demo (old template sites)
 const trigger = 'rounded-md px-2 sm:px-4 data-[state=active]:bg-transparent group-data-[variant=default]/tabs-list:data-[state=active]:shadow-none dark:data-[state=active]:border-transparent dark:data-[state=active]:bg-transparent';
 
 export default function TopBar({ tab }: { tab: string }) {

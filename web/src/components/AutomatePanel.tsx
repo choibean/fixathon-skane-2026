@@ -364,12 +364,18 @@ export default function AutomatePanel() {
           </CardContent></Card>
 
           {/* (e) results */}
-          <Card><CardHeader><CardTitle>5 · Saved per year (measured plan){!approved && <span className="ml-2 text-sm font-normal text-muted-foreground">(if approved)</span>}</CardTitle></CardHeader><CardContent className="space-y-4">
+          {(() => {
+            // Full package (everything included from day one): the value stack total; the peak plan is one part of it.
+            const v = extras?.value as { available?: boolean; totals?: { low: number; mid: number; high: number } } | undefined;
+            const full = v?.available && v.totals ? v.totals : undefined;
+            const fee = typeof m.fee_share === 'number' ? m.fee_share : 0.3;
+            return (
+          <Card><CardHeader><CardTitle>5 · Saved per year · full package{!approved && <span className="ml-2 text-sm font-normal text-muted-foreground">(if approved)</span>}</CardTitle></CardHeader><CardContent className="space-y-4">
             <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-              <Stat strong label="Saved per year" value={kr(m.kr_saved_yr)}
-                sub={typeof m.peak_kr_saved_yr === 'number' ? `peak fees ${kr(m.peak_kr_saved_yr)} · energy ${kr(m.energy_kr_saved_yr)}` : `today ${kr(m.today_kr_saved)}`} />
-              <Stat label="kW cut at the billing peak" value={kw(m.kw_cut)} sub={`in grid-stress hours (06–09, 16–20): ${kw(m.kw_cut_stress_hours)}`} />
-              <Stat label={`Our fee (${Math.round(100 * (typeof m.fee_share === 'number' ? m.fee_share : 0.3))} % of measured savings)`} value={kr(m.our_fee_sek)} sub={`you keep ${kr(m.customer_keeps_sek)}`} />
+              <Stat strong label="Saved per year (full package)" value={kr(full ? full.mid : m.kr_saved_yr)}
+                sub={full ? `range ${kr(full.low)} – ${kr(full.high)} · all lines below` : `peak fees ${kr(m.peak_kr_saved_yr)} · energy ${kr(m.energy_kr_saved_yr)}`} />
+              <Stat label="Tomorrow's plan alone" value={kr(m.kr_saved_yr)} sub={`peak cut ${kw(m.kw_cut)} · peak fees ${kr(m.peak_kr_saved_yr)} · energy ${kr(m.energy_kr_saved_yr)}`} />
+              <Stat label={`Our fee (${Math.round(100 * fee)} % of savings)`} value={kr(full ? fee * full.mid : m.our_fee_sek)} sub={`you keep ${kr(full ? (1 - fee) * full.mid : m.customer_keeps_sek)}`} />
               <Stat label="Flex offered to E.ON" value={kw(m.flex_kw_offered)} sub={`≈ ${kr(m.flex_value_sek_per_winter)} per winter (estimate)`} />
             </div>
             {(() => {
@@ -386,10 +392,12 @@ export default function AutomatePanel() {
             })()}
             <p className="text-[11px] text-muted-foreground">Saved today: {kr(m.today_kr_saved)}. Counterfactual = the same day with the site's old routine. Annual figures assume similar days; estimate. Assumes the operator follows the plan; at 50 % follow-through, about half.</p>
           </CardContent></Card>
+            );
+          })()}
         </div>
       )}
 
-      <FullValue extras={extras} title="Everything we could offer (incl. estimates)" />
+      <FullValue extras={extras} title="Full package, included from day one" />
       <RecordButton extras={extras} site={site} />
 
       {/* pooled */}
