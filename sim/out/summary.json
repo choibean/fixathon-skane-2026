@@ -2,36 +2,43 @@
   "window": "2026-12-01 to 2026-12-11 (SE4, real day-ahead prices)",
   "assumptions": {
     "eur_sek": 11.0,
-    "peak_fee_sek_per_kw_month": 80.0,
-    "subscribed_kw": 220.0,
-    "overuse_multiplier": 2.0,
+    "tariff": "Kraftringen N\u00e4t effektabonnemang l\u00e5gsp\u00e4nning 2026 (fixed 110 SEK/kW/mo, power fee 60 SEK/kW/mo, energy 7.0+0.05*spot \u00f6re/kWh)",
     "shift": "6:00-22:00 weekdays",
-    "excludes": "energy tax, VAT, fixed fees, supplier margin"
+    "excludes": "energy tax, VAT, customer fee, supplier margin"
   },
   "baseline": {
     "energy_kwh": 28480,
-    "energy_cost_sek": 86525,
-    "peak_kw": 374,
-    "peak_time": "2026-12-01 06:00",
-    "quarters_over_subscribed": 108,
-    "peak_fee_sek": 42240,
-    "total_sek": 128765
+    "spot_cost_sek": 86525,
+    "grid_energy_fee_sek": 6320,
+    "peak_15min_kw": 374,
+    "month_power_kw_hourly": 290.5,
+    "month_power_time": "2026-12-01 06:00",
+    "high_load_power_kw_weekday_07_21": 224.0,
+    "fixed_fee_sek_month": 31955,
+    "power_fee_sek_month": 13440,
+    "power_related_fees_sek_month": 45395,
+    "total_sek_window": 138239
   },
   "smart": {
     "energy_kwh": 29360,
-    "energy_cost_sek": 85969,
-    "peak_kw": 249,
-    "peak_time": "2026-12-01 05:45",
-    "quarters_over_subscribed": 20,
-    "peak_fee_sek": 22240,
-    "total_sek": 108209
+    "spot_cost_sek": 85649,
+    "grid_energy_fee_sek": 6338,
+    "peak_15min_kw": 264,
+    "month_power_kw_hourly": 214.0,
+    "month_power_time": "2026-12-01 06:00",
+    "high_load_power_kw_weekday_07_21": 202.8,
+    "fixed_fee_sek_month": 23540,
+    "power_fee_sek_month": 12165,
+    "power_related_fees_sek_month": 35705,
+    "total_sek_window": 127692
   },
   "savings": {
-    "peak_kw_cut": 125,
-    "energy_cost_sek": 556,
-    "peak_fee_sek": 20000,
-    "total_sek_window": 20556,
-    "same_energy_kwh": false
+    "month_power_kw_cut": 76.5,
+    "high_load_power_kw_cut": 21.2,
+    "power_fees_sek_month": 9690,
+    "power_fees_sek_year_if_every_winter_month": null,
+    "spot_cost_sek_window": 876,
+    "total_sek_window": 10547
   },
   "price_stats_sek_kwh": {
     "min": 0.37,

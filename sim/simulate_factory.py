@@ -16,9 +16,14 @@ os.makedirs(OUT, exist_ok=True)
 
 # ---- Assumptions (all labelled, change freely) ----
 EUR_SEK = 11.0                 # exchange rate assumption
-PEAK_FEE_SEK_PER_KW = 80.0     # grid peak fee per kW of monthly max (assumption; varies by grid company)
-SUBSCRIBED_KW = 220.0          # contracted power; quarter-hours above it cost a penalty
-OVERUSE_MULT = 2.0             # "pay double" above subscribed power (teammate's case; verify per tariff)
+# Kraftringen Nät, low-voltage power subscription (>200 A), price list valid to 2026-12-31:
+#   fixed fee 110 SEK/kW/month on subscribed power (avg of the 6 highest monthly powers, last 12 months;
+#     monthly power = highest HOURLY mean power of the month, any hour)
+#   power fee  60 SEK/kW/month = avg of the 3 highest hourly means on different weekdays 07-21, Nov-Mar
+#   energy fee 7.0 + 0.05*spot öre/kWh ; customer fee 320 SEK/month
+# Source: kraftringen.se/brf/elnat/elnatsavgifter/effektabonnemang-lagspanning/
+FIXED_FEE_SEK_PER_KW = 110.0
+POWER_FEE_SEK_PER_KW = 60.0
 START, END = "2026-12-01", "2026-12-11"   # weekdays in this window are production days
 LOCAL_UTC_OFFSET = 1           # CET
 
@@ -88,9 +93,9 @@ def simulate(smart):
             need_q = int(round(m["energy_kwh"] / (m["kw"] * Q / 60)))
             allowed = [t for t in day_slots if (m["hours"] == "any" or shift_q0 <= qi(t) < shift_q1)]
             if smart:
-                # cheapest quarter-hours, avoiding the morning start-up window
-                base_peak_window = set(range(shift_q0 - 6, shift_q0 + 4))
-                cand = sorted(allowed, key=lambda t: (qi(t) in base_peak_window, price[t]))
+                # outside the shift (no overlap with machines), then cheapest price
+                in_shift = lambda t: shift_q0 - 4 <= qi(t) < shift_q1
+                cand = sorted(allowed, key=lambda t: (in_shift(t), price[t]))
             else:
                 # baseline: runs from shift start until done
                 cand = [t for t in allowed if qi(t) >= shift_q0] + [t for t in allowed if qi(t) < shift_q0]
@@ -102,14 +107,33 @@ def simulate(smart):
 def costs(load):
     tot = {t: sum(v.values()) for t, v in load.items()}
     energy_kwh = sum(kw * Q / 60 for kw in tot.values())
-    energy_sek = sum(tot[t] * Q / 60 * price[t] for t in slots)
-    peak = max(tot.values())
-    peak_t = max(tot, key=tot.get)
-    over_q = sum(1 for kw in tot.values() if kw > SUBSCRIBED_KW)
-    peak_fee = PEAK_FEE_SEK_PER_KW * min(peak, SUBSCRIBED_KW) + PEAK_FEE_SEK_PER_KW * OVERUSE_MULT * max(0, peak - SUBSCRIBED_KW)
-    return {"energy_kwh": round(energy_kwh), "energy_cost_sek": round(energy_sek), "peak_kw": round(peak, 1),
-            "peak_time": peak_t.strftime("%Y-%m-%d %H:%M"), "quarters_over_subscribed": over_q,
-            "peak_fee_sek": round(peak_fee), "total_sek": round(energy_sek + peak_fee)}, tot
+    spot_sek = sum(tot[t] * Q / 60 * price[t] for t in slots)
+    grid_energy_sek = sum(tot[t] * Q / 60 * (0.07 + 0.05 * price[t]) for t in slots)
+    # hourly mean power
+    hourly = {}
+    for t, kw in tot.items():
+        h = t.replace(minute=0)
+        hourly.setdefault(h, []).append(kw)
+    hourly = {h: sum(v) / len(v) for h, v in hourly.items()}
+    month_power = max(hourly.values())
+    month_power_t = max(hourly, key=hourly.get)
+    # power fee: avg of 3 highest hourly means on different weekdays 07-21
+    best_per_day = {}
+    for h, kw in hourly.items():
+        if h.weekday() < 5 and 7 <= h.hour < 21:
+            best_per_day[h.date()] = max(best_per_day.get(h.date(), 0), kw)
+    top3 = sorted(best_per_day.values(), reverse=True)[:3]
+    high_load_power = sum(top3) / len(top3)
+    fixed_fee = FIXED_FEE_SEK_PER_KW * month_power      # if this month sets the level of the subscription
+    power_fee = POWER_FEE_SEK_PER_KW * high_load_power
+    peak15 = max(tot.values())
+    return {"energy_kwh": round(energy_kwh), "spot_cost_sek": round(spot_sek), "grid_energy_fee_sek": round(grid_energy_sek),
+            "peak_15min_kw": round(peak15, 1), "month_power_kw_hourly": round(month_power, 1),
+            "month_power_time": month_power_t.strftime("%Y-%m-%d %H:%M"),
+            "high_load_power_kw_weekday_07_21": round(high_load_power, 1),
+            "fixed_fee_sek_month": round(fixed_fee), "power_fee_sek_month": round(power_fee),
+            "power_related_fees_sek_month": round(fixed_fee + power_fee),
+            "total_sek_window": round(spot_sek + grid_energy_sek + fixed_fee + power_fee)}, tot
 
 
 base_load, smart_load = simulate(False), simulate(True)
@@ -127,15 +151,16 @@ with open(os.path.join(OUT, "timeseries.csv"), "w", newline="") as f:
 days = (datetime.fromisoformat(END) - datetime.fromisoformat(START)).days + 1
 summary = {
     "window": f"{START} to {END} (SE4, real day-ahead prices)",
-    "assumptions": {"eur_sek": EUR_SEK, "peak_fee_sek_per_kw_month": PEAK_FEE_SEK_PER_KW, "subscribed_kw": SUBSCRIBED_KW,
-                    "overuse_multiplier": OVERUSE_MULT, "shift": f"{SHIFT_START_H}:00-{SHIFT_END_H}:00 weekdays",
-                    "excludes": "energy tax, VAT, fixed fees, supplier margin"},
+    "assumptions": {"eur_sek": EUR_SEK, "tariff": "Kraftringen Nät effektabonnemang lågspänning 2026 (fixed 110 SEK/kW/mo, power fee 60 SEK/kW/mo, energy 7.0+0.05*spot öre/kWh)",
+                    "shift": f"{SHIFT_START_H}:00-{SHIFT_END_H}:00 weekdays",
+                    "excludes": "energy tax, VAT, customer fee, supplier margin"},
     "baseline": b, "smart": s,
-    "savings": {"peak_kw_cut": round(b["peak_kw"] - s["peak_kw"], 1),
-                "energy_cost_sek": b["energy_cost_sek"] - s["energy_cost_sek"],
-                "peak_fee_sek": b["peak_fee_sek"] - s["peak_fee_sek"],
-                "total_sek_window": b["total_sek"] - s["total_sek"],
-                "same_energy_kwh": b["energy_kwh"] == s["energy_kwh"]},
+    "savings": {"month_power_kw_cut": round(b["month_power_kw_hourly"] - s["month_power_kw_hourly"], 1),
+                "high_load_power_kw_cut": round(b["high_load_power_kw_weekday_07_21"] - s["high_load_power_kw_weekday_07_21"], 1),
+                "power_fees_sek_month": b["power_related_fees_sek_month"] - s["power_related_fees_sek_month"],
+                "power_fees_sek_year_if_every_winter_month": None,
+                "spot_cost_sek_window": b["spot_cost_sek"] - s["spot_cost_sek"],
+                "total_sek_window": b["total_sek_window"] - s["total_sek_window"]},
     "price_stats_sek_kwh": {"min": round(min(price.values()), 2), "max": round(max(price.values()), 2),
                             "mean": round(sum(price.values()) / len(price), 2)},
 }
