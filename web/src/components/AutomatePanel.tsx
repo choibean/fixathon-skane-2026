@@ -80,13 +80,13 @@ function LoadLines({ routine, plan }: { routine: number[]; plan: number[] }) {
         <g key={f}><line x1={L} x2={W - R} y1={y(max * f)} y2={y(max * f)} className="stroke-border" />
           <text x={L - 6} y={y(max * f) + 4} textAnchor="end" className="fill-muted-foreground text-[11px]">{Math.round(max * f)}</text></g>
       ))}
-      {[0, 6, 12, 18, 23].map(h => <text key={h} x={x(h)} y={H - 4} textAnchor="middle" className="fill-muted-foreground text-[11px]">{hh(h)}</text>)}
+      {[0, 6, 12, 18, 23].map(h => <text key={h} x={x(h)} y={H - 4} textAnchor={h === 0 ? 'start' : h === 23 ? 'end' : 'middle'} className="fill-muted-foreground text-[11px]">{hh(h)}</text>)}
       <line x1={L} x2={W - R} y1={y(rp)} y2={y(rp)} strokeDasharray="4 4" className="stroke-muted-foreground" />
       <line x1={L} x2={W - R} y1={y(pp)} y2={y(pp)} strokeDasharray="4 4" className="stroke-primary" />
       <path d={path(routine)} fill="none" strokeWidth={2.5} className="stroke-muted-foreground/70" />
       <path d={path(plan)} fill="none" strokeWidth={3} className="stroke-primary" />
       <text x={W - R} y={y(rp) - 5} textAnchor="end" className="fill-muted-foreground text-[12px]">today's routine peak {Math.round(rp)} kW</text>
-      <text x={W - R} y={y(pp) + 15} textAnchor="end" className="fill-primary text-[12px] font-semibold">plan peak {Math.round(pp)} kW</text>
+      <text x={L + 8} y={y(pp) + 15} textAnchor="start" className="fill-primary text-[12px] font-semibold">plan peak {Math.round(pp)} kW</text>
     </svg>
   );
 }
