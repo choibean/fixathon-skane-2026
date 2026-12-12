@@ -43,3 +43,14 @@ URL: https://zenodo.org/records/7763891. 45 anonymised grid customers in an indu
 
 ## Cross-check: three independent real sources agree
 Germany (CoSSMic site 3, KIT 50 plants) and Norway (SINTEF 45 customers): the hour that sets the monthly bill is mostly **09:00–15:00 on weekdays**, not shift start. Pitch line: "Your bill is set by the few hours when your machines overlap."
+
+## Real companies billed with Swedish rules (Kraftringen 2026)
+Script: `analysis/bill.py`, results per company: `analysis/real_companies_kraftringen.csv`.
+- **38 real companies** with peaks 50 kW–2 MW: 24 German (KIT 50 plants, 2016/2017) + 14 Norwegian (SINTEF, calendar 2021). Median peak 129 kW.
+- Billed with Kraftringen's peak rules: subscribed fee 110 kr/kW/month on the average of the 6 highest monthly peaks + power fee 60 kr/kW/month Nov–Mar on the top 3 weekday hours 07–21. Energy and spot not included (peak fees only).
+- **Median peak-related grid fees: ≈191k kr/yr** per company.
+- Re-schedule model: each day, up to X% of the load in any hour can move to other hours of the same day (energy kept the same). X is the key assumption (= share of storable/shiftable/pausable load: hot water, compressors + tank, charging, dryers, ventilation, chillers).
+  - **X = 10%: median saved ≈18k kr/yr (p25 12k, p75 54k), ≈11 kW = 9% of peak.**
+  - **X = 20%: median saved ≈36k kr/yr (p25 21k, p75 98k), ≈23 kW = 19% of peak.**
+  - Savings scale almost 1:1 with X, so X must come from real machine data (William's customer, Irish per-machine factory).
+- Scaled (our estimate): Skåne 800 firms × 11–23 kW ≈ **9–18 MW**; Sweden 5,700 × 18–36k kr ≈ **100–210 MSEK/yr** (before any "addressable" cut). Lower than the earlier 230–410 MSEK / 20–50 MW from simulations.
