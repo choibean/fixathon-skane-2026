@@ -21,9 +21,9 @@ SUB_KR, POWER_KR, TRANSFER_KR = 110.0, 60.0, 0.07
 def main(meter_src: Path):
     OUT.mkdir(parents=True, exist_ok=True)
     meter_dst = OUT / "SAMPLE_matardata_harderi_KIT_LG18.csv"
-    # end the export on a winter weekday (Wed 7 Dec) so "tomorrow" is a normal working day
+    # end the export on Tue 6 Dec (tomorrow is a working day; (machines drive that day's peak, so the plan has something to move) so "tomorrow" is a normal working day
     with meter_src.open(encoding="utf-8") as f:
-        rows = [l for l in f if not l[:4].isdigit() or l[:10] <= "2016-12-07"]
+        rows = [l for l in f if not l[:4].isdigit() or l[:10] <= "2016-12-06"]
     meter_dst.write_text("".join(rows), encoding="utf-8")
     subprocess.run([sys.executable, str(ROOT / "scripts/make_machine_lists.py"), str(OUT / "_ml")], check=True,
                    capture_output=True)
@@ -82,4 +82,4 @@ def write_pdf(lines, path):
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]) if len(sys.argv) > 1 else Path.home() / "Desktop/Peakwise_demo/2_real_meter_data/REAL_KIT_LG18_heat_treatment.csv")
+    main(Path(sys.argv[1]) if len(sys.argv) > 1 else Path.home() / "Desktop/Peakwise_demo/extra/other_real_meters/REAL_KIT_LG18_heat_treatment.csv")
