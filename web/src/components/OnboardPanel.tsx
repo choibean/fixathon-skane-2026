@@ -16,7 +16,7 @@ type Results = Record<string, any>; // eslint-disable-line @typescript-eslint/no
 
 const TARIFFS: [string, string][] = [['kraftringen', 'Kraftringen'], ['oresundskraft', 'Öresundskraft'], ['eon', 'E.ON'], ['kalmar', 'Kalmar Energi'], ['karlshamn', 'Karlshamn Energi'], ['vaxjo', 'Växjö Energi']];
 const TYPES: [string, string][] = [['batch', 'start-time batch'], ['pause', 'can pause'], ['store_heat', 'store: heat'], ['store_cold', 'store: cold'], ['store_air', 'store: air'], ['fixed', 'fixed']];
-const SAMPLES = ['SAMPLE_matardata_kraftringen.csv', 'SAMPLE_faktura_kraftringen.pdf', 'SAMPLE_maskinlista.xlsx'];
+const SAMPLES = ['SAMPLE_matardata_harderi_KIT_LG18.csv', 'SAMPLE_faktura_harderi.pdf', 'SAMPLE_maskinlista_harderi.xlsx'];
 const PRIO: Record<number, string> = { 1: 'critical', 2: 'important', 3: 'normal', 4: 'flexible', 5: 'move first' };
 const COLORS = ['#3b82f6', '#f59e0b', '#10b981', '#ef4444', '#8b5cf6', '#06b6d4', '#ec4899', '#84cc16', '#f97316', '#64748b'];
 const kr = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? `${Math.round(v).toLocaleString('sv-SE')} kr` : '—');
@@ -162,7 +162,7 @@ export default function OnboardPanel() {
   }
   async function onPick(list: FileList | null) { if (list?.length) await readFiles(await Promise.all([...list].map(async f => ({ name: f.name, buf: await f.arrayBuffer() })))); }
   async function samples() {
-    setCompany(c => c || 'Exempel Plast AB (SAMPLE)');
+    setCompany(c => c || 'Exempel Härderi AB (SAMPLE)');
     await readFiles(await Promise.all(SAMPLES.map(async n => ({ name: n, buf: await (await fetch(`/samples/${n}`)).arrayBuffer() }))));
   }
   async function open(s: string) {
