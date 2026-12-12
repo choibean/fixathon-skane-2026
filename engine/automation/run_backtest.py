@@ -68,5 +68,6 @@ if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     for name in sys.argv[1:] or ["sintef"]:
         res = run(name)
+        OUT.mkdir(exist_ok=True)
         (OUT / f"backtest_{name}.json").write_text(json.dumps(res, indent=1, default=float))
         print(json.dumps(res["summary"], indent=1, default=float))
