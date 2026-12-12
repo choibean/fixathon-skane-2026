@@ -30,7 +30,7 @@ Also read: `HANDOFF.md` (short version), `notes/HANDOFF_deepdive_session.md` (ot
 | Organizer advice | "Build something small, working and credible. One decision you can show working in a day. Be honest about what the data supports. Useful to a real operator." |
 
 **Repo:** https://github.com/choibean/fixathon-skane-2026 (private, gh account `choibean`).
-Collaborators: johankallstrand (write), Rasalp1 = Rasmus Alpsten (write), **williamk-ui = William Kalläne (invited 14:00, must accept)**..
+Collaborators: johankallstrand (write), Rasalp1 = Rasmus Alpsten (write), **williamk-ui = William Kalläne (invited 14:00, must accept)**.
 Local path: `~/projects/fixathon-2026`.
 
 **Working rules (Johannes):**
