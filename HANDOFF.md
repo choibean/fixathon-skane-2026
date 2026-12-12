@@ -112,3 +112,5 @@ Replaces "automate the whole site" and "approval fully automatic" as the product
 - Connection to the site is READ-ONLY (meter + machine power over Modbus). No writes to machines.
 - Savings assume the plan is followed; at 50% follow-through, roughly half.
 - Pitch: "No control, no risk to production: your operator stays in charge, we tell them exactly what to do and prove what it saved."
+
+- **No automation at all (decided ~15:50).** No machine connection or control; the edge agent was dropped. Product = upload meter data, bill and machine list → operator plan + savings + energy record.
