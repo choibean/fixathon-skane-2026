@@ -13,7 +13,7 @@ Check the clicks against the final web panel before 16:30. Numbers are from /api
 | 45–55 s | Point at the money box | "About 121,000 kronor a year (76,000 from peak fees, 45,000 from cheaper hours) for this site. We take 30 percent of what we measurably save. No saving, no fee." |
 | 55–60 s | Point at pooled Skåne MW | "Pooled across many factories, that is megawatts of flexibility for E.ON's local market. We turn peaks into income." |
 
-**If there's time (rules, 15 s):** switch to cold storage. "Here the cheapest plan would move the defrost by more than two hours. That breaks the owner's rule, so the engine drops that change by itself and still approves the rest. Nobody has to answer anything."
+**If there's time (rules, 15 s):** switch to cold storage. "Here the cheapest plan would move the defrost by more than two hours. That breaks the owner's rule, so the engine drops that change by itself and still approves the rest: peak 98 to 86 kW. Nobody has to answer anything."
 
 **If asked "is this real data?":** "The forecast and savings are tested on 44 real factories from Norway and Germany, billed with real Swedish 2026 tariffs and SE4 prices. Control is simulated today. A pilot connects to a real site's controls."
 
