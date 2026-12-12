@@ -12,6 +12,7 @@ import OperatorPhone from '@/components/OperatorPhone';
 import DisaggregationTab from '@/components/DisaggregationTab';
 import MonthView from '@/components/MonthView';
 import AutomatePanel from '@/components/AutomatePanel';
+import OnboardPanel from '@/components/OnboardPanel';
 import RealDataPanel from '@/components/RealDataPanel';
 import {Reveal} from '@/components/motion';
 import {cn} from '@/lib/utils';
@@ -23,6 +24,7 @@ import {Tabs,TabsContent} from '@/components/ui/tabs';
 import {TooltipProvider} from '@/components/ui/tooltip';
 
 const headings: Record<string,[string,string]> = {
+  onboard:['Send us your energy bill and your machine information','Drop the meter export, the bill and your machine list. We read them, you check them, and in about 10 seconds you see your peaks, your bill, what we would catch and tomorrow\'s tasks.'],
   automate:['Tomorrow\'s plan for your operator','We forecast tomorrow\'s peak, plan the whole site within the owner\'s rules, and send the operator a short task list. The meter shows next day what was followed.'],
   real:['Real companies, Swedish tariffs.','Backtest on open meter data: would we have caught the monthly peaks, and what are they worth?'],
   optimizer:['Make every kilowatt count.','Turn flexibility into a practical plan for your facility.'],
@@ -60,7 +62,8 @@ return (
           <h1 className="text-4xl font-semibold tracking-tight md:text-5xl">{title}</h1>
           <p className="text-lg text-muted-foreground">{subtitle}</p>
         </div>
-        <TabsContent value="automate"><AutomatePanel/></TabsContent>
+        <TabsContent value="onboard"><OnboardPanel /></TabsContent>
+          <TabsContent value="automate"><AutomatePanel/></TabsContent>
         <TabsContent value="real"><RealDataPanel/></TabsContent>
         {(tab==='optimizer'||tab==='nilm'||tab==='month')&&<div className="animate-in fade-in slide-in-from-bottom-3 fill-mode-backwards delay-100 duration-500"><ScenarioBar meta={meta} params={params} busy={busy} onOptimize={()=>void optimize(params)} onChange={p=>{
           if(p.template_id&&p.template_id!==params.template_id){seq.current++;setResult(undefined)}

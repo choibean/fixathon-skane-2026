@@ -146,3 +146,81 @@ def record_csv(site_id: str = "plastics_factory"):
         raise HTTPException(status_code=503, detail=f"Energy record not available: {type(exc).__name__}") from exc
     return Response(csv, media_type="text/csv",
                     headers={"Content-Disposition": f'attachment; filename="energy_record_{site_id}.csv"'})
+
+
+# --------------------------------------------------------------------------- onboarding ("Get started")
+class OnboardFile(BaseModel):
+    name: str = Field(max_length=200)
+    data_b64: str = Field(max_length=40_000_000)
+
+
+class OnboardRead(BaseModel):
+    files: list[OnboardFile] = Field(max_length=10)
+
+
+class OnboardSave(BaseModel):
+    company: str = Field(min_length=1, max_length=80)
+    meter_csv: str | None = Field(default=None, max_length=40_000_000)
+    bill: dict | None = None
+    machines: list[dict] | None = Field(default=None, max_length=200)
+    bill_pdf_b64: str | None = Field(default=None, max_length=20_000_000)
+
+
+@router.post("/onboard/read")
+def onboard_read(req: OnboardRead):
+    import base64
+    from .reader import read_file
+    out = []
+    for f in req.files:
+        try:
+            data = base64.b64decode(f.data_b64.split(",", 1)[-1])
+        except Exception:
+            out.append({"file": f.name, "kind": "unknown", "confidence": "low", "flags": ["Could not decode the file"]})
+            continue
+        out.append(read_file(f.name, data))
+    return {"files": out}
+
+
+@router.get("/onboard/companies")
+def onboard_companies():
+    from . import onboard
+    return {"companies": onboard.companies(), "examples": onboard.EXAMPLE_MACHINES, "tariffs": list(onboard.TARIFFS)}
+
+
+@router.get("/onboard/company/{slug}")
+def onboard_company(slug: str):
+    from . import onboard
+    return _wrap(onboard.load_company, slug)
+
+
+@router.post("/onboard/save")
+def onboard_save(req: OnboardSave):
+    from . import onboard
+    return _wrap(onboard.save_inputs, req.company, req.meter_csv, req.bill, req.machines, req.bill_pdf_b64)
+
+
+@router.post("/onboard/analyse/{slug}")
+def onboard_analyse(slug: str):
+    from . import onboard
+    return _wrap(onboard.analyse, slug)
+
+
+@router.get("/onboard/record/{slug}.csv")
+def onboard_record(slug: str):
+    from fastapi.responses import Response
+    from . import onboard
+    try:
+        csv = onboard.record_csv(slug)
+    except Exception as exc:
+        raise HTTPException(status_code=422, detail=f"Energy record not available: {exc}") from exc
+    return Response(csv, media_type="text/csv", headers={"Content-Disposition": f'attachment; filename="energy_record_{slug}.csv"'})
+
+
+@router.get("/onboard/template/{which}.csv")
+def onboard_template(which: str):
+    from fastapi.responses import Response
+    from . import onboard
+    if which not in ("meter", "machines"):
+        raise HTTPException(status_code=404, detail="Unknown template")
+    body = onboard.meter_template_csv() if which == "meter" else onboard.machines_template_csv()
+    return Response(body, media_type="text/csv", headers={"Content-Disposition": f'attachment; filename="{which}_template.csv"'})

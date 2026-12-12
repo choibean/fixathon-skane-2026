@@ -11,7 +11,7 @@ import { FullValue, Ladder, Outlook, RecordButton, billedMask, useExtras } from 
 
 // ---------------------------------------------------------------- types (subset of /api/automate)
 type Load = { id: string; name: string; critical: boolean; control: string; group: string; mode: string; rules: string[] };
-type Action = { slot: number; time: string; asset_id: string; name: string; control: string; via: string; mode: string; text: string; action?: string; value?: number | string | null; unit?: string };
+export type Action = { slot: number; time: string; asset_id: string; name: string; control: string; via: string; mode: string; text: string; action?: string; value?: number | string | null; unit?: string };
 type KeyTask = { time: string; slot: number; text: string; ids: string[]; schedule: boolean };
 
 /** Names "Injection Moulder 1", "Injection Moulder 2" -> "Injection Moulders 1, 2". */
@@ -24,7 +24,7 @@ function joinNames(names: string[]): string {
 const untilOf = (t: string) => t.match(/until (\d\d:\d\d)/)?.[1] ?? '00:00';
 
 /** Merge the engine's step list into a few operator tasks and set-once schedules. */
-function keyTasks(steps: Action[]): KeyTask[] {
+export function keyTasks(steps: Action[]): KeyTask[] {
   const out: KeyTask[] = [];
   const byAsset = new Map<string, Action[]>();
   steps.forEach(a => byAsset.set(a.asset_id, [...(byAsset.get(a.asset_id) ?? []), a]));
@@ -57,7 +57,7 @@ function keyTasks(steps: Action[]): KeyTask[] {
       const f = (x: number) => Math.abs(x) < 30 ? x.toFixed(1) : String(Math.round(x));
       const peak = cool ? Math.min(...v) : Math.max(...v); const low = cool ? Math.max(...v) : Math.min(...v);
       out.push({ time: sp[0].time, slot: sp[0].slot, ids: [sp[0].asset_id], schedule: true,
-        text: `${sp[0].name}: ${cool ? 'pre-cool' : 'pre-heat'} to ${f(peak)} °C overnight, then coast to ${f(low)} °C (set once as a schedule in the building system)` });
+        text: `${sp[0].name}: ${cool ? 'pre-cool' : 'pre-heat'} to ${f(peak)} °C overnight, then coast to ${f(low)} °C (the operator sets it once in the building system)` });
     }
     ivs.push(...list.filter(a => a.action === 'reduce'));
   });
@@ -69,7 +69,7 @@ function keyTasks(steps: Action[]): KeyTask[] {
     });
     const mins = ivs[0].text.match(/for (\d+) min/)?.[1] ?? '30';
     out.push({ time: ivs[0].time, slot: ivs[0].slot, ids: [...new Set(ivs.map(a => a.asset_id))], schedule: true,
-      text: `${per.join('; ')}, each for ${mins} min (one schedule in the building system)` });
+      text: `${per.join('; ')}, each for ${mins} min (the operator sets one schedule in the building system)` });
   }
   const ops = out.filter(t => !t.schedule).sort((a, b) => a.slot - b.slot).slice(0, 6);
   return [...ops, ...out.filter(t => t.schedule).sort((a, b) => a.slot - b.slot).slice(0, 2)];
@@ -156,7 +156,7 @@ function LoadLines({ routine, plan, billed }: { routine: number[]; plan: number[
 }
 
 /** The engine's action line, as a plain task for the operator. */
-function taskText(a: { text: string; mode: string }): string {
+export function taskText(a: { text: string; mode: string }): string {
   let t = a.text.replace(/^Advice to operator: /, '');
   const i = t.indexOf(': ');
   if (i < 0) return t;
