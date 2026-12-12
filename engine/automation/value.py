@@ -94,6 +94,20 @@ def _real_frame(site_ref: str) -> pd.DataFrame:
     return get_source(source).load(sid)
 
 
+def _template_source(site_ref: str) -> str:
+    """Where a template site's year comes from: a real meter day (niche sites) or synthetic."""
+    days = (f"one planned day ({TEMPLATE_DATE}) repeated on weekdays; "
+            "weekends run only fixed, critical and cold-store loads")
+    try:
+        from .site_model import load_site
+        meter = load_site(site_ref).site.meter
+    except Exception:
+        meter = None
+    if meter:
+        return f"real meter day (SINTEF, {meter['day']}) + modelled machines: {days}"
+    return f"template (synthetic): {days}"
+
+
 def load_site_year(site_ref: str, year: int | None = None, tariff_id: str | None = None) -> dict:
     """Hourly kW for one year of a site, plus the planned year for templates.
 
@@ -104,8 +118,7 @@ def load_site_year(site_ref: str, year: int | None = None, tariff_id: str | None
         y = year or TEMPLATE_YEAR
         return {"kind": "template", "name": t["name"], "hourly": _year_from_days(t["weekday_before"], t["weekend"], y),
                 "after": _year_from_days(t["weekday_after"], t["weekend"], y), "template": t,
-                "source": f"template (synthetic): one planned day ({TEMPLATE_DATE}) repeated on weekdays; "
-                          "weekends run only fixed, critical and cold-store loads"}
+                "source": _template_source(site_ref)}
     df = _real_frame(site_ref)
     h = df["kw"].dropna()
     h = h[h.index.year == year] if year else annual_billing.last_full_year(h)
