@@ -29,6 +29,10 @@ Repo: https://github.com/choibean/fixathon-skane-2026 (private). Rule: always co
 - Caveat: pre-heating only saves on the power bill where heating is **electric** (heat pumps, electric heaters). Many Swedish factories use district heating: ask at onboarding.
 - Evidence: SE4 demand rises ~83 MW per °C colder at 06–09 (`notes/research/swedish_datasets.md`), so cold mornings are also grid-stress mornings.
 
+## Headline idea (Johannes): convert the peaks into income
+A peak is a cost today. We turn it into money three ways: (1) **avoid** it (lower grid fees), (2) **move** energy to cheap SE4 hours, (3) **sell** the movable kW to E.ON's local flex market when the grid needs it. Same movable load, three income streams.
+Rough per site (Skåne, our estimates): avoided peak fees 17–34k kr/yr (median) or ~100k (≥300 kW) + flex ≈3–10k. Skåne: peak fees 14–76 MSEK/yr + flex ≈4–7 MSEK/yr (9–18 MW × ~400 kr/kW; capped by E.ON's 31 MSEK budget).
+
 ## Business model, channels and moat (draft, 12 Dec afternoon)
 **Revenue ladder:** 1 bill check (free, then share of first-year savings) → 2 automatic peak guard (subscription; AI proposes, owner approves, system carries it out, critical systems never touched) → 3 pooled flexibility sold to E.ON flex markets / Svk → 4 grid companies as channel.
 **Pricing = a percentage of measured savings (decided):** no savings, no fee. Savings measured against a counterfactual (the same days with the old routine). Working number 30% (to test 20–40%). Contractors/partners who bring a site get a cut of our share.
