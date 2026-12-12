@@ -54,26 +54,25 @@ export function Outlook({ extras }: { extras?: Extras }) {
   const days = (o?.available ? (o.days ?? o.outlook) : undefined) as Record<string, unknown>[] | undefined;
   if (!Array.isArray(days) || !days.length) return null;
   return (
-    <Card className="py-4"><CardContent className="space-y-2">
-      <div className="text-sm font-semibold">7-day outlook <span className="font-normal text-muted-foreground">· weather (SMHI, cached{o?.location ? `, ${String(o.location)}` : ''}) and peak risk</span></div>
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-7">
+    <Card className="py-3"><CardContent className="space-y-1.5">
+      <div className="text-xs font-semibold">7-day outlook <span className="font-normal text-muted-foreground">· SMHI{o?.location ? `, ${String(o.location)}` : ''} · hover a day for advice</span></div>
+      <div className="flex flex-wrap gap-1.5">
         {days.slice(0, 7).map((d, i) => {
           const risk = String(d.risk ?? d.risk_level ?? '');
           const high = /high|hög/i.test(risk) || (typeof d.risk === 'number' && d.risk >= 0.5);
           const t = d.min_temp_c ?? d.temp_min_c ?? d.temp_c ?? d.t_min;
           return (
-            <div key={i} className={cn('rounded-lg border p-2 text-xs', high && 'border-destructive/60 bg-destructive/10')}>
-              <div className="font-semibold">{String(d.weekday ?? '').slice(0, 3)} {String(d.date ?? d.day ?? '').slice(5) || `Day ${i + 1}`}</div>
-              {typeof t === 'number' && <div className="tabular-nums">{Math.round(t)} °C</div>}
-              <div className={cn(high ? 'text-destructive' : 'text-muted-foreground')}>{typeof d.risk === 'number' ? `${Math.round(d.risk * 100)} %` : risk || '—'}</div>
-              {d.advice ? <div className="mt-1 text-muted-foreground">{String(d.advice)}</div> : null}
+            <div key={i} title={d.advice ? String(d.advice) : undefined}
+              className={cn('flex items-center gap-1.5 rounded-md border px-2 py-1 text-xs tabular-nums', high && 'border-destructive/60 bg-destructive/10')}>
+              <span className="font-semibold">{String(d.weekday ?? '').slice(0, 3)} {String(d.date ?? d.day ?? '').slice(5) || `Day ${i + 1}`}</span>
+              {typeof t === 'number' && <span>{Math.round(t)}°</span>}
+              <span className={cn(high ? 'text-destructive' : 'text-muted-foreground')}>{typeof d.risk === 'number' ? `${Math.round(d.risk * 100)} %` : risk || '—'}</span>
             </div>
           );
         })}
       </div>
       {(() => { const live = (o?.live ?? o?.live_lund) as { headline?: string | null } | null | undefined;
-        return live?.headline ? <p className="text-xs"><b>Live SMHI, {String(o?.location ?? 'Lund')}:</b> {live.headline}</p> : null; })()}
-      <p className="text-[11px] text-muted-foreground">{String(o?.source ?? '')}</p>
+        return live?.headline ? <p className="text-xs text-muted-foreground"><b className="text-foreground">Next risky day:</b> {live.headline}</p> : null; })()}
     </CardContent></Card>
   );
 }
