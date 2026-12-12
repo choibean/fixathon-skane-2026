@@ -7,7 +7,19 @@ Load shifting for small and medium manufacturers: read a factory's power use, pr
 - `sim/out/` – results: `timeseries.csv` (15-min, per machine), `summary.json`, `machines.json`.
 - `data/raw/prices/` – SE1/SE3/SE4 day-ahead prices, Dec 2025–Dec 2026, 15-min (ENTSO-E via Rebase Grid API).
 - `data/fetch_raw.py` – downloads the other raw data (SMHI, Open-Meteo, JRC, OSM, Fixathon materials). Not committed: too large.
+- `Grill-me.md` – the product in one paragraph (technical).
+- `notes/product.md` – product definition: customer, problem, what it does, demo scope.
+- `notes/pitch_outline.md` – slide outline plus market and impact estimate.
+- `notes/machine_profiles.md` – typical power profiles per asset and the recommended start-up sequence.
+- `notes/tariffs_and_factcheck.md` – real 2026 business grid tariffs (Kraftringen, Öresundskraft, Kalmar, Karlshamn, Växjö, E.ON) and the Kosta/Orrefors fact-check.
+- `notes/bankruptcy_research.md` – what is (and isn't) known about bankruptcies and layoffs from energy bills; pitch-safe lines.
 - `notes/optimization_catalogue.md` – what can be optimized, from compressors to bakeries to heavy industry.
+- `data/raw/grid_stress/` – SE4 imbalance prices Nov–Dec 2026 (grid-stress signal).
+
+## Status / next steps
+- Simulation uses Kraftringen's real 2026 tariff; scheduling is a simple stagger. Next: a real optimizer (minimize billing peak under asset constraints) and asset flexibility classes (shiftable / storable / interruptible / fixed).
+- Forecast model not built yet (idea: train on the UCI steel plant 15-min data, `data/fetch_raw.py` downloads it).
+- Biggest data gap: one real customer's meter export (anonymized, with permission).
 
 ## Run
 ```
