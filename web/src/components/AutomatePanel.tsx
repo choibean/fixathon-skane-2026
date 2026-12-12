@@ -8,6 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
 import { FullValue, Ladder, Outlook, RecordButton, billedMask, useExtras } from '@/components/Extras';
+import { COLORS, Stack } from '@/components/OnboardPanel';
 
 // ---------------------------------------------------------------- types (subset of /api/automate)
 type Load = { id: string; name: string; critical: boolean; control: string; group: string; mode: string; rules: string[] };
@@ -81,6 +82,7 @@ export type Automate = {
   site: { id: string; name: string; loads: Load[]; rules: string[]; contact: string;
     meter?: { label?: string; r?: number; site?: string; backtest?: { gbm_caught: number; naive_caught: number; months: number } } | null };
   date: string; tariff: { id: string; name: string }; temp_c: number | null;
+  loads_kw?: Record<string, { routine: number[]; plan: number[] }>;
   forecast: { p50_kw: number[]; p10_kw: number[]; p90_kw: number[]; p_new_peak: number[]; p_day: number; peak_hour: number; source: string };
   summary: { routine_peak_kw: number; routine_peak_hour: number; plan_peak_kw: number; plan_peak_hour: number; peak_cut_kw: number };
   routine_kw: number[]; plan_kw: number[]; levers: Lever[];
@@ -278,6 +280,19 @@ export default function AutomatePanel() {
           </div>
 
           {/* (c) approval */}
+          {result.loads_kw && (() => {
+            const lk = result.loads_kw; const names = Object.fromEntries(result.site.loads.map(l => [l.id, l.name]));
+            const pick = (k: 'routine' | 'plan') => Object.fromEntries(Object.entries(lk).map(([id, v]) => [id, v[k]]));
+            return (
+              <Card><CardHeader><CardTitle>Machine schedule · today's routine vs tomorrow's plan</CardTitle></CardHeader><CardContent className="space-y-3">
+                <div className="grid gap-4 lg:grid-cols-2">
+                  <Stack title="Today's routine, by machine" series={pick('routine')} names={names} />
+                  <Stack title="Tomorrow's plan, by machine" series={pick('plan')} names={names} />
+                </div>
+                <div className="flex flex-wrap gap-3 text-xs">{Object.keys(lk).map((id, k) => <span key={id} className="flex items-center gap-1"><span className="inline-block size-3 rounded-sm" style={{ background: COLORS[k % COLORS.length] }} />{names[id] ?? id}</span>)}</div>
+              </CardContent></Card>
+            );
+          })()}
           <Card><CardHeader><CardTitle>3 · Checked against the owner's rules</CardTitle></CardHeader><CardContent className="space-y-3">
             <div className="flex flex-wrap items-center gap-3">
               <Badge variant={approved ? 'default' : 'destructive'} className="text-sm"><ShieldCheck />
@@ -300,6 +315,19 @@ export default function AutomatePanel() {
               const nOps = kt.filter(t => !t.schedule).length, nSch = kt.length - nOps;
               return (<>
                 <p className="text-sm font-medium">Tomorrow's key tasks <span className="font-normal text-muted-foreground">· {nOps} task{nOps === 1 ? '' : 's'} for the operator · {nSch} schedule{nSch === 1 ? '' : 's'} set once</span></p>
+                {(() => {
+                  const peakTxt = `Peak ${Math.round(result.summary.routine_peak_kw)} → ${Math.round(result.summary.plan_peak_kw)} kW`;
+                  const msg = [`Peakwise · ${result.site.name} · tasks for tomorrow (${result.date})`, peakTxt, '',
+                    ...kt.map(t => `${t.schedule ? 'Once' : t.time}  ${t.text}`), '',
+                    'Reply DONE when finished, or SKIP + task to skip one. Nothing is switched remotely.'].join('\n');
+                  return (
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Button size="sm" asChild><a href={`https://wa.me/?text=${encodeURIComponent(msg)}`} target="_blank" rel="noreferrer">Send to operator on WhatsApp</a></Button>
+                      <Button size="sm" variant="outline" asChild><a href={`mailto:?subject=${encodeURIComponent(`Tomorrow's tasks · ${result.site.name}`)}&body=${encodeURIComponent(msg)}`}>Send by email</a></Button>
+                      <span className="text-xs text-muted-foreground">Opens WhatsApp or your mail app with the message filled in; you pick the operator and press send.</span>
+                    </div>
+                  );
+                })()}
                 <ul className="space-y-1.5">
                   {kt.map((t, i) => {
                     const key = `k-${i}-${t.text}`;

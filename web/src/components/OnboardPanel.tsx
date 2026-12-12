@@ -19,7 +19,7 @@ const TARIFFS: [string, string][] = [['kraftringen', 'Kraftringen'], ['oresundsk
 const TYPES: [string, string][] = [['batch', 'start-time batch'], ['pause', 'can pause'], ['store_heat', 'store: heat'], ['store_cold', 'store: cold'], ['store_air', 'store: air'], ['fixed', 'fixed']];
 const SAMPLES = ['SAMPLE_matardata_harderi_KIT_LG18.csv', 'SAMPLE_faktura_harderi.pdf', 'SAMPLE_maskinlista_harderi.xlsx'];
 const PRIO: Record<number, string> = { 1: 'critical', 2: 'important', 3: 'normal', 4: 'flexible', 5: 'move first' };
-const COLORS = ['#3b82f6', '#f59e0b', '#10b981', '#ef4444', '#8b5cf6', '#06b6d4', '#ec4899', '#84cc16', '#f97316', '#64748b'];
+export const COLORS = ['#3b82f6', '#f59e0b', '#10b981', '#ef4444', '#8b5cf6', '#06b6d4', '#ec4899', '#84cc16', '#f97316', '#64748b'];
 const kr = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? `${Math.round(v).toLocaleString('sv-SE')} kr` : '—');
 const kwf = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? `${Math.round(v)} kW` : '—');
 
@@ -31,7 +31,7 @@ async function api<T>(path: string, body?: unknown): Promise<T> {
 }
 const toB64 = (buf: ArrayBuffer) => { let s = ''; const b = new Uint8Array(buf); for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(s); };
 
-function Stack({ title, series, names }: { title: string; series: Record<string, number[]>; names: Record<string, string> }) {
+export function Stack({ title, series, names }: { title: string; series: Record<string, number[]>; names: Record<string, string> }) {
   const ids = Object.keys(series);
   const W = 560, H = 200, L = 34, B = 18, T = 8;
   const tot = Array.from({ length: 24 }, (_, h) => ids.reduce((s, id) => s + (series[id][h] ?? 0), 0));
@@ -264,6 +264,10 @@ export default function OnboardPanel() {
       {res && (
         <div className="space-y-6">
           <SavingsSummary res={res} />
+          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-primary/40 bg-primary/5 p-4">
+            <span className="text-sm">Your data is analysed. Next: tomorrow's plan for your operator, built from your meter and machine list.</span>
+            <Button className="ml-auto" onClick={() => { history.replaceState(null, '', `?site=onboard:${slug}#automate`); window.dispatchEvent(new HashChangeEvent('hashchange')); window.scrollTo(0, 0); }}>Open tomorrow's plan →</Button>
+          </div>
           <h2 className="pt-4 text-xl font-semibold text-muted-foreground">Details</h2>
           {Object.keys(res.errors ?? {}).length > 0 && <p className="text-xs text-amber-700 dark:text-amber-400">Not available: {Object.entries(res.errors).map(([k, v]) => `${k} (${String(v).slice(0, 80)})`).join(' · ')}</p>}
           <div className="grid gap-4 md:grid-cols-3">
