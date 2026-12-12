@@ -96,7 +96,7 @@ def pool_figure():
 
 
 # --------------------------------------------------------------------------- extras (each guarded)
-LADDER = [(0, "Meter only"), (1, "Advice"), (2, "Top-3 loads automated"), (3, "Whole site"), (4, "Pooled flex")]
+LADDER = [(0, "Meter only"), (1, "Operator plan (SMS)"), (2, "Live peak warnings"), (3, "Whole-site plan + follow-up"), (4, "Pooled flex")]
 
 
 def _guard(fn):

@@ -23,7 +23,7 @@ import {Tabs,TabsContent} from '@/components/ui/tabs';
 import {TooltipProvider} from '@/components/ui/tooltip';
 
 const headings: Record<string,[string,string]> = {
-  automate:['Tonight\'s plan, carried out.','We forecast tomorrow\'s peak, plan the whole site, check the owner\'s rules and write the plan into the site\'s controls (simulated).'],
+  automate:['Tomorrow\'s plan for your operator','We forecast tomorrow\'s peak, plan the whole site within the owner\'s rules, and send the operator a short task list. The meter shows next day what was followed.'],
   real:['Real companies, Swedish tariffs.','Backtest on open meter data: would we have caught the monthly peaks, and what are they worth?'],
   optimizer:['Make every kilowatt count.','Turn flexibility into a practical plan for your facility.'],
   nilm:['Understand your load.','See the machines behind a single meter reading.'],

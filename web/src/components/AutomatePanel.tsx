@@ -93,6 +93,22 @@ function LoadLines({ routine, plan, billed }: { routine: number[]; plan: number[
   );
 }
 
+/** The engine's action line, as a plain task for the operator. */
+function taskText(a: { text: string; mode: string }): string {
+  let t = a.text.replace(/^Advice to operator: /, '');
+  const i = t.indexOf(': ');
+  if (i < 0) return t;
+  const name = t.slice(0, i), rest = t.slice(i + 2);
+  let m: RegExpMatchArray | null;
+  if ((m = rest.match(/^start at (\d\d:\d\d) \(today (\d\d:\d\d)\)/))) return `Start ${name} (instead of ${m[2]})`;
+  if ((m = rest.match(/^on at (.+?) until (\d\d:\d\d)(.*)$/))) return `Switch on ${name} (${m[1]}) and leave it on until ${m[2]}${m[3]}`;
+  if ((m = rest.match(/^off until (\d\d:\d\d)(.*)$/))) return `Switch off ${name} until ${m[1]}${m[2]}`;
+  if ((m = rest.match(/^VSD (\d+)% for (\d+) min/))) return `Set ${name} to ${m[1]}% for ${m[2]} min`;
+  if ((m = rest.match(/^back to (\d+)%/))) return `Set ${name} back to ${m[1]}%`;
+  if ((m = rest.match(/^setpoint ([\d.\-]+) (°C)(.*)$/))) { const v = Number(m[1]); return `Set ${name} to ${Math.abs(v) < 30 ? v.toFixed(1) : Math.round(v)} ${m[2]}${m[3]}`; }
+  return `${name}: ${rest}`;
+}
+
 function Stat({ label, value, sub, strong }: { label: string; value: string; sub?: string; strong?: boolean }) {
   return (
     <div className={cn('rounded-lg border p-3', strong && 'border-primary/40 bg-primary/5')}>
@@ -114,6 +130,7 @@ export default function AutomatePanel() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [pool, setPool] = useState<Pool>();
+  const [done, setDone] = useState<Record<string, boolean>>({});
   const extras = useExtras(site, tariff, date, cold);
   const billed = billedMask(extras?.billed_hours);
 
@@ -124,7 +141,7 @@ export default function AutomatePanel() {
     } catch (e) { setError(e instanceof Error ? e.message : String(e)); }
     finally { setBusy(false); }
   }
-  useEffect(() => { setHeld({}); void run({}); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [site, tariff, date, cold]);
+  useEffect(() => { setHeld({}); setDone({}); void run({}); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [site, tariff, date, cold]);
   useEffect(() => {
     let alive = true;
     const tick = async () => {
@@ -154,7 +171,7 @@ export default function AutomatePanel() {
           <select className={selectCls} value={date} onChange={e => setDate(e.target.value)}>{DATES.map(d => <option key={d}>{d}</option>)}</select></label>
         <Button variant={cold ? 'default' : 'outline'} onClick={() => setCold(c => !c)} aria-pressed={cold}><Snowflake />{cold ? 'Cold morning' : 'Normal day'}</Button>
         <Button onClick={() => void run()} disabled={busy}><Zap />{busy ? 'Planning…' : 'Plan tomorrow'}</Button>
-        <span className="ml-auto text-xs text-muted-foreground">Demo sites are synthetic · real SE4 prices · <b>simulated control</b>: writes are logged, not sent</span>
+        <span className="ml-auto text-xs text-muted-foreground">Demo sites are synthetic · real SE4 prices · <b>the operator carries out the tasks</b>; nothing is switched remotely</span>
       </CardContent></Card>
 
       <Ladder extras={extras} />
@@ -184,37 +201,44 @@ export default function AutomatePanel() {
           </div>
 
           {/* (c) approval */}
-          <Card><CardHeader><CardTitle>3 · Approval</CardTitle></CardHeader><CardContent className="space-y-3">
+          <Card><CardHeader><CardTitle>3 · Checked against the owner's rules</CardTitle></CardHeader><CardContent className="space-y-3">
             <div className="flex flex-wrap items-center gap-3">
               <Badge variant={approved ? 'default' : 'destructive'} className="text-sm"><ShieldCheck />
-                {approved ? 'Auto-approved inside the owner\'s rules' : 'Blocked: nothing written, site runs as today'}</Badge>
-              <span className="text-xs text-muted-foreground">Rules set once by the owner at setup · the engine never asks in the daily flow</span>
+                {approved ? 'Every task is inside the owner\'s rules' : 'No plan for tomorrow: the site runs as today'}</Badge>
+              <span className="text-xs text-muted-foreground">Rules set once by the owner at setup · tasks that would break a rule are left out</span>
             </div>
-            {Object.keys(held).length > 0 && <p className="text-sm text-muted-foreground">Override on site: {Object.keys(held).map(id => result.site.loads.find(l => l.id === id)?.name ?? id).join(', ')} kept as today, plan re-made around it. <button className="text-primary hover:underline" onClick={() => { setHeld({}); void run({}); }}>undo</button></p>}
-            {result.approval.note && <p className="flex gap-2 text-sm text-amber-700 dark:text-amber-400"><MessageSquare className="mt-0.5 size-4 shrink-0" />{result.approval.note}</p>}
+            {Object.keys(held).length > 0 && <p className="text-sm text-muted-foreground">Skipped by the operator: {Object.keys(held).map(id => result.site.loads.find(l => l.id === id)?.name ?? id).join(', ')} kept as today, plan re-made around it. <button className="text-primary hover:underline" onClick={() => { setHeld({}); void run({}); }}>undo</button></p>}
+            {result.approval.note && <p className="flex gap-2 text-sm text-amber-700 dark:text-amber-400"><MessageSquare className="mt-0.5 size-4 shrink-0" />{result.approval.note.replace(/^Auto-approved: (\d+) changes? dropped/, (_, n) => `Left out of the plan: ${n} task${n === '1' ? '' : 's'} that would break the owner's rules`)}</p>}
             <ul className="grid gap-1 text-sm sm:grid-cols-2">
               {result.approval.checks.filter(c => c.ok).map((c, i) => (
                 <li key={i} className={cn('flex gap-2', !c.ok && 'text-destructive')}><span>{c.ok ? '✓' : '✗'}</span>{c.text}</li>))}
             </ul>
           </CardContent></Card>
 
-          {/* (d) action log */}
-          <Card><CardHeader><CardTitle>4 · Carried out tonight (simulated control writes)</CardTitle></CardHeader><CardContent className="space-y-4">
-            {!approved ? <p className="text-sm text-muted-foreground">Nothing is written until the plan is approved.</p> : (
-              <ol className="relative space-y-1 border-l pl-4">
-                {[...result.actions, ...result.advice].sort((a, b) => a.slot - b.slot).map((a, i) => (
-                  <li key={i} className="flex flex-wrap items-baseline gap-x-3 text-sm">
-                    <span className="w-12 font-mono tabular-nums text-muted-foreground">{a.time}</span>
-                    <span className={cn(a.mode === 'advice' && 'italic text-amber-700 dark:text-amber-400')}>{a.text}</span>
-                    <span className="text-[11px] text-muted-foreground">{a.mode === 'advice' ? 'person (no connectable control)' : `via ${a.via} · logged`}</span>
-                    {a.mode !== 'advice' && !held[a.asset_id] && <button className="text-[11px] text-primary underline-offset-2 hover:underline" onClick={() => hold(a.asset_id)}>override: keep as today</button>}
-                  </li>))}
-              </ol>
+          {/* (d) operator tasks */}
+          <Card><CardHeader><CardTitle>4 · Tomorrow's tasks for the operator <span className="text-sm font-normal text-muted-foreground">(sent by SMS/Teams at 17:00)</span></CardTitle></CardHeader><CardContent className="space-y-4">
+            {!approved ? <p className="text-sm text-muted-foreground">No tasks: no plan inside the owner's rules was found, so the site runs as today.</p> : (
+              <ul className="space-y-1">
+                {[...result.actions, ...result.advice].sort((a, b) => a.slot - b.slot).map((a, i) => {
+                  const key = `${a.time}-${a.asset_id}-${i}`;
+                  return (
+                    <li key={key} className="flex flex-wrap items-center gap-x-3 text-sm">
+                      <label className="flex cursor-pointer items-center gap-3">
+                        <input type="checkbox" className="size-4 accent-primary" checked={!!done[key]} onChange={e => setDone(d => ({ ...d, [key]: e.target.checked }))} />
+                        <span className="w-12 font-mono tabular-nums text-muted-foreground">{a.time}</span>
+                        <span className={cn(done[key] && 'text-muted-foreground line-through')}>{taskText(a)}</span>
+                      </label>
+                      {done[key] && <span className="text-[11px] text-muted-foreground">done</span>}
+                      {a.mode !== 'advice' && !held[a.asset_id] && <button className="text-[11px] text-primary underline-offset-2 hover:underline" onClick={() => hold(a.asset_id)}>skip this task</button>}
+                    </li>);
+                })}
+              </ul>
             )}
             <div className="flex flex-wrap gap-2 text-sm">
-              <span className="text-muted-foreground">Untouched (critical / never touch):</span>
+              <span className="text-muted-foreground">Never touch (critical, no tasks):</span>
               {untouched.map(l => <Badge key={l.id} variant="outline">{l.name}</Badge>)}
             </div>
+            <p className="rounded-lg border border-dashed p-3 text-sm"><b>Follow-up (next morning):</b> measured from the meter: which tasks were followed and the kr saved. Unfollowed tasks are shown, and the plan learns.</p>
           </CardContent></Card>
 
           {/* (e) results */}
@@ -238,7 +262,7 @@ export default function AutomatePanel() {
                 </div>
               );
             })()}
-            <p className="text-[11px] text-muted-foreground">Saved today: {kr(m.today_kr_saved)}. Counterfactual = the same day with the site's old routine. Annual figures assume similar days; estimate.</p>
+            <p className="text-[11px] text-muted-foreground">Saved today: {kr(m.today_kr_saved)}. Counterfactual = the same day with the site's old routine. Annual figures assume similar days; estimate. Assumes the operator follows the plan; at 50 % follow-through, about half.</p>
           </CardContent></Card>
         </div>
       )}
