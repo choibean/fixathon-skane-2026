@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Peakshift · one morning, one decision</title>
+<title>Peakwise · one morning, one decision</title>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{--night:#03060d;--panel:#0b1626;--line:rgba(150,190,255,.14);--ink:#e8eef8;--mute:rgba(232,238,248,.55);--faint:rgba(232,238,248,.3);
@@ -101,7 +101,7 @@ background:linear-gradient(rgba(62,230,255,.05) 1px,transparent 1px) 0 0/30px 30
 </head>
 <body class="lens-see">
 <div class="progress" id="prog"></div>
-<div class="top"><div class="logo">peak<b>shift</b></div>
+<div class="top"><div class="logo">peak<b>wise</b></div>
   <div class="lens" id="lens"><button data-l="see" class="on">What the customer sees</button><button data-l="behind">Behind the scenes</button><button data-l="value">Value created</button></div></div>
 
 <div class="story">
@@ -118,10 +118,12 @@ background:linear-gradient(rgba(62,230,255,.05) 1px,transparent 1px) 0 0/30px 30
 
   <div class="step" data-s="2"><div class="k">The real problem</div><h2>Nobody knows<br>it <em>happened.</em></h2>
     <p>No energy manager. Nobody knows the power contract. The data exists, in the meter, the machines, the production plan, but nobody puts it together.</p>
-    <p><b>The technology exists. What's missing is execution.</b></p></div>
+    <p><b>3 hours a year decide 27–46% of the electricity bill</b> in five real factories we analysed. And <b>up to 43%</b> of their electricity is used when nobody is working.</p>
+    <p><b>The technology exists. What's missing is execution.</b></p>
+    <div class="bh"><b>Real data:</b> 15-minute load from 5 anonymous factories (KIT, CC BY 4.0) on real SE4 2025 prices. 12 peak quarter-hours a year set the peak charge. Tariff assumed at a typical southern-Swedish level <span class="tag s">to verify</span>.</div></div>
 
-  <div class="step" data-s="3"><div class="k">Step 1 · Onboarding · 5 minutes</div><h2>Two files in.<br><em class="g">We find the rest.</em></h2>
-    <p>The owner drops the meter export from the grid company's website and a photo of an invoice. We read the contract, find the grid company and load its tariff.</p>
+  <div class="step" data-s="3"><div class="k">Step 1 · Onboarding · about an hour, once</div><h2>Three files in.<br><em class="g">We find the rest.</em></h2>
+    <p>The owner drops the meter export from the grid company's website, one invoice and the machine list they already have, in any Excel layout. We read the contract, find the grid company and load its tariff.</p>
     <p>"You're on Kraftringen, ~220 kW. Correct?" <b>Yes.</b></p>
     <div class="bh"><b>Parse</b> 8,760 hourly rows · <b>AI reads the invoice</b> (grid co., tariff, fuse, subscribed kW) · missing fields inferred from the meter, flagged "estimated" · <b>tariff</b> loaded from our library <span class="tag s">FAKE customer</span></div></div>
 
@@ -147,13 +149,15 @@ background:linear-gradient(rgba(62,230,255,.05) 1px,transparent 1px) 0 0/30px 30
     <p><b id="t_save">13,500 kr</b> less in peak fees this month. No battery. No installation.</p>
     <div class="vl" id="t_year"></div></div>
 
-  <div class="step" data-s="9"><div class="k">Proof before purchase</div><h2>12 hours set last year's bill.<br><em class="g">We'd have caught 9.</em></h2>
+  <div class="step" data-s="9"><div class="k">Proof before purchase</div><h2>12 hours set last year's bill.<br><em class="g">We see them coming.</em></h2>
     <p>Before they pay anything, we replay their last 12 months with only the data available the evening before each peak.</p>
+    <p>Tested on <b>23 real plants</b>: peak error <b>42% vs 50%</b> for the usual method, and <b>half the false alarms</b> (3.8 vs 7.3 a month).</p>
     <div class="bh"><b>Backtest:</b> each month's billing hour; caught = flagged ≥35% risk the evening before; savings = optimizer's plan on that day. Missed peaks are shown with the reason <span class="tag s">illustrative, FAKE customer</span></div>
     <div class="vl" id="t_back"></div></div>
 
-  <div class="step" data-s="10"><div class="k">Zoom out · Skåne</div><h2>800 factories.<br><em class="g">20–50 MW</em> back to the grid.</h2>
-    <p>E.ON has requests for 1,000 MW more in Skåne. New grid takes 7–15 years. Shifting a start time takes one evening.</p>
+  <div class="step" data-s="10"><div class="k">Zoom out · Skåne → Europe</div><h2>Three niches.<br><em class="g">Up to ~1 GW</em> off Europe's peak.</h2>
+    <p>Injection moulding, heat treatment and industrial laundries: <b>380–960 MW</b> lower peak across the EU, almost a nuclear reactor's worth of capacity, and <b>0.8–1.9 TWh</b> saved a year. New grid takes 7–15 years. Shifting a start time takes one evening.</p>
+    <p>One heat treatment plant: <b>~229,000 kr a year</b>, about 9% of its energy bill.</p>
     <div class="vl">Sweden: ~5,700 small and mid-sized manufacturers · ~230–410 MSEK/year in avoidable peak fees · reinforcement costs 330–451 kr/kW → 20–50 MW ≈ 7–23 MSEK of grid not built.</div>
     <div class="bh"><b>Sources:</b> SCB firm counts; E.ON queue and 7–15 years (Länsstyrelsen Skåne, Ei report); 330–451 kr/kW (Energiforsk / Power Circle). 20–50 MW = 800 firms × 24–66 kW (our estimate). See notes/grid_capacity_without_new_grid.md</div></div>
 </div>
@@ -167,7 +171,7 @@ background:linear-gradient(rgba(62,230,255,.05) 1px,transparent 1px) 0 0/30px 30
     <div class="fcard" id="fb"><div class="ic">PDF</div><div>invoice_nov.pdf<br><span style="color:var(--mute)">grid invoice</span></div></div>
     <div class="ctr" id="ctr"><span>grid co.</span> Kraftringen Nät<br><span>tariff</span> Effektabonnemang<br><span>fuse</span> 400 A<br><span>subscribed</span> ≈ 220 kW <span style="color:var(--amber)">(est.)</span></div></div>
   <div class="layer fan hide" id="fanL"><canvas id="fan" width="1400" height="520" style="width:100%;height:100%"></canvas></div>
-  <div class="layer phone hide" id="phone"><div class="hdr">Peakshift<small>to: Anders, shift lead</small></div><div class="msgs" id="msgs"></div></div>
+  <div class="layer phone hide" id="phone"><div class="hdr">Peakwise<small>to: Anders, shift lead</small></div><div class="msgs" id="msgs"></div></div>
   <div class="layer ruleui hide" id="ruleui"><input id="ruleIn" placeholder='e.g. "compressor 2 must run before 06:30"'><div class="chips" id="chips"></div><div class="out" id="ruleOut"></div></div>
   <div class="layer bignum hide" id="bn"></div>
   <div class="layer months hide" id="months"></div>
@@ -176,7 +180,7 @@ background:linear-gradient(rgba(62,230,255,.05) 1px,transparent 1px) 0 0/30px 30
 </div>
 
 <div class="end"><h2>The technology exists.<br><em>We bring the execution.</em></h2>
-  <p style="color:var(--mute);max-width:640px">Forecast tomorrow's peak. Create the optimized schedule. One message to the operator. Measured savings.</p>
+  <p style="color:var(--mute);max-width:640px">Forecast tomorrow's peak. Create the optimized schedule. One message to the operator. Measured savings. Nothing to install, paid only from what we save.</p>
   <div class="truth"><span class="r">✔ Real: SE4 prices, grid stress, load (Rebase Grid API)</span><span class="r">✔ Real: Kraftringen 2026 tariff</span><span class="s">◌ Simulated: the factory (presentation stage), the customer (FAKE)</span><span class="s">◌ Illustrative: 12-month backtest</span></div>
   <p style="font:11px var(--mono);color:var(--faint);margin-top:20px;max-width:900px" id="src"></p></div>
 
@@ -190,7 +194,7 @@ const eB = E.evaluate(BASE, price), eS = E.evaluate(SMART, price), SAVE = eB.fee
 $('src').textContent = D.sources; $('t_bpeak').textContent = fmt(eB.peak) + ' kW'; $('t_bfee').textContent = fmt(eB.fees) + ' kr'; $('t_speak').textContent = fmt(eS.peak) + ' kW';
 $('t_save').textContent = fmt(SAVE) + ' kr'; $('t_ms').textContent = OPT_MS; $('t_up').textContent = fmt(Math.max(...D.upreg_eur_mwh));
 const cut = eB.peak - eS.peak, yr = E.KR.fixed * cut * 12 + E.KR.power * cut * 5;
-$('t_year').textContent = `This factory: −${fmt(cut)} kW · ≈ ${fmt(yr)} kr/year (fixed fee all 12 months, power fee Nov–Mar). Price ≈ 20–25k kr/year → customer keeps most of it.`;
+$('t_year').textContent = `This factory: −${fmt(cut)} kW · ≈ ${fmt(yr)} kr/year (fixed fee all 12 months, power fee Nov–Mar). We take 30% of what we measurably save. The customer keeps 70%. No saving, no fee.`;
 
 // lens
 $('lens').onclick = e => { const l = e.target.dataset.l; if (!l) return; document.body.className = document.body.className.replace(/lens-\w+/, 'lens-' + l); [...$('lens').children].forEach(b => b.classList.toggle('on', b === e.target)); };
