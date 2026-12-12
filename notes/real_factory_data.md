@@ -26,3 +26,10 @@ Attribution needed on any slide: "Data: Open Power System Data / CoSSMic project
 ## What it means for the pitch
 - Real data does NOT back "06:00 sets your bill" for this site. Safer line: "Your bill is set by the few hours when machines overlap." Keep 06:00 only as the simulated example, or confirm with William's customer.
 - Money and MW from real data are lower than from our simulations. Use real numbers once William's customer data is in.
+
+## Findings, KIT "Load profile data of 50 industrial plants in Germany" (Zenodo 3899018, CC BY 4.0)
+URL: https://zenodo.org/records/3899018 (Braeuer, KIT). 15-min average kW, 20 plants 2016 + 30 plants 2017, one year each. Sectors not named. Local copy: `data/raw/open_factory/kit_50plants/`.
+- 24 of 50 plants have peaks in our range (50 kW–2 MW). Median peak 111 kW. (2017 LG 27 and LG 28 are identical columns: count once.)
+- **When monthly billing peaks happen (288 plant-months): 70% at 09–15, 19% at 06–09, 8% at 15–21, 2% night. 88% on weekdays.** So the peak is usually mid-morning/midday, not shift start. Same pattern as CoSSMic site 3.
+- Conservative room to shave (month's top day minus its 5th-highest day): median 8 kW = 6% of peak (range 3–15%). Median plant ≈ 13k kr/yr at Kraftringen's ~1,620 kr/kW/yr. Bigger plants: 20–120 kW.
+- Caveat: this metric only counts "avoid the one bad day". It ignores flattening the peak hour inside every day (staggering, storable loads), which is what the optimizer does, so real potential is likely higher. Needs a per-plant re-schedule estimate, not done yet.
