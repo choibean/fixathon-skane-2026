@@ -31,6 +31,9 @@ Repo: https://github.com/choibean/fixathon-skane-2026 (private). Rule: always co
 
 ## Business model, channels and moat (draft, 12 Dec afternoon)
 **Revenue ladder:** 1 bill check (free, then share of first-year savings) → 2 automatic peak guard (subscription; AI proposes, owner approves, system carries it out, critical systems never touched) → 3 pooled flexibility sold to E.ON flex markets / Svk → 4 grid companies as channel.
+**Pricing = a percentage of measured savings (decided):** no savings, no fee. Savings measured against a counterfactual (the same days with the old routine). Working number 30% (to test 20–40%). Contractors/partners who bring a site get a cut of our share.
+- What it means with real-data savings: median firm 18–36k kr/yr saved → we earn ≈5–11k; sites ≥300 kW ≈100k saved → ≈30k. Skåne at 30%: ≈4–23 MSEK/yr; Sweden ≈18–126 MSEK/yr (our estimate).
+- Customer keeps 70% and takes no risk; big sites carry the business, so sell there first.
 **Energy contracts (add to bill check + plan):**
 - Grid contract: right-size subscribed kW, avoid overuse penalties, check fuse/tariff type, reactive power.
 - Electricity supply contract: spot vs fixed vs monthly average. Spot customers also gain from moving load to cheap SE4 hours; fixed-price customers gain only on grid fees. Recommend the contract that fits the site's load shape; later earn referral/broker fees from electricity retailers.
