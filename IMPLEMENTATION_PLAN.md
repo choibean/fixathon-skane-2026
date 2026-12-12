@@ -1,5 +1,7 @@
 # Implementation Plan: Software-Only Peak-Management Engine (Fixathon Skåne 2026)
 
+> **Positioning (team decision, 2026-12-12):** The technology exists: ABB and others sell energy management, drives and controllers to large industry. What small and mid-sized businesses lack is **execution**: no energy manager, they don't know their power contract, and nobody connects meter, machines and production plan. **We are the execution layer for small businesses**: we find their contract, find their peaks, and tell the operator exactly what to do tomorrow, on the equipment they already have (ABB drives and controllers included). Complement to ABB, not a competitor. Track 2A (ABB), using Rebase data.
+
 This document is the complete technical blueprint and step-by-step execution plan for the **Fixathon Skåne 2026** MVP. It builds directly on the existing repository data (`data/raw/prices/SE-SE4.json`, `data/raw/grid_stress/SE4_insufficient_balance_entsoe.json`, `notes/tariffs_and_factcheck.md`) and upgrades `sim/simulate_factory.py` into a generic, constraint-based peak-management engine with an interactive web demo.
 
 ---

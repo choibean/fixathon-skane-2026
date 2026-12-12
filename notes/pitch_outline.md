@@ -1,5 +1,7 @@
 # Pitch outline (draft) – the energy peak problem
 
+> **Positioning (team decision, 2026-12-12):** The technology exists: ABB and others sell energy management, drives and controllers to large industry. What small and mid-sized businesses lack is **execution**: no energy manager, they don't know their power contract, and nobody connects meter, machines and production plan. **We are the execution layer for small businesses**: we find their contract, find their peaks, and tell the operator exactly what to do tomorrow, on the equipment they already have (ABB drives and controllers included). Complement to ABB, not a competitor. Track 2A (ABB), using Rebase data.
+
 ## Positioning
 We work at the END of the grid: the users, not the distributors. Making thousands of small users smarter takes pressure off the whole system, and it turns into real money for each company.
 
