@@ -114,3 +114,9 @@ Replaces "automate the whole site" and "approval fully automatic" as the product
 - Pitch: "No control, no risk to production: your operator stays in charge, we tell them exactly what to do and prove what it saved."
 
 - **No automation at all (decided ~15:50).** No machine connection or control; the edge agent was dropped. Product = upload meter data, bill and machine list → operator plan + savings + energy record.
+
+## DECISION ~16:50: the three niches (supersedes the "plastics, cold storage, heat treatment" line above)
+- **Injection moulding, heat treatment, industrial laundry.** The demo leads with injection moulding (Johannes's call), even though heat treatment saves the most.
+- Data: real meter curves from comparable factories anywhere in Europe (now SINTEF/CINELDI, Norway, CC BY 4.0), with our modelled machines placed inside the real day. **Swedish rules are always applied:** Kraftringen/Öresundskraft tariffs, SE4 prices and Swedish weather (SMHI).
+- On stage say "a real meter curve from a comparable factory". Never say "a Swedish moulder's data".
+- Plastics, bakery and cold storage stay in the code only as extras. They are not niches.
