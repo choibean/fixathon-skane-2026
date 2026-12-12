@@ -1,0 +1,31 @@
+# HANDOFF (2026-12-12, ~14:00) – read this first after /compact
+
+Fixathon Skåne 2026, Team 4 (Johannes, William Kalläne, Johan Källstrand, William Lundin; Rasmus Alpsten wrote the plan).
+Submit by **17:45** (Google Slides deck + prototype link; video dropped for now). Jury at tables 17:45–18:30 (~6 min), top 3 pitch 18:45 (4+4 min).
+Repo: https://github.com/choibean/fixathon-skane-2026 (private). Rule: always commit + push. Build only in ONE place.
+
+## Decisions made today
+- **Product:** forecast tomorrow's peak → create the optimized schedule → one message to the operator → measured savings. Software only, advice never control, no sensors/batteries.
+- **Positioning:** "The technology exists (ABB etc.). What small businesses lack is execution." Track 2A (ABB), using Rebase data. Complement to ABB, not competitor.
+- **Digital twin = presentation stage only**, not the product. Do not pitch "we build digital twins".
+- **Customers don't know their power contract** → contract finder (invoice photo + address → grid co., tariff, subscribed kW; else infer from meter, flagged "estimated").
+- **Hook:** "We'd have caught X of your 12 monthly peaks, which cost Y kr" (backtest with only evening-before data; missed peaks shown).
+- **Demo data:** 3 FAKE customers (plastics/bakery/cold storage) + 8-week pilot Jan–Feb 2026 (plan section 9b, Phase 4b).
+- **Numbers to use:** Skåne **20–50 MW** (≈800 firms × 24–66 kW). **Never use 12–36 MW.** Sweden ≈5,700 SMEs (SCB), ≈230–410 MSEK/yr avoidable peak fees. Price ≈20–25k kr/yr or 30% of savings (NOT 45k). Korean UCI steel plant: not in pitch (Korea).
+- Video: not now.
+
+## Where things are
+- `IMPLEMENTATION_PLAN.md` – the build plan (engine/ api/ web/, MILP, forecaster, NILM, savings, operator plan, FastAPI, React) + positioning + 9b demo/pilot/contract finder/backtest. Nobody has started engine/ code yet (only `engine/config/templates/plastics_factory.json`, `engine/TWIN.md`). Team tracks proposed: 1 engine, 2 intelligence, 3 API+web, 4 story+visuals. Open: chiller precedence rule infeasible (see template `_open_questions`).
+- `showcase/` – presentation site: `index.html` (scrollytelling v1, 11 steps, lens switch customer/behind/value), `engine.js` (in-browser model: baseline 285 kW → optimized 182 kW, ~13.5k kr/month, solves in ~3 ms, EN/SV rule parser), `data.js` from `build_data.py` (template + real SE4 9 Dec 2026 prices, eSett up-reg 1,960 €/MWh at 08:00, SE4 load).
+- `notes/product_flow.md` – what the customer sees / behind the scenes / result, per moment.
+- `notes/grid_capacity_without_new_grid.md` – E.ON 1,000 MW queue in Skåne, 7–15 yrs to build grid, 330–451 kr/kW, E.ON flex markets 31 MSEK / >70 MW, power tariffs optional from 2027, no public DSO capacity maps.
+- `data/raw/rebase/SE-SE4/` – 16 real SE4 series Nov 1–Dec 12 2026 (SE4 imports every quarter-hour; own generation 47% of load; morning ramp 2,698→3,264 MW 05→07).
+- `notes/research/` (other session) – SCB firm counts, root causes, EU APIs. `archive/` – old sim/, twins/, twin/ (reference only).
+- Pitch USP guide (pasted by Johannes) fact-checked in chat: fix 12–36 MW, 45k price, "43 real machines", Eneryield "partner", verify ABB 2026 survey + "800 companies April 2027" + "data hub cancelled".
+
+## NEXT BUILD (Johannes's latest feedback on showcase v1)
+- v1 is **too "dashboard" / "Claude-fied"**: panels, KPI numbers, mono labels everywhere.
+- Wanted: **a real floor-plan visualization** of the factory (top-down architectural plan: walls, halls, machines drawn as equipment, cables/pipes to the grid meter, people/shift), and **an interactive map of what's actually happening**, scrollytelling style: scroll drives time and the story; things move and flow on the plan (power flowing through cables, heat-ups glowing, the meter at the gate, the schedule shifting machines in time, the SMS arriving), not cards and charts.
+- Keep the three lenses (customer sees / behind the scenes for presenters / value created) and make super clear: we forecast tomorrow's peak, we create the optimized schedule, operator decides, real vs simulated.
+- Real facility data later (cosmetics client meter export, with permission); 3D models later.
+- Reuse `showcase/engine.js` + `data.js` (do not start a parallel engine). Build in `showcase/`.
