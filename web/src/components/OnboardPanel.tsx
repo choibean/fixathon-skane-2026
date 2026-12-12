@@ -224,9 +224,9 @@ export default function OnboardPanel() {
           <Picker label="Open existing company" value="" placeholder={companies.length ? 'Choose…' : 'none saved yet'} disabled={!companies.length}
             options={companies.map(c => ({ id: c.slug, name: c.name }))} onChange={v => void open(v)} />
           <Button onClick={() => fileRef.current?.click()} disabled={!!busy}><FileUp />Upload your files</Button>
-          <Button variant="secondary" onClick={() => void samples()} disabled={!!busy}><Sparkles />Load dummy data</Button>
+          <Button variant="secondary" onClick={() => void samples()} disabled={!!busy}><Sparkles />Load real data</Button>
         </div>
-        <p className="text-sm text-muted-foreground">No files at hand? Click <b>Load dummy data</b> to test with a sample heat-treatment company: real meter data, one bill and a machine list.</p>
+        <p className="text-sm text-muted-foreground">No files at hand? Click <b>Load real data</b> to test with a real heat-treatment plant’s meter data, plus a sample bill and machine list that fit it.</p>
         <button type="button" onDragOver={e => e.preventDefault()} onDrop={e => { e.preventDefault(); void onPick(e.dataTransfer.files); }} onClick={() => fileRef.current?.click()}
           className="group flex w-full flex-col items-center gap-2 rounded-2xl border-2 border-dashed bg-background px-4 py-10 text-center transition-colors hover:border-primary hover:bg-primary/5 dark:bg-muted/40">
           <span aria-hidden className="mb-2 grid size-12 place-items-center rounded-full bg-primary/10 text-primary transition-transform duration-300 group-hover:-translate-y-1"><FileUp className="size-6" /></span>
