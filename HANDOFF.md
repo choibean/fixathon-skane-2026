@@ -152,3 +152,11 @@ Replaces "automate the whole site" and "approval fully automatic" as the product
   - **Pro:** sub-meters, machine logs, maintenance records.
 - Nothing is reported daily: a power of attorney signed once, an invoice email rule, automatic exports, and a tap only when we ask.
 - The demo's Get started covers the Start level, as uploads: meter CSV, bill PDF, machine list.
+
+## DECISION ~16:50: one offer, no tiers
+- "We offer the whole thing at once... no dumb product offerings" (Johannes).
+- One offer: the full package for 30% of measured savings.
+- Start/Plus/Pro and the 0–4 ladder are removed from the app. Don't show them in the deck either.
+- `notes/client_data_needed.md` keeps its levels only as an internal note on which data unlocks what. They are not products.
+- The sign-in page opens with "Continue in demo version".
+- The "Looks right" ticks are gone, so Analyse runs straight away.
