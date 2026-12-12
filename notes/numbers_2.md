@@ -72,6 +72,25 @@ Skåne alone: 2–5 MW (niches), 9–18 MW (all SME manufacturers).
 | All qualified | 20–50 MW / 400–1,050 MW | 80–200 GWh / 1.6–3 TWh | 55–140 GWh / 1.1–2.1 TWh |
 | All SME manufacturers | 50–130 MW / 3.4–7.2 GW | 0.3–0.6 TWh / 20–40 TWh | 0.2–0.4 TWh / 14–28 TWh |
 
+### Upper limit: our software at full penetration (high end of every range)
+Scope: all SME manufacturers (10–249 employees), every site using us and following the plan.
+
+| | Sweden | EU |
+|---|---|---|
+| Sites | 4,455 | 311,000 |
+| Customer savings per year, peaks + cheaper hours | 420 MSEK | €2.6 bn |
+| Customer savings per year, full package (×1.8, derived) | ~760 MSEK | ~€4.7 bn |
+| **Our 30% per year, peaks + cheaper hours** | **~126 MSEK** | **~€0.78 bn** |
+| **Our 30% per year, full package (derived)** | **~230 MSEK** | **~€1.4 bn** |
+| Peak lowered | 130 MW | 7.2 GW |
+| Energy saved per year | 0.4 TWh | 28 TWh |
+| Energy moved out of peak hours per year | 0.6 TWh | 40 TWh |
+
+- **How the full package is derived:** in the three niches the full package is 1.5–1.8× the peaks-only figure (€118–310M vs €80–171M). The 1.8× upper end is applied here. This row was not modelled separately.
+- **Not included:** large manufacturers (250+ employees), other sectors such as labs, greenhouses and cold storage, and flex income. The true ceiling is higher, but we haven't sized it.
+- **Line:** "At the top end, across all small and mid-sized manufacturers in Europe: about 28 TWh saved a year, over 7 GW off the peak, and €4.7 bn back to factories. Our share: about €1.4 bn a year."
+- **Use with care:** this is a ceiling, not a forecast. Lead with the three-niche figures.
+
 ### Skåne and partial adoption
 - Skåne (~18% of Swedish manufacturers): 2–5 MW from the three niches, 4–9 MW from all qualified manufacturers, 9–18 MW from all SME manufacturers.
 - 20% adoption in the EU, three niches: about 76–190 MW (Johan's analysis: 80–120 MW).
