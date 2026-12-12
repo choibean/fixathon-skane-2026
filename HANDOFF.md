@@ -131,3 +131,15 @@ Replaces "automate the whole site" and "approval fully automatic" as the product
   - Niches: they add metal job shops. We keep three.
   - The energy-mapping law is a proposal, from 1 April 2027 at the earliest. Never "must".
 - Keep the REAL / MODEL / ILLUSTRATIVE labels visible wherever these figures appear.
+
+## DECISION ~16:30: step one is maximum market reach, not automation
+- **Step 1 product:** meter data + bill + machine list → evening task list and set-once changes. Nothing installed, no machine connection, no integration. It works for any site with a kW tariff, so the three niches are where we start selling, not a limit on the product.
+- **Remove friction everywhere:**
+  - a free first analysis from 12 months of meter data, under a power of attorney
+  - no upfront cost: we take 30% of measured savings
+  - the customer spends about 1 hour once
+- **Later:**
+  - live warnings from the meter
+  - a box on site for customers who want automation
+  - pooled flex
+- **Stage line:** "Step one isn't automation. It's getting into thousands of factories with nothing to install."

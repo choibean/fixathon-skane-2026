@@ -20,6 +20,8 @@ Numbers are from /api/automate on 9 Dec 2026 with the Kraftringen tariff. **One 
 - **Other niches:** injection moulding (LG14), 290 → 270 kW, about 54,000 kr/yr. Laundry (LG29), 105 → 98 kW, about 23,000 kr/yr. "Bigger, peakier sites save more. That's who we sell to first."
 - **Get started tab:** press **Analyse** on the sample files. The five engine steps light up: read, predict, plan, check, measure.
 
+**If asked "why not automate?":** "Step one isn't automation. It's getting into thousands of factories with nothing to install. A free analysis from the meter data, a short task list for the operator, and we only get paid from what we save. Automation is an option later, for the customers who want it."
+
 **If asked "is this real data?":** "Yes. Every load curve is a real factory from one public dataset, KIT's 50 German industrial plants, billed under real Swedish 2026 tariffs and SE4 prices. The machine split inside each curve is modelled. The industry match is by load shape, because the dataset is anonymous. Today the operator carries out the plan. Later, a small box on site can do it automatically."
 
 **If asked "how good is the forecast?":** "On 23 real factories, tested as if it were 17:00 the day before: more accurate than a simple rule (42 vs 50 percent daily peak error) and half the false alarms (3.8 vs 7.3 a month). We don't need to catch every peak. The plan runs on the risky days, and the set-once changes, like start order and timers, cut the peak every day."
