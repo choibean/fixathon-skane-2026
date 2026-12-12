@@ -16,10 +16,12 @@ Sub: Peak management for small and mid-sized manufacturers. Nothing to install.
 **Say:** "We help small factories stop paying for their worst hour of the month."
 
 ## 2. The problem
-**On slide:** One bad hour sets the bill for the whole month.
+**On slide:** 3 hours a year decide 27–46% of the electricity bill.
+(Johan: 12 peak quarter-hours in 5 real factories on SE4 2025 prices; tariff 116 SEK/kW unverified, so say "up to almost half".)
 - Swedish grid fees charge for your highest peaks, not just your kWh.
 - Small factories have no energy manager and no time to look.
 - Their meter data already shows when it happens. Nobody reads it.
+- Up to 43% of their electricity is used when nobody is working (real data).
 
 **Say:** "When everything switches on at shift start, that one hour decides the power fee for the month, and with some grid companies for the whole year. The big companies have people for this. A 40-person heat treatment shop doesn't."
 
@@ -97,6 +99,9 @@ Optional, only if asked, and say "unverified ceiling": across all EU manufacture
 Ask: introductions to small manufacturers in Skåne for free pilots.
 
 **Say:** "We want ten factories to test it this winter. Do you know one?"
+
+**Closing line (from Johan's take-home):** "Three hours a year cost a third of the bill. We give those hours back."
+Full take-home messages: `notes/johan/take_home_messages_concluding_remarks.md`.
 
 ---
 
