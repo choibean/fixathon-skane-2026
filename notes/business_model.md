@@ -76,3 +76,22 @@ The founders plus 2–3 hires: a control/OT engineer (PLC, BMS, protocols), a fu
 - Proving savings on the invoice, not only in the model.
 - Flex-market rules: what can be paid twice, and the minimum bid size.
 - Competition (Skye, encentive, Sympower): move fast on Skåne SMEs and the installer channel.
+
+## Market and MW at full penetration (12 Dec, ~15:45; estimates, assumes the operator follows the plan)
+Peaks + cheaper hours = from real data billed with Swedish tariffs. Full package adds closed-hours waste, compressed air and heating (estimate). EU uses Swedish-level tariffs (Germany higher). MW = each site's own peak cut; at the grid's busiest hours expect ~30–60%. At 50% follow-through, kronor and MW roughly halve. Niche site counts are AI-model estimates (Johan's analysis), not yet checked against Eurostat.
+
+### Three first niches
+| Niche | Sites SE / EU | kW cut per site | Per site per yr (peaks / full) | Customer savings SE / EU (peaks) | Full package SE / EU | Our 30% SE / EU (peaks) | MW SE / EU |
+|---|---|---|---|---|---|---|---|
+| Injection moulding | 90–300 / 6,000–12,000 | 50–70 | 120–140k / 180–260k kr | 11–42 MSEK / €64–149M | 16–78 MSEK / €96–277M | 3–13 MSEK / €19–45M | 4.5–21 / 300–840 |
+| Heat treatment | 40 / 600 | 70–100 | 165–205k / 215–300k kr | 7–8 MSEK / €9–11M | 9–12 MSEK / €11–16M | 2–2.5 MSEK / €2.6–3.3M | 2.8–4 / 42–60 |
+| Industrial laundries | 45 / 1,200 | 30–50 | 70–100k / 100–160k kr | 3–4.5 MSEK / €7.5–11M | 4.5–7 MSEK / €11–17M | 1–1.4 MSEK / €2.2–3.2M | 1.4–2.3 / 36–60 |
+| **All three** | 175–385 / 7,800–13,800 | | | **21–55 MSEK / €80–171M** | **29–97 MSEK / €118–310M** | **6–16 MSEK / €24–51M** | **9–27 / 380–960** |
+
+### Full penetration by scope
+| Scope | Sites SE / EU | MW SE / EU | Customer savings SE / EU (peaks) |
+|---|---|---|---|
+| Three niches | 175–385 / 7,800–13,800 | 9–27 / 380–960 | 21–55 MSEK / €80–171M |
+| All qualified manufacturers (≥300 kW, day shift, kW tariff) | 400–700 / 8,000–15,000 | 20–50 / 400–1,050 | 40–70 MSEK / €72–255M |
+| All SME manufacturers (Eurostat 2024, 10–249 employees) | 4,455 / 311,000 | 50–130 / 3,400–7,200 | 60–420 MSEK / ~€0.4–2.6 bn |
+Skåne (~18% of Swedish manufacturers): ~2–5 MW (niches), 4–9 MW (qualified), 9–18 MW (all). At 20% adoption, EU niches ≈ 76–190 MW (Johan's analysis: 80–120 MW).
