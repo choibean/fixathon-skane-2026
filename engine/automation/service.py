@@ -39,16 +39,18 @@ def _measure(result: dict) -> dict:
     s = rasmus_savings.calculate_savings(result["template"], tariff, result["market"], routine, plan, sub_kw, date=result["date"])
     r, p = _hourly(routine["total"]), _hourly(plan["total"])
     annual = float(s["annual"]["total_saved_sek"])
-    return {"source": "fallback (engine/savings.py)",
-            "kw_cut_billing_peak": round(float(r.max() - p.max()), 1),
-            "kw_cut_stress_hours": round(float(r[STRESS_HOURS].max() - p[STRESS_HOURS].max()), 1),
-            "annual_saved_sek": round(annual), "annual_breakdown_sek": {k: round(v) for k, v in s["annual"].items()
-                                                                       if isinstance(v, (int, float))},
-            "fee_sek": round(FEE_SHARE * annual), "customer_keeps_sek": round((1 - FEE_SHARE) * annual),
-            "flex_kw": round(float(r.max() - p.max()), 1),
-            "flex_value_sek_winter": round(FLEX_SEK_PER_KW_WINTER * float(r.max() - p.max())),
-            "assumption": "Annual figures repeat this day's cut every month (engine/savings.py). Fee 30% of measured "
-                          "savings; flex ~400 kr/kW per winter (our estimate)."}
+    cut = float(r.max() - p.max())
+    stress = float(r[STRESS_HOURS].max() - p[STRESS_HOURS].max())
+    today = float(s["month"]["total_saved_sek"])
+    return {"source": "fallback (engine/savings.py)", "today_kr_saved": today,
+            "peak_kw_before": round(float(r.max()), 1), "peak_kw_after": round(float(p.max()), 1), "kw_cut": round(cut, 1),
+            "kw_cut_stress_hours": round(stress, 1), "kr_saved_yr": annual,
+            "annual_breakdown": {k: v for k, v in s["annual"].items() if isinstance(v, (int, float)) and k != "total_saved_sek"},
+            "our_fee_sek": FEE_SHARE * annual, "customer_keeps_sek": (1 - FEE_SHARE) * annual, "fee_share": FEE_SHARE,
+            "flex_kw_offered": round(stress, 1), "flex_value_sek_per_winter": FLEX_SEK_PER_KW_WINTER * stress,
+            "flex_value_label": "estimate",
+            "assumptions": ["Annual figures repeat this day's cut every month (engine/savings.py).",
+                            "Fee 30% of measured savings; flex ~400 kr/kW per winter (our estimate)."]}
 
 
 def automate(site_id: str, date: str, tariff_id: str | None = None, overrides: dict | None = None,

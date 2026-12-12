@@ -13,7 +13,8 @@ def test_automate_end_to_end():
     assert j["summary"]["peak_cut_kw"] > 30 and len(j["plan_kw"]) == 24
     assert j["actions"] and not {a["asset_id"] for a in j["actions"]} & {"imm3", "light"}
     money = j["money"]
-    assert money["annual_saved_sek"] > 0 and money["fee_sek"] > 0 and money["kw_cut_billing_peak"] > 30
+    assert money["kr_saved_yr"] > 0 and money["our_fee_sek"] > 0 and money["kw_cut"] > 30
+    assert {"customer_keeps_sek", "flex_kw_offered", "kw_cut_stress_hours", "today_kr_saved"} <= set(money)
     for key in ("forecast", "levers", "advice", "guard_events", "site"):
         assert key in j
 
