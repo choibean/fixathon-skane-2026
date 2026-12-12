@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
+import { FullValue, Ladder, Outlook, RecordButton, billedMask, useExtras } from '@/components/Extras';
 
 // ---------------------------------------------------------------- types (subset of /api/automate)
 type Load = { id: string; name: string; critical: boolean; control: string; group: string; mode: string; rules: string[] };
@@ -67,7 +68,7 @@ function RiskBars({ p }: { p: number[] }) {
   );
 }
 
-function LoadLines({ routine, plan }: { routine: number[]; plan: number[] }) {
+function LoadLines({ routine, plan, billed }: { routine: number[]; plan: number[]; billed?: boolean[] }) {
   const W = 720, H = 240, L = 44, R = 8, T = 10, B = 22;
   const max = Math.max(...routine, ...plan) * 1.1 || 1;
   const x = (h: number) => L + (h / 23) * (W - L - R);
@@ -76,6 +77,7 @@ function LoadLines({ routine, plan }: { routine: number[]; plan: number[] }) {
   const rp = Math.max(...routine), pp = Math.max(...plan);
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label="Load today versus plan">
+      {billed?.map((b, h) => b && <rect key={h} x={x(Math.max(0, h - 0.5))} width={x(Math.min(23, h + 0.5)) - x(Math.max(0, h - 0.5))} y={T} height={H - T - B} className="fill-amber-500/10" />)}
       {[0, 0.25, 0.5, 0.75, 1].map(f => (
         <g key={f}><line x1={L} x2={W - R} y1={y(max * f)} y2={y(max * f)} className="stroke-border" />
           <text x={L - 6} y={y(max * f) + 4} textAnchor="end" className="fill-muted-foreground text-[11px]">{Math.round(max * f)}</text></g>
@@ -112,6 +114,8 @@ export default function AutomatePanel() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [pool, setPool] = useState<Pool>();
+  const extras = useExtras(site, tariff, date, cold);
+  const billed = billedMask(extras?.billed_hours);
 
   async function run(overrides = held) {
     setBusy(true); setError('');
@@ -153,6 +157,8 @@ export default function AutomatePanel() {
         <span className="ml-auto text-xs text-muted-foreground">Demo sites are synthetic · real SE4 prices · <b>simulated control</b>: writes are logged, not sent</span>
       </CardContent></Card>
 
+      <Ladder extras={extras} />
+      <Outlook extras={extras} />
       {error && <Alert variant="destructive"><CircleAlert /><AlertTitle>Could not plan this day</AlertTitle><AlertDescription>{error}</AlertDescription></Alert>}
       {!result && busy && <div className="space-y-4"><Skeleton className="h-40 rounded-xl" /><Skeleton className="h-72 rounded-xl" /></div>}
 
@@ -171,7 +177,8 @@ export default function AutomatePanel() {
             {/* (b) load */}
             <Card><CardHeader className="flex-row items-baseline justify-between"><CardTitle>2 · Today's routine vs tonight's plan</CardTitle>
               <Badge className="text-sm">−{num(result.summary.peak_cut_kw, 0)} kW at the peak</Badge></CardHeader>
-              <CardContent><LoadLines routine={result.routine_kw} plan={result.plan_kw} />
+              <CardContent><LoadLines routine={result.routine_kw} plan={result.plan_kw} billed={billed} />
+                {billed && <p className="text-[11px] text-amber-700 dark:text-amber-400">Shaded: hours that count for the power fee under {result.tariff.name}. Unshaded hours are free to use.</p>}
                 <p className="text-xs text-muted-foreground">Grey: what the site does today (peak {hh(result.summary.routine_peak_hour)}). Blue: the plan, same work done, energy unchanged.</p>
               </CardContent></Card>
           </div>
@@ -235,6 +242,9 @@ export default function AutomatePanel() {
           </CardContent></Card>
         </div>
       )}
+
+      <FullValue extras={extras} title="Everything we offer this site, per year" />
+      <RecordButton extras={extras} site={site} />
 
       {/* pooled */}
       <Card className="py-4"><CardContent className="flex flex-wrap items-center gap-6">

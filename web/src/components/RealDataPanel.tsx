@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
+import { FullValue, useExtras } from '@/components/Extras';
 
 type RealSite = { id: string; source: string; country: string; peak_kw: number; mean_kw: number; from: string; to: string; has_temperature: boolean; has_backtest: boolean };
 type Sweep = Record<string, { caught: number; caught_day: number; alarm_days_per_month: number; false_alarms_per_month: number }>;
@@ -37,6 +38,7 @@ export default function RealDataPanel() {
   const [bill, setBill] = useState<Bill>();
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const extras = useExtras(sel ?? '', 'kraftringen', '2026-12-09', false);
 
   useEffect(() => {
     call<{ sites: RealSite[]; backtest_summary: Summary }>('real-sites').then(r => {
@@ -99,6 +101,7 @@ export default function RealDataPanel() {
               <p className="text-[11px] text-muted-foreground">Caught = the hour that set the month's peak was flagged (±1 h) at 17:00 the evening before (P(new peak) ≥ {Math.round(g.threshold * 100)} %). Missed peaks are shown.</p>
             </CardContent></Card>
           )}
+          {sel && <FullValue extras={extras} title="Full value for this company (Kraftringen, 10 % movable)" />}
           {bill && (
             <Card><CardHeader><CardTitle>Annual peak fees under six Swedish grid companies</CardTitle></CardHeader><CardContent>
               <table className="w-full text-sm tabular-nums">
