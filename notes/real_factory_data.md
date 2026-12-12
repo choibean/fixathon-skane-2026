@@ -1,0 +1,28 @@
+# Real factory load data (open, legal to use)
+
+Checked 12 Dec 2026. Raw files are local only (`data/raw/open_factory/`, gitignored). Re-download with the URLs below.
+
+## Sources and licences
+| Dataset | What | Licence | URL |
+|---|---|---|---|
+| OPSD household_data (CoSSMic project), sites `DE_KN_industrial1-3` | 3 small industrial sites in Konstanz, Germany, 15-min grid import 2015–2017; site 3 also metered per machine (5 machines, compressor, cooling, ventilation, EV, rooms) | CC BY 4.0 | https://data.open-power-system-data.org/household_data/2020-04-15/household_data_15min_singleindex.csv |
+| HIPE (KIT) | One electronics production plant, Germany, main meter + 10 machines, 5-s data, Oct–Dec 2017 (we have the 1-week file) | CC BY 4.0 | https://zenodo.org/records/14054775 |
+
+Attribution needed on any slide: "Data: Open Power System Data / CoSSMic project (CC BY 4.0)" and "HIPE, KIT (CC BY 4.0)".
+
+## Findings, CoSSMic industrial site 3 (the useful one)
+- 480 days (Feb 2016 – Jun 2017). Average 80 kW, highest hour 222 kW. Similar size to our showcase factory (220 kW subscribed).
+- Weekday shape: ~60 kW at night, ramp at 08:00 (62 → 90 → 109 kW), plateau ~120–126 kW 10–15h.
+- **Monthly billing peaks fall at 10:00–16:00 on weekdays, not at shift start.** All 15 months.
+- Room to shave: the month's highest day is on average **22 kW** above the 5th-highest day (range 5–54 kW), about 10% of the peak.
+- What is extra at the peak hours (vs a normal weekday at that hour): machine 1 +19 kW, ventilation +15, room 4 +11, cooling +5, compressor +4.5. → Peaks are overlaps of a few machines, which is exactly what a day-ahead schedule can spread.
+- Rough money: 22 kW × ~1,620 kr/kW/yr (Kraftringen) ≈ **35k kr/yr** in peak fees. MW at scale: 800 Skåne firms × 22 kW ≈ 18 MW. Lower than our simulations (24–103 kW).
+
+## Caveats
+- German site, 2016–17, has its own solar (grid import is net of PV).
+- Industry type of the site is not stated.
+- Sites 1 and 2: site 2 is tiny (avg 1.5 kW, battery + PV), not useful. Site 1 averages 31 kW, peaks 43–103 kW, mostly afternoon, also has PV.
+
+## What it means for the pitch
+- Real data does NOT back "06:00 sets your bill" for this site. Safer line: "Your bill is set by the few hours when machines overlap." Keep 06:00 only as the simulated example, or confirm with William's customer.
+- Money and MW from real data are lower than from our simulations. Use real numbers once William's customer data is in.
