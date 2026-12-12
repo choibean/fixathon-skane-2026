@@ -91,9 +91,8 @@ Scope: all SME manufacturers (10–249 employees), every site using us and follo
 - **Line:** "At the top end, across all small and mid-sized manufacturers in Europe: about 28 TWh saved a year, over 7 GW off the peak, and €4.7 bn back to factories. Our share: about €1.4 bn a year."
 - **Use with care:** this is a ceiling, not a forecast. Lead with the three-niche figures.
 
-### Skåne and partial adoption
+### Skåne
 - Skåne (~18% of Swedish manufacturers): 2–5 MW from the three niches, 4–9 MW from all qualified manufacturers, 9–18 MW from all SME manufacturers.
-- 20% adoption in the EU, three niches: about 76–190 MW (Johan's analysis: 80–120 MW).
 
 ### Power plant comparison (working estimates, not verified)
 - Producing 0.8–1.9 TWh a year would take:
