@@ -1,0 +1,9 @@
+# Large or re-downloadable raw data (re-create with data/fetch_raw.py)
+data/raw/*
+!data/raw/prices/
+*.part
+.DS_Store
+__pycache__/
+
+# GoldenSpike export: private product data, not shared unless Johannes decides
+data/goldenspike/

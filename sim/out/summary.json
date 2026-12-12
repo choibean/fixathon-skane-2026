@@ -1,0 +1,41 @@
+{
+  "window": "2026-12-01 to 2026-12-11 (SE4, real day-ahead prices)",
+  "assumptions": {
+    "eur_sek": 11.0,
+    "peak_fee_sek_per_kw_month": 80.0,
+    "subscribed_kw": 220.0,
+    "overuse_multiplier": 2.0,
+    "shift": "6:00-22:00 weekdays",
+    "excludes": "energy tax, VAT, fixed fees, supplier margin"
+  },
+  "baseline": {
+    "energy_kwh": 28480,
+    "energy_cost_sek": 86525,
+    "peak_kw": 374,
+    "peak_time": "2026-12-01 06:00",
+    "quarters_over_subscribed": 108,
+    "peak_fee_sek": 42240,
+    "total_sek": 128765
+  },
+  "smart": {
+    "energy_kwh": 29360,
+    "energy_cost_sek": 85969,
+    "peak_kw": 249,
+    "peak_time": "2026-12-01 05:45",
+    "quarters_over_subscribed": 20,
+    "peak_fee_sek": 22240,
+    "total_sek": 108209
+  },
+  "savings": {
+    "peak_kw_cut": 125,
+    "energy_cost_sek": 556,
+    "peak_fee_sek": 20000,
+    "total_sek_window": 20556,
+    "same_energy_kwh": false
+  },
+  "price_stats_sek_kwh": {
+    "min": 0.37,
+    "max": 8.2,
+    "mean": 2.71
+  }
+}

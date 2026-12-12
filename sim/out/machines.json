@@ -1,0 +1,125 @@
+[
+  {
+    "id": "imm1",
+    "name": "Injection moulder 1",
+    "kind": "fixed",
+    "kw": 14,
+    "startup_kw": 32,
+    "startup_q": 2,
+    "stagger_window": 60
+  },
+  {
+    "id": "imm2",
+    "name": "Injection moulder 2",
+    "kind": "fixed",
+    "kw": 14,
+    "startup_kw": 32,
+    "startup_q": 2,
+    "stagger_window": 60
+  },
+  {
+    "id": "imm3",
+    "name": "Injection moulder 3",
+    "kind": "fixed",
+    "kw": 14,
+    "startup_kw": 32,
+    "startup_q": 2,
+    "stagger_window": 60
+  },
+  {
+    "id": "imm4",
+    "name": "Injection moulder 4",
+    "kind": "fixed",
+    "kw": 14,
+    "startup_kw": 32,
+    "startup_q": 2,
+    "stagger_window": 60
+  },
+  {
+    "id": "imm5",
+    "name": "Injection moulder 5",
+    "kind": "fixed",
+    "kw": 18,
+    "startup_kw": 40,
+    "startup_q": 2,
+    "stagger_window": 60
+  },
+  {
+    "id": "imm6",
+    "name": "Injection moulder 6",
+    "kind": "fixed",
+    "kw": 18,
+    "startup_kw": 40,
+    "startup_q": 2,
+    "stagger_window": 60
+  },
+  {
+    "id": "comp1",
+    "name": "Compressor 1",
+    "kind": "fixed",
+    "kw": 18,
+    "startup_kw": 30,
+    "startup_q": 1,
+    "stagger_window": 90
+  },
+  {
+    "id": "comp2",
+    "name": "Compressor 2",
+    "kind": "fixed",
+    "kw": 18,
+    "startup_kw": 30,
+    "startup_q": 1,
+    "stagger_window": 90
+  },
+  {
+    "id": "chill",
+    "name": "Process chiller",
+    "kind": "fixed",
+    "kw": 25,
+    "startup_kw": 35,
+    "startup_q": 1,
+    "stagger_window": 45
+  },
+  {
+    "id": "vent",
+    "name": "Ventilation",
+    "kind": "fixed",
+    "kw": 16,
+    "startup_kw": 16,
+    "startup_q": 1,
+    "stagger_window": 60
+  },
+  {
+    "id": "light",
+    "name": "Lighting + office",
+    "kind": "fixed",
+    "kw": 8,
+    "startup_kw": 8,
+    "startup_q": 1,
+    "stagger_window": 0
+  },
+  {
+    "id": "dryer",
+    "name": "Granule dryer",
+    "kind": "energy",
+    "kw": 15,
+    "energy_kwh": 150,
+    "hours": "any"
+  },
+  {
+    "id": "hotw",
+    "name": "Hot water + space heat boost",
+    "kind": "energy",
+    "kw": 20,
+    "energy_kwh": 80,
+    "hours": "any"
+  },
+  {
+    "id": "grind",
+    "name": "Regrind / granulator",
+    "kind": "energy",
+    "kw": 12,
+    "energy_kwh": 36,
+    "hours": "shift"
+  }
+]
