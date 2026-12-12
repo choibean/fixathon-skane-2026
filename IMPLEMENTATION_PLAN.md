@@ -344,7 +344,7 @@ All endpoints return JSON and run locally on `http://127.0.0.1:8000`:
 | `POST` | `/api/evaluate-overrides` | Fast (<20 ms) recalculation when the user drags a machine's start time: evaluates exact kW curve, billing fees, and precedence violations WITHOUT re-optimizing other machines |
 | `POST` | `/api/disaggregate` | Runs partial-submeter + NILM solver for `{template_id, date, submetered_ids}` (or uploaded CSV `meter_kw[96]`). Returns ground-truth/input meter curve, per-asset reconstructed curves, residual curve, and MAE / R² metrics |
 | `GET` | `/api/demo/customers` | Lists the 3 fake demo customers (name, sector, template, tariff, subscribed kW) |
-| `POST` | `/api/onboard` | `{customer_id}` or uploaded meter CSV -> last year's 12 monthly billing peaks, peak fees paid, the hours that set them, projected savings with our plan |
+| `POST` | `/api/onboard` | `{customer_id}` or uploaded meter CSV (+ optional invoice) -> found contract, last year's 12 monthly billing peaks, peak fees paid, the hours that set them, **peaks caught X/12 + kr those peaks cost + kr saved**, projected savings with our plan |
 | `POST` | `/api/pilot` | `{customer_id, follow_through: 0.6-0.9, seed}` -> 8 weekly rows (baseline vs actual kW peak, SEK saved), cumulative SEK, pilot report text (EN/SV) |
 | `POST` | `/api/simulate-month` | Runs rolling multi-day Dec 1–11 simulation for `{template_id, tariff_id, subscribed_kw}` and returns day-by-day peaks + full 3-layer billing comparison |
 
@@ -413,14 +413,17 @@ Each pack (`engine/demo/customers/<id>/`) holds what a real customer hands over 
 1. Read the meter CSV -> hourly kW.
 2. Apply the customer's tariff (`engine/tariffs.py`) month by month -> peak fees actually paid in 2026, and the 12 hours that set them.
 3. Run the optimizer on those peak days -> projected peak and fees with our plan.
-4. Output headline: **"In 2026 you paid X kr in peak fees. With our plan: Y kr. Saving Z kr/year."** plus the top 3 machines behind the peaks (via the disaggregator).
+4. **Peak backtest ("would we have caught it?")**: for each of the 12 months, take the hour that set the billing peak. Run the forecaster (section 4) with only the data available the evening before. A peak counts as **caught** if that hour was flagged high-risk (`p_new_monthly_peak >= 0.35`) in the day-ahead forecast. For each caught peak, the optimizer's plan for that day gives the kW we would have shaved and the fee avoided.
+5. Output headline: **"We would have caught X of your 12 monthly peaks. Those peaks cost you Y kr. With our plan you would have paid Z kr less."** Also the total "In 2026 you paid X kr in peak fees; with our plan Y kr", plus the top 3 machines behind the peaks (via the disaggregator).
+   - The UI shows a 12-month strip: each month's peak as a dot, green = caught (with kr saved), grey = missed (with the reason, e.g. "unplanned overtime").
+   - Honesty rule: missed peaks are shown, never hidden; X/12 comes from the backtest, not from assuming every peak is caught.
 
 ### 9b.3 Pilot simulation (`engine/demo/pilot.py`, `/api/pilot`)
 - Window: **8 weeks, 2026-01-05 to 2026-03-01** (winter, power-fee season, real SE4 prices from `data/raw/prices/SE-SE4.json`).
 - Weeks 1-2: observe only (baseline runs, product learns).
 - Weeks 3-8: each evening the optimizer makes tomorrow's plan; the operator follows it with probability `follow_through` (default 0.75) per instruction; missed instructions fall back to baseline timing.
 - Savings measured against the **counterfactual**: the same days simulated with baseline behaviour (same weather, same noise seed).
-- Outputs: weekly table (peak kW baseline vs actual, peak fees, spot cost), cumulative SEK, follow-through rate, and a one-page pilot report text in EN/SV.
+- Outputs: weekly table (peak kW baseline vs actual, peak fees, spot cost), **peak days caught / missed in the pilot**, cumulative SEK, follow-through rate, and a one-page pilot report text in EN/SV.
 - Honesty rule: savings shown only for weeks 3-8, and the report states follow-through and that the customer is fictional.
 
 ### 9b.4 UI
@@ -493,5 +496,5 @@ Execute in strict order so every layer is verified before building the next:
   4. Switch sector to **Commercial Bakery** & **Cold Storage** → same engine, zero code changes.
   5. Open **Disaggregation (NILM)** tab → toggle submeters on/off and show site curve split into machines.
   6. Show **Operator Phone Mockup** in Swedish & English.
-  7. **Onboarding**: pick "Exempel Plast AB (FAKE)" -> the product finds the contract from the invoice ("Kraftringen, ~220 kW, correct?") -> "In 2026 you paid X kr in peak fees; with our plan Y kr".
+  7. **Onboarding**: pick "Exempel Plast AB (FAKE)" -> the product finds the contract from the invoice ("Kraftringen, ~220 kW, correct?") -> "We would have caught 9 of your 12 monthly peaks, which cost you X kr; with our plan Y kr less" (12-month strip, green caught / grey missed).
   8. **Pilot**: show the 8-week pilot, move follow-through from 90% to 60% -> savings shrink but stay positive.
