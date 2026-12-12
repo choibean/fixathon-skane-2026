@@ -1,0 +1,246 @@
+import { useEffect, useMemo, useState } from 'react';
+import { CircleAlert, MessageSquare, ShieldCheck, Snowflake, Zap } from 'lucide-react';
+import { num } from '@/api/client';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Skeleton } from '@/components/ui/skeleton';
+import { cn } from '@/lib/utils';
+
+// ---------------------------------------------------------------- types (subset of /api/automate)
+type Load = { id: string; name: string; critical: boolean; control: string; group: string; mode: string; rules: string[] };
+type Action = { slot: number; time: string; asset_id: string; name: string; control: string; via: string; mode: string; text: string };
+type Check = { ok: boolean; kind: string; text: string; hard: boolean };
+type Lever = { id: string; name: string; lever: string; kw_at_routine_peak_hour: number };
+type Money = Record<string, unknown>;
+export type Automate = {
+  site: { id: string; name: string; loads: Load[]; rules: string[]; contact: string };
+  date: string; tariff: { id: string; name: string }; temp_c: number | null;
+  forecast: { p50_kw: number[]; p10_kw: number[]; p90_kw: number[]; p_new_peak: number[]; p_day: number; peak_hour: number; source: string };
+  summary: { routine_peak_kw: number; routine_peak_hour: number; plan_peak_kw: number; plan_peak_hour: number; peak_cut_kw: number };
+  routine_kw: number[]; plan_kw: number[]; levers: Lever[];
+  approval: { status: string; question: string | null; to: string | null; checks: Check[]; held_by_override: string[] };
+  actions: Action[]; advice: Action[]; money: Money; mode: string;
+};
+type Pool = { available: boolean; status?: string; label?: string; n_sites?: number;
+  pool?: { total: { sites: number; mw_cut: number; mw_flex: number; msek_saved: number; msek_fees: number } };
+  skane_estimate?: { firms: number; mw: number; msek_per_year: number; label: string } };
+
+async function post<T>(path: string, body?: unknown): Promise<T> {
+  const r = await fetch('/api/' + path, body === undefined ? undefined : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  if (!r.ok) {
+    let detail = `Server answered ${r.status}`;
+    try { const e = await r.json(); if (typeof e.detail === 'string') detail = e.detail; } catch { /* keep status text */ }
+    throw new Error(detail);
+  }
+  return r.json() as Promise<T>;
+}
+
+const SITES = [
+  { id: 'plastics_factory', label: 'Plastics factory' },
+  { id: 'cold_storage', label: 'Cold storage / food' },
+  { id: 'commercial_bakery', label: 'Bakery' },
+];
+const TARIFFS = [{ id: 'kraftringen', label: 'Kraftringen' }, { id: 'oresundskraft', label: 'Öresundskraft' }, { id: 'kalmar', label: 'Kalmar Energi' }];
+const DATES = Array.from({ length: 11 }, (_, i) => `2026-12-${String(i + 1).padStart(2, '0')}`);
+const kr = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? `${Math.round(v).toLocaleString('sv-SE')} kr` : '—');
+const kw = (v: unknown, d = 0) => (typeof v === 'number' && Number.isFinite(v) ? `${num(v, d)} kW` : '—');
+const hh = (h: number) => `${String(h).padStart(2, '0')}:00`;
+const selectCls = 'h-9 rounded-md border border-input bg-background px-2 text-sm shadow-xs focus-visible:outline-2 focus-visible:outline-ring';
+
+// ---------------------------------------------------------------- small charts (24 hourly values)
+function RiskBars({ p }: { p: number[] }) {
+  return (
+    <div>
+      <div className="flex h-28 items-end gap-[3px]" role="img" aria-label="Probability of a new monthly peak per hour">
+        {p.map((v, h) => (
+          <div key={h} className="group relative flex h-full flex-1 items-end">
+            <div title={`${hh(h)}: ${Math.round(v * 100)}%`}
+              className={cn('w-full rounded-sm transition-all', v >= 0.5 ? 'bg-destructive' : v >= 0.2 ? 'bg-amber-500' : 'bg-muted-foreground/25')}
+              style={{ height: `${Math.max(2, v * 100)}%` }} />
+          </div>
+        ))}
+      </div>
+      <div className="mt-1 flex justify-between text-[11px] text-muted-foreground tabular-nums"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+    </div>
+  );
+}
+
+function LoadLines({ routine, plan }: { routine: number[]; plan: number[] }) {
+  const W = 720, H = 240, L = 44, R = 8, T = 10, B = 22;
+  const max = Math.max(...routine, ...plan) * 1.1 || 1;
+  const x = (h: number) => L + (h / 23) * (W - L - R);
+  const y = (v: number) => T + (1 - v / max) * (H - T - B);
+  const path = (a: number[]) => a.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+  const rp = Math.max(...routine), pp = Math.max(...plan);
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label="Load today versus plan">
+      {[0, 0.25, 0.5, 0.75, 1].map(f => (
+        <g key={f}><line x1={L} x2={W - R} y1={y(max * f)} y2={y(max * f)} className="stroke-border" />
+          <text x={L - 6} y={y(max * f) + 4} textAnchor="end" className="fill-muted-foreground text-[11px]">{Math.round(max * f)}</text></g>
+      ))}
+      {[0, 6, 12, 18, 23].map(h => <text key={h} x={x(h)} y={H - 4} textAnchor="middle" className="fill-muted-foreground text-[11px]">{hh(h)}</text>)}
+      <line x1={L} x2={W - R} y1={y(rp)} y2={y(rp)} strokeDasharray="4 4" className="stroke-muted-foreground" />
+      <line x1={L} x2={W - R} y1={y(pp)} y2={y(pp)} strokeDasharray="4 4" className="stroke-primary" />
+      <path d={path(routine)} fill="none" strokeWidth={2.5} className="stroke-muted-foreground/70" />
+      <path d={path(plan)} fill="none" strokeWidth={3} className="stroke-primary" />
+      <text x={W - R} y={y(rp) - 5} textAnchor="end" className="fill-muted-foreground text-[12px]">today's routine peak {Math.round(rp)} kW</text>
+      <text x={W - R} y={y(pp) + 15} textAnchor="end" className="fill-primary text-[12px] font-semibold">plan peak {Math.round(pp)} kW</text>
+    </svg>
+  );
+}
+
+function Stat({ label, value, sub, strong }: { label: string; value: string; sub?: string; strong?: boolean }) {
+  return (
+    <div className={cn('rounded-lg border p-3', strong && 'border-primary/40 bg-primary/5')}>
+      <div className="text-xs text-muted-foreground">{label}</div>
+      <div className="text-xl font-semibold tabular-nums">{value}</div>
+      {sub && <div className="text-[11px] text-muted-foreground">{sub}</div>}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------- panel
+export default function AutomatePanel() {
+  const [site, setSite] = useState('plastics_factory');
+  const [tariff, setTariff] = useState('kraftringen');
+  const [date, setDate] = useState('2026-12-09');
+  const [cold, setCold] = useState(false);
+  const [held, setHeld] = useState<Record<string, 'hold'>>({});
+  const [result, setResult] = useState<Automate>();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const [pool, setPool] = useState<Pool>();
+
+  async function run(answer?: 'yes' | 'no', overrides = held) {
+    setBusy(true); setError('');
+    try {
+      setResult(await post<Automate>('automate', { site_id: site, tariff_id: tariff, date, temp_c: cold ? -10 : null, overrides, owner_answer: answer ?? null }));
+    } catch (e) { setError(e instanceof Error ? e.message : String(e)); }
+    finally { setBusy(false); }
+  }
+  useEffect(() => { setHeld({}); void run(undefined, {}); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [site, tariff, date, cold]);
+  useEffect(() => {
+    let alive = true;
+    const tick = async () => {
+      try { const p = await post<Pool>('pool'); if (alive) { setPool(p); if (!p.available && p.status === 'calculating') setTimeout(tick, 3000); } }
+      catch { if (alive) setPool({ available: false, label: 'estimate' }); }
+    };
+    void tick();
+    return () => { alive = false; };
+  }, []);
+
+  const highRisk = useMemo(() => (result ? result.forecast.p_new_peak.map((p, h) => [p, h] as const).filter(([p]) => p >= 0.5).map(([, h]) => h) : []), [result]);
+  const untouched = result?.site.loads.filter(l => l.mode === 'never touched') ?? [];
+  const m = result?.money ?? {};
+  const approved = result && ['auto_approved', 'approved_by_owner'].includes(result.approval.status);
+
+  function hold(id: string) { const next = { ...held, [id]: 'hold' as const }; setHeld(next); void run(undefined, next); }
+
+  return (
+    <div className="space-y-6">
+      {/* controls */}
+      <Card className="py-4"><CardContent className="flex flex-wrap items-end gap-4">
+        <label className="grid gap-1 text-sm">Site
+          <select className={selectCls} value={site} onChange={e => setSite(e.target.value)}>{SITES.map(s => <option key={s.id} value={s.id}>{s.label}</option>)}</select></label>
+        <label className="grid gap-1 text-sm">Grid company
+          <select className={selectCls} value={tariff} onChange={e => setTariff(e.target.value)}>{TARIFFS.map(t => <option key={t.id} value={t.id}>{t.label}</option>)}</select></label>
+        <label className="grid gap-1 text-sm">Tomorrow
+          <select className={selectCls} value={date} onChange={e => setDate(e.target.value)}>{DATES.map(d => <option key={d}>{d}</option>)}</select></label>
+        <Button variant={cold ? 'default' : 'outline'} onClick={() => setCold(c => !c)} aria-pressed={cold}><Snowflake />{cold ? 'Cold morning (−10 °C)' : 'Normal day'}</Button>
+        <Button onClick={() => void run()} disabled={busy}><Zap />{busy ? 'Planning…' : 'Plan tomorrow'}</Button>
+        <span className="ml-auto text-xs text-muted-foreground">Demo sites are synthetic · real SE4 prices · <b>simulated control</b>: writes are logged, not sent</span>
+      </CardContent></Card>
+
+      {error && <Alert variant="destructive"><CircleAlert /><AlertTitle>Could not plan this day</AlertTitle><AlertDescription>{error}</AlertDescription></Alert>}
+      {!result && busy && <div className="space-y-4"><Skeleton className="h-40 rounded-xl" /><Skeleton className="h-72 rounded-xl" /></div>}
+
+      {result && (
+        <div className={cn('space-y-6 transition-opacity', busy && 'opacity-60')}>
+          <div className="grid gap-6 lg:grid-cols-[1fr_1.4fr]">
+            {/* (a) forecast */}
+            <Card><CardHeader><CardTitle>1 · Tomorrow's peak risk</CardTitle></CardHeader><CardContent className="space-y-3">
+              <RiskBars p={result.forecast.p_new_peak} />
+              <p className="text-sm">
+                {highRisk.length ? <>High risk of a new monthly peak at <b>{highRisk.map(hh).join(', ')}</b>.</> : 'No hour above 50 % risk.'}{' '}
+                Day risk {Math.round(result.forecast.p_day * 100)} %{result.temp_c != null && <> · forecast {result.temp_c} °C</>}.
+              </p>
+              <p className="text-[11px] text-muted-foreground">Scenario forecast on today's routine (synthetic site). On real meters: gradient-boosting model, see "Real data".</p>
+            </CardContent></Card>
+            {/* (b) load */}
+            <Card><CardHeader className="flex-row items-baseline justify-between"><CardTitle>2 · Today's routine vs tonight's plan</CardTitle>
+              <Badge className="text-sm">−{num(result.summary.peak_cut_kw, 0)} kW at the peak</Badge></CardHeader>
+              <CardContent><LoadLines routine={result.routine_kw} plan={result.plan_kw} />
+                <p className="text-xs text-muted-foreground">Grey: what the site does today (peak {hh(result.summary.routine_peak_hour)}). Blue: the plan, same work done, energy unchanged.</p>
+              </CardContent></Card>
+          </div>
+
+          {/* (c) approval */}
+          <Card><CardHeader><CardTitle>3 · Approval</CardTitle></CardHeader><CardContent className="space-y-3">
+            {result.approval.status === 'needs_owner' && result.approval.question ? (
+              <div className="max-w-xl space-y-3">
+                <div className="flex items-center gap-2 text-sm text-muted-foreground"><MessageSquare className="size-4" />SMS to {result.approval.to}</div>
+                <div className="rounded-2xl rounded-tl-sm bg-muted p-4 text-sm leading-relaxed">{result.approval.question}</div>
+                <div className="flex gap-2"><Button onClick={() => void run('yes')} disabled={busy}>Yes, allow once</Button>
+                  <Button variant="outline" onClick={() => void run('no')} disabled={busy}>No, keep as today</Button></div>
+              </div>
+            ) : (
+              <div className="flex flex-wrap items-center gap-3">
+                <Badge variant={approved ? 'default' : 'destructive'} className="text-sm"><ShieldCheck />
+                  {result.approval.status === 'auto_approved' ? 'Auto-approved: inside the owner\'s rules' : result.approval.status === 'approved_by_owner' ? 'Approved by the owner' : result.approval.status}</Badge>
+                {result.approval.held_by_override.length > 0 && <span className="text-sm text-muted-foreground">Kept as today (override / owner): {result.approval.held_by_override.join(', ')}</span>}
+              </div>
+            )}
+            <ul className="grid gap-1 text-sm sm:grid-cols-2">
+              {result.approval.checks.filter(c => c.kind !== 'shift' || !c.ok).map((c, i) => (
+                <li key={i} className={cn('flex gap-2', !c.ok && 'text-destructive')}><span>{c.ok ? '✓' : '✗'}</span>{c.text}</li>))}
+            </ul>
+          </CardContent></Card>
+
+          {/* (d) action log */}
+          <Card><CardHeader><CardTitle>4 · Carried out tonight (simulated control writes)</CardTitle></CardHeader><CardContent className="space-y-4">
+            {!approved ? <p className="text-sm text-muted-foreground">Nothing is written until the plan is approved.</p> : (
+              <ol className="relative space-y-1 border-l pl-4">
+                {[...result.actions, ...result.advice].sort((a, b) => a.slot - b.slot).map((a, i) => (
+                  <li key={i} className="flex flex-wrap items-baseline gap-x-3 text-sm">
+                    <span className="w-12 font-mono tabular-nums text-muted-foreground">{a.time}</span>
+                    <span className={cn(a.mode === 'advice' && 'italic text-amber-700 dark:text-amber-400')}>{a.text}</span>
+                    <span className="text-[11px] text-muted-foreground">{a.mode === 'advice' ? 'person (no connectable control)' : `via ${a.via} · logged`}</span>
+                    {a.mode !== 'advice' && !held[a.asset_id] && <button className="text-[11px] text-primary underline-offset-2 hover:underline" onClick={() => hold(a.asset_id)}>override: keep as today</button>}
+                  </li>))}
+              </ol>
+            )}
+            <div className="flex flex-wrap gap-2 text-sm">
+              <span className="text-muted-foreground">Untouched (critical / never touch):</span>
+              {untouched.map(l => <Badge key={l.id} variant="outline">{l.name}</Badge>)}
+            </div>
+          </CardContent></Card>
+
+          {/* (e) results */}
+          <Card><CardHeader><CardTitle>5 · What it is worth</CardTitle></CardHeader><CardContent className="space-y-4">
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+              <Stat strong label="Saved per year" value={kr(m.kr_saved_yr)}
+                sub={typeof m.peak_kr_saved_yr === 'number' ? `peak fees ${kr(m.peak_kr_saved_yr)} · energy ${kr(m.energy_kr_saved_yr)}` : `today ${kr(m.today_kr_saved)}`} />
+              <Stat label="kW cut at the billing peak" value={kw(m.kw_cut)} sub={`in grid-stress hours (06–09, 16–20): ${kw(m.kw_cut_stress_hours)}`} />
+              <Stat label="Our fee (30 % of measured savings)" value={kr(m.our_fee_sek)} sub={`you keep ${kr(m.customer_keeps_sek)}`} />
+              <Stat label="Flex offered to E.ON" value={kw(m.flex_kw_offered)} sub={`≈ ${kr(m.flex_value_sek_per_winter)} per winter (estimate)`} />
+            </div>
+            <p className="text-[11px] text-muted-foreground">Saved today: {kr(m.today_kr_saved)}. Counterfactual = the same day with the site's old routine. Annual figures assume similar days; estimate.</p>
+          </CardContent></Card>
+        </div>
+      )}
+
+      {/* pooled */}
+      <Card className="py-4"><CardContent className="flex flex-wrap items-center gap-6">
+        <div className="text-sm font-semibold">Pooled across the portfolio</div>
+        {pool?.available && pool.pool ? (<>
+          <Stat label={`${pool.pool.total.sites} sites, MW freed at peak`} value={`${num(pool.pool.total.mw_cut, 2)} MW`} sub={`${num(pool.pool.total.mw_flex, 2)} MW flex`} />
+          <Stat label="Saved per year" value={`${num(pool.pool.total.msek_saved, 2)} MSEK`} sub={`our fees ${num(pool.pool.total.msek_fees, 2)} MSEK`} />
+          {pool.skane_estimate && <Stat strong label={`Skåne, ~${pool.skane_estimate.firms} manufacturers (estimate)`} value={`${num(pool.skane_estimate.mw, 1)} MW`} sub={`${num(pool.skane_estimate.msek_per_year, 0)} MSEK/yr saved`} />}
+          <span className="max-w-md text-[11px] text-muted-foreground">{pool.label}</span>
+        </>) : <span className="text-sm text-muted-foreground">{pool?.status === 'calculating' ? 'Calculating the pool…' : 'Skåne at scale: ≈9–18 MW from ~800 manufacturers (estimate).'}</span>}
+      </CardContent></Card>
+    </div>
+  );
+}

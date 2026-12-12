@@ -30,6 +30,7 @@ def _wrap(fn, *a, **k):
 
 @router.get("/sites")
 def sites():
+    warm_up()
     return [{"id": s, "name": load_site(s).site.name, "tariff_id": load_site(s).site.tariff_id} for s in list_sites()]
 
 
@@ -40,7 +41,9 @@ def automate(req: AutomateRequest):
 
 @router.get("/real-sites")
 def real_sites():
-    return {"sites": _wrap(service.real_sites), "backtest_summary": service.backtest_summary()}
+    cached = service.cached_backtest_ids()
+    sites = [{**s, "has_backtest": s["id"] in cached} for s in _wrap(service.real_sites)]
+    return {"sites": sites, "backtest_summary": service.backtest_summary()}
 
 
 @router.post("/real-sites/{real_id}/backtest")
@@ -51,3 +54,39 @@ def real_backtest(real_id: str, recompute: bool = False):
 @router.post("/real-sites/{real_id}/bill")
 def real_bill(real_id: str):
     return _wrap(service.real_bill, real_id)
+
+
+_POOL: dict = {}
+SKANE_FIRMS = 800   # manufacturers 10–199 staff in Skåne (SCB 2025, scaled; estimate)
+
+
+def _warm_pool():
+    try:
+        from . import pool
+        r = pool.demo_portfolio()
+        total = r["pool"]["total"]
+        per_site_kw = 1000 * total["mw_cut"] / max(total["sites"], 1)
+        per_site_msek = total["msek_saved"] / max(total["sites"], 1)
+        _POOL["v"] = service._clean({
+            "available": True, "pool": r["pool"], "label": r["label"], "n_sites": len(r["sites"]),
+            "skane_estimate": {"firms": SKANE_FIRMS, "mw": SKANE_FIRMS * per_site_kw / 1000,
+                               "msek_per_year": SKANE_FIRMS * per_site_msek,
+                               "label": "estimate: portfolio average per site × ~800 Skåne manufacturers"}})
+    except Exception as exc:   # pool.py missing or data not on this machine: report it, never crash the UI
+        _POOL["v"] = {"available": False, "label": "estimate", "reason": type(exc).__name__}
+
+
+def warm_up():
+    """Precompute the slow parts (pool, real-site list) in the background, once (first API call)."""
+    if _POOL.get("started"):
+        return
+    _POOL["started"] = True
+    import threading
+    threading.Thread(target=lambda: (service.real_sites(), _warm_pool()), daemon=True).start()
+
+
+@router.get("/pool")
+def pool_figure():
+    """Pooled MW / kr across the demo portfolio (pool.py, step 8)."""
+    warm_up()
+    return _POOL.get("v", {"available": False, "status": "calculating"})

@@ -169,7 +169,7 @@ def month_endpoint(req: MonthRequest):
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 
 
-from engine.automation.api import router as automation_router  # /api/automate, /api/real-sites
+from engine.automation.api import router as automation_router  # /api/automate, /api/real-sites, /api/pool
 app.include_router(automation_router)
 
 frontend = Path(__file__).resolve().parent.parent / "web" / "dist"

@@ -133,6 +133,9 @@ def real_backtest(real_id: str, recompute: bool = False) -> dict:
         sites = json.loads(cached.read_text())["sites"]
         if sid in sites:
             return _clean({"id": real_id, "cached": True, **sites[sid]})
+    if not recompute:
+        raise ValueError("No cached backtest for this site yet (run engine.automation.run_backtest, "
+                         "or call with recompute=true: ~20 s)")
     src, df, _ = _load(real_id)
     return _clean({"id": real_id, "cached": False, **predict.backtest_site(df, src.country)})
 
@@ -140,6 +143,17 @@ def real_backtest(real_id: str, recompute: bool = False) -> dict:
 def real_bill(real_id: str) -> dict:
     _, df, _ = _load(real_id)
     return _clean({"id": real_id, **annual_billing.bill_site(df)})
+
+
+def cached_backtest_ids() -> set[str]:
+    out = set()
+    for f in RESULTS.glob("backtest_*.json"):
+        name = f.stem.removeprefix("backtest_")
+        try:
+            out |= {f"{name}:{sid}" for sid in json.loads(f.read_text())["sites"]}
+        except (ValueError, KeyError):
+            continue
+    return out
 
 
 def backtest_summary() -> dict:
