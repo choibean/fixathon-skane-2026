@@ -32,9 +32,10 @@
   - **tomorrow's temperature** (SMHI forecast)
   - this month's peak so far, and the typical recent peak
 - **Risk of a new peak:** for each hour, the chance that tomorrow sets a new billing peak. That's how much of the p10–p90 range lies above the peak to beat: the higher of this month's peak and the typical recent peak.
-- **Tested honestly:** each forecast is made at 17:00 the day before, using only data known at that time, on real factory data.
-  - **Daily peak error:** 19% for our model vs 26% for "same as the last 4 same weekdays" (18 real sites).
-  - **Monthly peaks caught:** a median of about 4.7 of 12 vs 3.6 for the simple guess. The best sites reach 9–11 of 12.
+- **Tested honestly:** each forecast is made at 17:00 the day before, using only data known at that time, on 23 real factories (KIT, Germany, full year).
+  - **Daily peak error:** 42% for our model vs 50% for "same as the last 4 same weekdays".
+  - **False alarms:** 3.8 a month vs 7.3 for the simple rule, so half as many.
+  - **Monthly peaks caught:** about 2.5 of 12 vs 3.0. About the same. That's why the plan acts on risky days, and why the set-once changes (start order, timers) matter: they cut the peak every day.
 - **Code:** `engine/automation/predict.py`
 
 ### 3. Plan: the cheapest safe schedule for the whole site
@@ -95,4 +96,4 @@
 ## Don't overclaim
 - Say "machine learning forecast" and "optimiser", not "AI that runs your factory".
 - We don't control machines. The operator acts.
-- Peaks caught is about 4–5 of 12 at the median. Say "catches the risky days and cuts the peak", not "catches every peak".
+- Peaks caught is about 2–3 of 12 at the median. Say "more accurate, half the false alarms, and set-once changes cut the peak every day", not "catches every peak".

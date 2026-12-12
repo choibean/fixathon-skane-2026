@@ -235,7 +235,7 @@ export default function AutomatePanel() {
           <select className={selectCls} value={date} onChange={e => setDate(e.target.value)}>{DATES.map(d => <option key={d}>{d}</option>)}</select></label>
         <Button variant={cold ? 'default' : 'outline'} onClick={() => setCold(c => !c)} aria-pressed={cold}><Snowflake />{cold ? 'Cold morning' : 'Normal day'}</Button>
         <Button onClick={() => void run()} disabled={busy}><Zap />{busy ? 'Planning…' : 'Plan tomorrow'}</Button>
-        <span className="ml-auto text-xs text-muted-foreground">{result?.site.meter?.label ? <>Load: {result.site.meter.label}{result.site.meter.backtest ? ` · full-year backtest: caught ${result.site.meter.backtest.gbm_caught} of ${result.site.meter.backtest.months} monthly peaks (simple rule ${result.site.meter.backtest.naive_caught})` : ''}</> : 'Real meter of an anonymous factory; machine split modelled'} · real SE4 prices · <b>the operator carries out the tasks</b>; nothing is switched remotely</span>
+        <span className="ml-auto text-xs text-muted-foreground">{result?.site.meter?.label ? <>Load: {result.site.meter.label}</> : 'Real meter of an anonymous factory; machine split modelled'} · real SE4 prices · <b>the operator carries out the tasks</b>; nothing is switched remotely</span>
       </CardContent></Card>
 
       <Ladder extras={extras} />
